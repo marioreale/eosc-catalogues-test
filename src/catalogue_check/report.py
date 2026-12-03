@@ -27,7 +27,7 @@ import httpx
 from catalogue_check import __version__
 from catalogue_check.config import PROTOCOL_FOR_TYPE, Catalogue
 
-# Node ids and names of eosc-basic-compliance's nodes.yaml (16 nodes).
+# Node ids and names of eosc-basic-compliance's nodes.yaml (16 nodes), plus Latvia.
 NODE_NAMES = {
     "bbmri-eric": "BBMRI-ERIC",
     "cern": "CERN",
@@ -45,6 +45,7 @@ NODE_NAMES = {
     "ebrains-ri": "EBRAINS-RI",
     "life-sciences-connect": "Life Sciences Connect",
     "eosc-de": "EOSC Node Germany",
+    "eosc-lv": "EOSC Node Latvia",
 }
 
 OAI_NS = "{http://www.openarchives.org/OAI/2.0/}"
@@ -69,6 +70,9 @@ def config_checks(c: Catalogue) -> list[dict]:
     if c.source == "resource-hub":
         out.append(check("source", "Resource Hub entry names its Hub record",
                          c.listed == {} and "Hub record 21.11166/" in c.note, c.source))
+    elif c.source == "maintainer":
+        out.append(check("source", "Maintainer entry says when it was added",
+                         c.listed == {} and "Added on " in c.note, c.source))
     else:
         out.append(check("source", "Endpoint taken from the production sheet",
                          c.source == "production", c.source))

@@ -32,7 +32,7 @@
     <path d="M150,210 L150,222" stroke="#64748b" stroke-width="2"/>
     <rect x="40" y="336" width="220" height="104" rx="12" fill="#172554" stroke="#3b82f6" stroke-width="2"/>
     <text x="56" y="366" fill="#f8fafc" font-size="16" font-weight="700" font-family="ui-monospace, Menlo, monospace">catalogues.yaml</text>
-    <text x="56" y="390" fill="#bfdbfe" font-size="12">22 entries · 13 nodes</text>
+    <text x="56" y="390" fill="#bfdbfe" font-size="12">23 entries · 14 nodes</text>
     <text x="56" y="408" fill="#22d3ee" font-size="12">10 Service Catalogues</text>
     <text x="56" y="426" fill="#a78bfa" font-size="12">12 Research Product Catalogues</text>
   </g>

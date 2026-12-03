@@ -9,19 +9,20 @@ from catalogue_check.config import PROTOCOL_FOR_TYPE, ConfigError, load
 ROOT = Path(__file__).resolve().parents[1]
 CATALOGUES = load(ROOT / "catalogues.yaml")
 
-# Node ids of eosc-basic-compliance's nodes.yaml (16 nodes, 20 October 2026).
+# Node ids of eosc-basic-compliance's nodes.yaml (16 nodes, 20 October 2026),
+# plus Latvia (3 December 2026).
 # Catalogue entries must use the same ids so the two projects can be joined.
 KNOWN_NODES = {
     "bbmri-eric", "cern", "eosc-cz", "eosc-dto", "data-terra", "eosc-fi", "panosc",
     "eudat", "egi", "geant", "eosc-pl", "eosc-it", "eosc-sk", "ebrains-ri",
-    "life-sciences-connect", "eosc-de",
+    "life-sciences-connect", "eosc-de", "eosc-lv",
 }
 
 
 def test_the_first_catalogues_are_configured():
-    assert len(CATALOGUES) == 22
+    assert len(CATALOGUES) == 23
     assert sum(c.type == "service-catalogue" for c in CATALOGUES) == 10
-    assert len({c.node for c in CATALOGUES}) == 13
+    assert len({c.node for c in CATALOGUES}) == 14
 
 
 def test_ids_are_unique_and_nodes_are_known():
@@ -43,8 +44,9 @@ def test_endpoints_are_https_and_oai_bases_have_no_verb():
 
 
 # Nodes whose catalogues are not in the production sheet, and where they come
-# from instead. Poland's three catalogues are taken from the Resource Hub.
-KNOWN_EXCEPTIONS = {"eosc-pl": "resource-hub"}
+# from instead. Poland's three catalogues are taken from the Resource Hub;
+# Latvia's was given by the maintainer.
+KNOWN_EXCEPTIONS = {"eosc-pl": "resource-hub", "eosc-lv": "maintainer"}
 
 
 def test_every_entry_comes_from_the_production_sheet_but_known_exceptions():

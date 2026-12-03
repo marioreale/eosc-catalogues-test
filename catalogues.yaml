@@ -17,8 +17,8 @@
 #             not verified here (research product catalogues only):
 #             comment = its "Comments" column,
 #             evaluation_eosc_a = its "Evaluation / EOSC-A" column
-#   source    where the endpoint comes from: "production", or "resource-hub"
-#             for the three Poland catalogues
+#   source    where the endpoint comes from: "production", "resource-hub"
+#             for the three Poland catalogues, or "maintainer" for Latvia
 #   note      anything a reader needs to know before trusting the entry
 #
 # Source: production_env_node_services.xlsx (shared in October 2026, a
@@ -36,6 +36,10 @@
 # its public catalogue API on 4 November 2026. The Hub has no comment or
 # evaluation column, so these entries quote nothing; the note gives the Hub
 # record PID.
+#
+# Exception, for Latvia only: the endpoint was given by the maintainer on
+# 3 December 2026 (source "maintainer"); it is not in the production sheet,
+# so the entry quotes nothing and its note says when it was added.
 #
 # Every endpoint below answered one request on 23 October or 4 November 2026
 # unless the note says otherwise. That shows the endpoint is up, nothing about
@@ -285,3 +289,18 @@ catalogues:
       r3d100013832, declared OpenAIRE 4.0 compatible. Its Identify response
       gives a broken baseURL ("https://<arguments.base.Str object at …>/api/oai2d/"),
       which a harvester that trusts Identify would follow.
+
+  # Latvia: not in the production sheet; the endpoint was given by the maintainer.
+  - id: eosc-lv-dataverse-oai
+    node: eosc-lv
+    name: DataverseLV Dataverse OAI Archive
+    type: research-product-catalogue
+    protocol: oai-pmh
+    endpoint: https://dv.dataverse.lv/oai
+    website: https://dv.dataverse.lv/
+    source: maintainer
+    note: >-
+      Added on 3 December 2026 at the maintainer's request; not in the
+      production sheet. Identify answered the same day (a Dataverse OAI server,
+      repositoryName "DataverseLV Dataverse OAI Archive") with a baseURL equal
+      to the endpoint.

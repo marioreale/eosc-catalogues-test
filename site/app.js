@@ -8,14 +8,14 @@
   // A self-contained copy of the page (results/index.html) embeds the logos as data URIs.
   const logoSrc = (node) => (window.EMBEDDED_LOGOS || {})[node] || `logos/${node}.png`;
   const LOGOS = new Set(['bbmri-eric', 'cern', 'eosc-cz', 'eosc-dto', 'data-terra', 'eosc-fi', 'panosc',
-    'eudat', 'egi', 'geant', 'eosc-pl', 'eosc-it', 'eosc-sk']);
+    'eudat', 'egi', 'geant', 'eosc-pl', 'eosc-it', 'eosc-sk', 'eosc-lv']);
   // Each logo links to the node's page, as linked from the node cards on
   // https://eosc.eu/building-the-eosc-federation (EOSC Nodes tab); it opens in a new tab.
   const NODE_PAGE = 'https://eosc.eu/building-the-eosc-federation/eosc-node-';
   const NODE_PAGES = {
     'bbmri-eric': 'bbmri-eric', cern: 'cern', 'data-terra': 'data-terra', egi: 'egi',
     'eosc-cz': 'czechia', 'eosc-dto': 'digital-twin-of-the-ocean', 'eosc-fi': 'finland',
-    'eosc-it': 'italy', 'eosc-pl': 'poland', 'eosc-sk': 'slovakia', eudat: 'eudat',
+    'eosc-it': 'italy', 'eosc-lv': 'latvia', 'eosc-pl': 'poland', 'eosc-sk': 'slovakia', eudat: 'eudat',
     geant: 'geant', panosc: 'panosc',
   };
   const nodePage = (node) => (NODE_PAGES[node] ? NODE_PAGE + NODE_PAGES[node] : '');
@@ -24,7 +24,7 @@
   const initials = (name) => name.replace(/^EOSC (Node )?/, '').replace(/[()]/g, '').split(/[\s-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 
   const OUTCOME = { passed: 'Passed', failed: 'Failed', skipped: 'Skipped' };
-  const SOURCE_LABEL = { production: 'Production sheet', 'resource-hub': 'Resource Hub' };
+  const SOURCE_LABEL = { production: 'Production sheet', 'resource-hub': 'Resource Hub', maintainer: 'Maintainer' };
 
   function verdict(row) {
     const cfgOk = row.checks.every((c) => c.passed);

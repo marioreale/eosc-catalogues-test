@@ -61,7 +61,7 @@ the table below is the short version.
 | `type` | yes | `service-catalogue` or `research-product-catalogue` |
 | `protocol` | yes | `een-services-api` for a Service Catalogue, `oai-pmh` for a Research Product Catalogue |
 | `endpoint` | yes | The `https://` URL queried. For OAI-PMH, the base URL without `?verb=` |
-| `source` | yes | `production` (the production sheet), or an agreed exception such as `resource-hub` |
+| `source` | yes | `production` (the production sheet), or an agreed exception: `resource-hub` (Poland) or `maintainer` (Latvia) |
 | `website` | no | The human-facing catalogue site |
 | `display_endpoint` | no | The URL to show instead of `endpoint`, when they differ; explain it in `note` |
 | `listed` | no | What the production sheet says, quoted: `comment` and/or `evaluation_eosc_a` |
@@ -225,12 +225,15 @@ The rule is that every endpoint comes from the production sheet
 
 1. set `source:` to where the endpoint comes from, for example `resource-hub`;
 2. add the node to `KNOWN_EXCEPTIONS` in `tests/test_config.py`
-   (`{"eosc-pl": "resource-hub"}` today), so the test accepts it;
+   (`{"eosc-pl": "resource-hub", "eosc-lv": "maintainer"}` today), so the test accepts it;
 3. for `resource-hub`, write the Hub record PID in `note`
    (`Hub record 21.11166/...`) and leave `listed` out: the Hub has no comment
    column. The configuration check and the test
    `test_resource_hub_entries_quote_nothing_and_name_their_record` require
-   both; that test also counts the Hub entries (3 today), so update the count.
+   both; that test also counts the Hub entries (3 today), so update the count;
+4. for `maintainer` (an endpoint given directly by the maintainer), leave
+   `listed` out and start `note` with `Added on <date>`; the configuration
+   check requires both.
 
 ### Update the counts the tests guard
 
@@ -248,13 +251,13 @@ Then update the same numbers where they are described:
 
 - `site/test-descriptions.json` (pop-ups of tests 1, 16 and 19);
 - `docs/README.md` (configuration section, diagrams, "The 19 tests");
-- `docs/img/overview.svg` ("22 entries · 13 nodes");
+- `docs/img/overview.svg` ("23 entries · 14 nodes");
 - `README.md` ("Status": the counts and the table of nodes and catalogues).
 
 With the current numbers, this lists every place to change:
 
 ```bash
-git grep -n -E "\b22\b|13 nodes|10 service|12 research" -- . ':!uv.lock' ':!*.png' ':!*.css' ':!results/'
+git grep -n -E "\b23\b|14 nodes|10 service|13 research" -- . ':!uv.lock' ':!*.png' ':!*.css' ':!results/'
 ```
 
 ### Check, commit and push

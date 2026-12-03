@@ -55,6 +55,13 @@
         "test_every_entry_comes_from_the_production_sheet_but_known_exceptions",
         "test_resource_hub_entries_quote_nothing_and_name_their_record"
       ]
+    },
+    "source:maintainer": {
+      "passes": "source is maintainer: the endpoint was given by the maintainer, the note says when it was added (\"Added on …\"), and nothing is quoted from the sheet.",
+      "why": "The production sheet does not list this catalogue; dating the addition keeps it traceable.",
+      "tests": [
+        "test_every_entry_comes_from_the_production_sheet_but_known_exceptions"
+      ]
     }
   }
 }
