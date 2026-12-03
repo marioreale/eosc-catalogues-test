@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-22T10:58:33Z",
+  "generated": "2026-12-03T16:59:04Z",
   "version": "0.1.0",
   "tests": {
     "total": 19,
@@ -104,8 +104,8 @@
       }
     ]
   },
-  "commit": "8375903d76277c8f43f59d06aee408798e86e9e5",
-  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/45014954635",
+  "commit": "13f6c83bc580f46f8f12438ba19b605256a50b16",
+  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/47156793568",
   "catalogues": [
     {
       "id": "bbmri-eric-services",
@@ -155,7 +155,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/services",
         "http_status": 200,
-        "seconds": 0.81,
+        "seconds": 0.61,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -214,13 +214,13 @@
       "probe": {
         "url": "https://data.eosc.fi/v1/services",
         "http_status": 200,
-        "seconds": 1.14,
+        "seconds": 1.13,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
         "facts": {
-          "total declared": 7,
-          "items on first page": 7
+          "total declared": 8,
+          "items on first page": 8
         },
         "observations": []
       }
@@ -273,7 +273,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services",
         "http_status": 200,
-        "seconds": 2.64,
+        "seconds": 2.36,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -332,7 +332,7 @@
       "probe": {
         "url": "https://sc.eosc.sk/api/v1/services",
         "http_status": 200,
-        "seconds": 0.74,
+        "seconds": 0.44,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -450,7 +450,7 @@
       "probe": {
         "url": "https://portal.eudat.eu/api/services",
         "http_status": 200,
-        "seconds": 0.63,
+        "seconds": 0.42,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -509,7 +509,7 @@
       "probe": {
         "url": "https://geant-node-catalogue.geant.org/services",
         "http_status": 200,
-        "seconds": 0.55,
+        "seconds": 0.38,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -568,7 +568,7 @@
       "probe": {
         "url": "https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services",
         "http_status": 200,
-        "seconds": 1.66,
+        "seconds": 0.99,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -627,7 +627,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services",
         "http_status": 200,
-        "seconds": 1.02,
+        "seconds": 0.89,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -686,7 +686,7 @@
       "probe": {
         "url": "https://pan-training.eu/service-catalogue/api/v3/services",
         "http_status": 200,
-        "seconds": 0.62,
+        "seconds": 0.43,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -753,7 +753,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.99,
+        "seconds": 0.43,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -820,7 +820,7 @@
       "probe": {
         "url": "https://opendata.cern/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 1.19,
+        "seconds": 0.63,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -886,17 +886,11 @@
       ],
       "probe": {
         "url": "https://iris.cnr.it/oai/openaire4?verb=Identify",
-        "http_status": 200,
-        "seconds": 0.89,
-        "content_type": "text/xml;charset=UTF-8",
-        "outcome": "pass",
-        "summary": "Answered Identify",
-        "facts": {
-          "repositoryName": "IRIS - CNR - prod",
-          "protocolVersion": "2.0",
-          "baseURL": "https://iris.cnr.it/oai/openaire4",
-          "earliestDatestamp": "2024-02-12T15:23:29Z"
-        },
+        "outcome": "timeout",
+        "summary": "No answer within 20 s",
+        "http_status": null,
+        "seconds": 20.96,
+        "facts": {},
         "observations": []
       }
     },
@@ -953,17 +947,11 @@
       ],
       "probe": {
         "url": "https://iris.unito.it/oai/openaire4?verb=Identify",
-        "http_status": 200,
-        "seconds": 1.01,
-        "content_type": "text/xml;charset=UTF-8",
-        "outcome": "pass",
-        "summary": "Answered Identify",
-        "facts": {
-          "repositoryName": "IRIS - UNITO - prod",
-          "protocolVersion": "2.0",
-          "baseURL": "https://iris.unito.it/oai/openaire4",
-          "earliestDatestamp": "2006-01-19T13:38:47Z"
-        },
+        "outcome": "timeout",
+        "summary": "No answer within 20 s",
+        "http_status": null,
+        "seconds": 20.45,
+        "facts": {},
         "observations": []
       }
     },
@@ -1023,7 +1011,7 @@
       "probe": {
         "url": "https://resources.earth-data.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.73,
+        "seconds": 0.42,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -1090,7 +1078,7 @@
       "probe": {
         "url": "https://rodare.hzdr.de/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.87,
+        "seconds": 0.68,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -1158,20 +1146,12 @@
       ],
       "probe": {
         "url": "https://b2find.eudat.eu/oai?verb=Identify",
-        "http_status": 200,
-        "seconds": 1.8,
-        "content_type": "text/xml; charset=utf-8",
-        "outcome": "pass",
-        "summary": "Answered Identify",
-        "facts": {
-          "repositoryName": "B2FIND",
-          "protocolVersion": "2.0",
-          "baseURL": "http://131.175.206.246/oai",
-          "earliestDatestamp": "2025-06-19T09:01:52Z"
-        },
-        "observations": [
-          "Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried"
-        ]
+        "outcome": "timeout",
+        "summary": "No answer within 20 s",
+        "http_status": null,
+        "seconds": 20.5,
+        "facts": {},
+        "observations": []
       }
     },
     {
@@ -1228,7 +1208,7 @@
       "probe": {
         "url": "https://zenodo.org/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.48,
+        "seconds": 0.35,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -1297,7 +1277,7 @@
       "probe": {
         "url": "https://test1.nma.du.cesnet.cz/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 1.27,
+        "seconds": 0.92,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -1364,7 +1344,7 @@
       "probe": {
         "url": "https://mostwiedzy.pl/en/oai-pmh?verb=Identify",
         "http_status": 200,
-        "seconds": 1.23,
+        "seconds": 1.04,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -1433,7 +1413,7 @@
       "probe": {
         "url": "https://repod.icm.edu.pl/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 2.07,
+        "seconds": 0.69,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -1500,18 +1480,18 @@
       "probe": {
         "url": "https://api.rohub.org/api/oai2d/?verb=Identify",
         "http_status": 200,
-        "seconds": 1.21,
+        "seconds": 1.66,
         "content_type": "application/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
         "facts": {
           "repositoryName": "rohub2020 repository",
           "protocolVersion": "2.0",
-          "baseURL": "https://<arguments.base.Str object at 0x7f480e446ed0>/api/oai2d/",
+          "baseURL": "https://<arguments.base.Str object at 0x7f0ee30b9cd0>/api/oai2d/",
           "earliestDatestamp": "2012-12-14T10:35:19Z"
         },
         "observations": [
-          "Identify declares baseURL https://<arguments.base.Str object at 0x7f480e446ed0>/api/oai2d/, not the endpoint queried"
+          "Identify declares baseURL https://<arguments.base.Str object at 0x7f0ee30b9cd0>/api/oai2d/, not the endpoint queried"
         ]
       }
     }
