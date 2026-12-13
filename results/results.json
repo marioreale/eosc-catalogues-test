@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-13T16:36:32Z",
+  "generated": "2026-12-13T17:05:27Z",
   "version": "0.1.0",
   "tests": {
-    "total": 25,
-    "passed": 25,
+    "total": 33,
+    "passed": 33,
     "failed": 0,
     "skipped": 0,
     "cases": [
@@ -131,11 +131,51 @@
         "name": "test_helpdesk_falls_back_on_the_node_landing_page",
         "file": "tests.test_inventory",
         "outcome": "passed"
+      },
+      {
+        "name": "test_a_single_repository_is_the_catalogue_itself",
+        "file": "tests.test_repositories",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_provenance_groups_records_by_their_innermost_origin",
+        "file": "tests.test_repositories",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_a_source_label_names_the_repository_before_the_provenance",
+        "file": "tests.test_repositories",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_ckan_organizations_are_the_data_providers_of_an_aggregator",
+        "file": "tests.test_repositories",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_bad_repositories_settings_are_rejected[{method: harvest}-unknown repositories method]",
+        "file": "tests.test_repositories",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_bad_repositories_settings_are_rejected[{method: provenance}-needs a prefix]",
+        "file": "tests.test_repositories",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_bad_repositories_settings_are_rejected[{method: ckan-organizations, api: http://x.example/api}-https api URL]",
+        "file": "tests.test_repositories",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_bad_repositories_settings_are_rejected[{method: provenance, prefix: dcat, urls: {A: http://a.example/}}-https URLs]",
+        "file": "tests.test_repositories",
+        "outcome": "passed"
       }
     ]
   },
-  "commit": "cf6f75b08949ee210c565370b4c8edadacd8cdd0",
-  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/49135024748",
+  "commit": "1bae86f5d8d21aa907393f5d81f9f029f6f0c364",
+  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/49138027206",
   "catalogues": [
     {
       "id": "bbmri-eric-services",
@@ -149,6 +189,7 @@
       "display_endpoint": "",
       "note": "",
       "listed": {},
+      "repositories": null,
       "node_name": "BBMRI-ERIC",
       "checks": [
         {
@@ -185,7 +226,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/services",
         "http_status": 200,
-        "seconds": 0.71,
+        "seconds": 0.42,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -200,7 +241,7 @@
         "listed": 6,
         "complete": true,
         "requests": 1,
-        "seconds": 0.18,
+        "seconds": 0.11,
         "notes": [],
         "services": [
           {
@@ -318,6 +359,7 @@
       "display_endpoint": "",
       "note": "",
       "listed": {},
+      "repositories": null,
       "node_name": "EOSC Finland",
       "checks": [
         {
@@ -354,7 +396,7 @@
       "probe": {
         "url": "https://data.eosc.fi/v1/services",
         "http_status": 200,
-        "seconds": 1.35,
+        "seconds": 0.93,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -369,7 +411,7 @@
         "listed": 8,
         "complete": true,
         "requests": 1,
-        "seconds": 0.23,
+        "seconds": 0.13,
         "notes": [],
         "services": [
           {
@@ -543,6 +585,7 @@
       "display_endpoint": "",
       "note": "",
       "listed": {},
+      "repositories": null,
       "node_name": "EOSC DTO (D4Science)",
       "checks": [
         {
@@ -579,7 +622,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services",
         "http_status": 200,
-        "seconds": 1.7,
+        "seconds": 1.5,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -594,7 +637,7 @@
         "listed": 34,
         "complete": true,
         "requests": 2,
-        "seconds": 1.03,
+        "seconds": 0.92,
         "notes": [
           "The server ignored the from parameter; the listing relied on quantity"
         ],
@@ -1210,6 +1253,7 @@
       "display_endpoint": "",
       "note": "Its envelope adds node, quantity, order, sort and version to total/from/to, unlike the others.",
       "listed": {},
+      "repositories": null,
       "node_name": "EOSC Node Slovakia",
       "checks": [
         {
@@ -1246,7 +1290,7 @@
       "probe": {
         "url": "https://sc.eosc.sk/api/v1/services",
         "http_status": 200,
-        "seconds": 0.8,
+        "seconds": 0.44,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1261,7 +1305,7 @@
         "listed": 3,
         "complete": true,
         "requests": 1,
-        "seconds": 0.19,
+        "seconds": 0.11,
         "notes": [],
         "services": [
           {
@@ -1345,6 +1389,7 @@
       "display_endpoint": "",
       "note": "",
       "listed": {},
+      "repositories": null,
       "node_name": "Data Terra",
       "checks": [
         {
@@ -1381,7 +1426,7 @@
       "probe": {
         "url": "https://services.earth-data.eu/services",
         "http_status": 200,
-        "seconds": 0.86,
+        "seconds": 0.4,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1396,7 +1441,7 @@
         "listed": 21,
         "complete": true,
         "requests": 2,
-        "seconds": 0.36,
+        "seconds": 0.2,
         "notes": [],
         "services": [
           {
@@ -1726,6 +1771,7 @@
       "display_endpoint": "",
       "note": "",
       "listed": {},
+      "repositories": null,
       "node_name": "EUDAT",
       "checks": [
         {
@@ -1762,7 +1808,7 @@
       "probe": {
         "url": "https://portal.eudat.eu/api/services",
         "http_status": 200,
-        "seconds": 0.64,
+        "seconds": 0.39,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1777,7 +1823,7 @@
         "listed": 7,
         "complete": true,
         "requests": 1,
-        "seconds": 0.14,
+        "seconds": 0.1,
         "notes": [],
         "services": [
           {
@@ -1928,6 +1974,7 @@
       "display_endpoint": "",
       "note": "Unlike GÉANT's landing page, the catalogue API answered without a Cloudflare challenge.",
       "listed": {},
+      "repositories": null,
       "node_name": "GÉANT",
       "checks": [
         {
@@ -1964,7 +2011,7 @@
       "probe": {
         "url": "https://geant-node-catalogue.geant.org/services",
         "http_status": 200,
-        "seconds": 0.93,
+        "seconds": 0.56,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1979,7 +2026,7 @@
         "listed": 4,
         "complete": true,
         "requests": 1,
-        "seconds": 0.17,
+        "seconds": 0.09,
         "notes": [],
         "services": [
           {
@@ -2075,6 +2122,7 @@
       "display_endpoint": "",
       "note": "The host root, https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/, answers HTTP 404; /services is the listing (16 services on 4 November 2026, all in one page).",
       "listed": {},
+      "repositories": null,
       "node_name": "EGI",
       "checks": [
         {
@@ -2111,7 +2159,7 @@
       "probe": {
         "url": "https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services",
         "http_status": 200,
-        "seconds": 1.67,
+        "seconds": 1.15,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2126,7 +2174,7 @@
         "listed": 16,
         "complete": true,
         "requests": 1,
-        "seconds": 0.17,
+        "seconds": 0.1,
         "notes": [],
         "services": [
           {
@@ -2381,6 +2429,7 @@
       "display_endpoint": "",
       "note": "Same gCat software as the DTO catalogue. Its listing includes IRIS AperTO, which is also listed below as a research product catalogue.",
       "listed": {},
+      "repositories": null,
       "node_name": "EOSC Node Italy",
       "checks": [
         {
@@ -2417,7 +2466,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services",
         "http_status": 200,
-        "seconds": 0.89,
+        "seconds": 0.57,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2432,7 +2481,7 @@
         "listed": 6,
         "complete": true,
         "requests": 1,
-        "seconds": 0.46,
+        "seconds": 0.4,
         "notes": [],
         "services": [
           {
@@ -2569,6 +2618,7 @@
       "display_endpoint": "",
       "note": "Paginated: 17 services on 4 November 2026, 10 returned per page. Like Slovakia's, its envelope adds count, order, sort and version.",
       "listed": {},
+      "repositories": null,
       "node_name": "PaNOSC",
       "checks": [
         {
@@ -2605,7 +2655,7 @@
       "probe": {
         "url": "https://pan-training.eu/service-catalogue/api/v3/services",
         "http_status": 200,
-        "seconds": 0.64,
+        "seconds": 0.39,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2620,7 +2670,7 @@
         "listed": 19,
         "complete": true,
         "requests": 2,
-        "seconds": 0.4,
+        "seconds": 0.24,
         "notes": [],
         "services": [
           {
@@ -2993,6 +3043,7 @@
       "display_endpoint": "",
       "note": "Added on 13 December 2026 at the maintainer's request; not in the production sheet. The listing answered the same day with 9 services in one page; its envelope adds facets to total/from/to/results.",
       "listed": {},
+      "repositories": null,
       "node_name": "EOSC Node Scholarly Commons",
       "checks": [
         {
@@ -3029,7 +3080,7 @@
       "probe": {
         "url": "https://eosc.scholarlycommons.eu/api/eosc/v1/services",
         "http_status": 200,
-        "seconds": 0.64,
+        "seconds": 0.44,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -3044,7 +3095,7 @@
         "listed": 9,
         "complete": true,
         "requests": 1,
-        "seconds": 0.22,
+        "seconds": 0.16,
         "notes": [],
         "services": [
           {
@@ -3228,6 +3279,7 @@
       "display_endpoint": "",
       "note": "Added on 13 December 2026 at the maintainer's request; not in the production sheet. The listing answered the same day with 1 service (Galaxy Europe).",
       "listed": {},
+      "repositories": null,
       "node_name": "Life Sciences Connect",
       "checks": [
         {
@@ -3264,7 +3316,7 @@
       "probe": {
         "url": "https://node.eosc-lifesciences-connect.eu/catalogue/services",
         "http_status": 200,
-        "seconds": 0.79,
+        "seconds": 0.65,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -3279,7 +3331,7 @@
         "listed": 1,
         "complete": true,
         "requests": 1,
-        "seconds": 0.21,
+        "seconds": 0.14,
         "notes": [],
         "services": [
           {
@@ -3323,6 +3375,25 @@
       "listed": {
         "comment": "Improvement requested"
       },
+      "repositories": {
+        "method": "self",
+        "count": 1,
+        "repositories": [
+          {
+            "name": "BBMRI-ERIC EOSC Node Research Product Catalogue",
+            "url": "https://eosc-catalogue.bbmri-eric.eu/",
+            "base_url": "https://eosc-catalogue.bbmri-eric.eu/oai",
+            "records": null,
+            "source": "the catalogue itself"
+          }
+        ],
+        "complete": true,
+        "records_read": null,
+        "records_declared": null,
+        "requests": 0,
+        "seconds": 0.0,
+        "notes": []
+      },
       "node_name": "BBMRI-ERIC",
       "checks": [
         {
@@ -3365,7 +3436,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.51,
+        "seconds": 0.4,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3401,6 +3472,25 @@
       "display_endpoint": "",
       "note": "The sheet gives https://opendata.cern/oai2d?verb=Identify; the base URL is used here.",
       "listed": {},
+      "repositories": {
+        "method": "self",
+        "count": 1,
+        "repositories": [
+          {
+            "name": "CERN Open Data Portal",
+            "url": "https://opendata.cern/",
+            "base_url": "https://opendata.cern/oai2d",
+            "records": null,
+            "source": "the catalogue itself"
+          }
+        ],
+        "complete": true,
+        "records_read": null,
+        "records_declared": null,
+        "requests": 0,
+        "seconds": 0.0,
+        "notes": []
+      },
       "node_name": "CERN",
       "checks": [
         {
@@ -3443,7 +3533,7 @@
       "probe": {
         "url": "https://opendata.cern/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.8,
+        "seconds": 0.73,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3479,6 +3569,25 @@
       "display_endpoint": "",
       "note": "Did not answer Identify within 20 s on 23 October 2026, nor in some later runs.",
       "listed": {},
+      "repositories": {
+        "method": "self",
+        "count": 1,
+        "repositories": [
+          {
+            "name": "IRIS - CNR - prod",
+            "url": "https://iris.cnr.it/",
+            "base_url": "https://iris.cnr.it/oai/openaire4",
+            "records": null,
+            "source": "the catalogue itself"
+          }
+        ],
+        "complete": true,
+        "records_read": null,
+        "records_declared": null,
+        "requests": 0,
+        "seconds": 0.0,
+        "notes": []
+      },
       "node_name": "EOSC Node Italy",
       "checks": [
         {
@@ -3521,7 +3630,7 @@
       "probe": {
         "url": "https://iris.cnr.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 1.11,
+        "seconds": 0.59,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3557,6 +3666,25 @@
       "display_endpoint": "",
       "note": "Did not answer Identify within 20 s on 23 October 2026.",
       "listed": {},
+      "repositories": {
+        "method": "self",
+        "count": 1,
+        "repositories": [
+          {
+            "name": "IRIS - UNITO - prod",
+            "url": "https://iris.unito.it/",
+            "base_url": "https://iris.unito.it/oai/openaire4",
+            "records": null,
+            "source": "the catalogue itself"
+          }
+        ],
+        "complete": true,
+        "records_read": null,
+        "records_declared": null,
+        "requests": 0,
+        "seconds": 0.0,
+        "notes": []
+      },
       "node_name": "EOSC Node Italy",
       "checks": [
         {
@@ -3599,7 +3727,7 @@
       "probe": {
         "url": "https://iris.unito.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 0.82,
+        "seconds": 0.49,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3636,6 +3764,46 @@
       "note": "",
       "listed": {
         "comment": "Improvement requested"
+      },
+      "repositories": {
+        "method": "provenance",
+        "count": 4,
+        "repositories": [
+          {
+            "name": "MTEP",
+            "url": "https://terra-vocabulary.org/",
+            "base_url": "https://terra-vocabulary.org/api/prez/sparql",
+            "records": 146,
+            "source": "source label of the records, OAI-PMH provenance"
+          },
+          {
+            "name": "NFDI4Earth",
+            "url": "https://onestop4all.nfdi4earth.de/",
+            "base_url": "https://resources.earth-data.eu/oai",
+            "records": 134,
+            "source": "source label of the records"
+          },
+          {
+            "name": "HAL",
+            "url": "https://hal.science/",
+            "base_url": "https://api.archives-ouvertes.fr/search/",
+            "records": 86,
+            "source": "source label of the records, OAI-PMH provenance"
+          },
+          {
+            "name": "Data Terra Service Database",
+            "url": "https://services.earth-data.eu/",
+            "base_url": "https://resources.earth-data.eu/oai",
+            "records": 21,
+            "source": "source label of the records"
+          }
+        ],
+        "complete": true,
+        "records_read": 387,
+        "records_declared": 390,
+        "requests": 2,
+        "seconds": 3.7,
+        "notes": []
       },
       "node_name": "Data Terra",
       "checks": [
@@ -3679,7 +3847,7 @@
       "probe": {
         "url": "https://resources.earth-data.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.84,
+        "seconds": 0.49,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3715,6 +3883,25 @@
       "display_endpoint": "",
       "note": "The sheet gives https://rodare.hzdr.de/oai2d?verb=Identify; the base URL is used here.",
       "listed": {},
+      "repositories": {
+        "method": "self",
+        "count": 1,
+        "repositories": [
+          {
+            "name": "RODARE",
+            "url": "https://rodare.hzdr.de/",
+            "base_url": "https://rodare.hzdr.de/oai2d",
+            "records": null,
+            "source": "the catalogue itself"
+          }
+        ],
+        "complete": true,
+        "records_read": null,
+        "records_declared": null,
+        "requests": 0,
+        "seconds": 0.0,
+        "notes": []
+      },
       "node_name": "PaNOSC",
       "checks": [
         {
@@ -3757,7 +3944,7 @@
       "probe": {
         "url": "https://rodare.hzdr.de/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.82,
+        "seconds": 0.66,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3794,6 +3981,685 @@
       "note": "",
       "listed": {
         "evaluation_eosc_a": "Catalogue openly accessible, UAP/AUP linked"
+      },
+      "repositories": {
+        "method": "ckan-organizations",
+        "count": 95,
+        "repositories": [
+          {
+            "name": "PANGAEA",
+            "url": "https://www.pangaea.de/",
+            "base_url": null,
+            "records": 448166,
+            "source": "data provider"
+          },
+          {
+            "name": "DANS Data Station Archaeology",
+            "url": "https://dans.knaw.nl/en/archaeology/",
+            "base_url": null,
+            "records": 267138,
+            "source": "data provider"
+          },
+          {
+            "name": "Askeladden",
+            "url": "https://www.kulturminnesok.no/",
+            "base_url": null,
+            "records": 234955,
+            "source": "data provider"
+          },
+          {
+            "name": "SLKS",
+            "url": "https://slks.dk/",
+            "base_url": null,
+            "records": 127409,
+            "source": "data provider"
+          },
+          {
+            "name": "TextGrid",
+            "url": "https://textgrid.de/en/",
+            "base_url": null,
+            "records": 110481,
+            "source": "data provider"
+          },
+          {
+            "name": "Blue-Cloud",
+            "url": "https://blue-cloud.org/data-infrastructures",
+            "base_url": null,
+            "records": 47536,
+            "source": "data provider"
+          },
+          {
+            "name": "da|ra",
+            "url": "https://www.da-ra.de/search",
+            "base_url": null,
+            "records": 41729,
+            "source": "data provider"
+          },
+          {
+            "name": "CESSDA",
+            "url": "https://www.cessda.eu/",
+            "base_url": null,
+            "records": 36815,
+            "source": "data provider"
+          },
+          {
+            "name": "IVOA",
+            "url": "https://ivoa.net/",
+            "base_url": null,
+            "records": 32040,
+            "source": "data provider"
+          },
+          {
+            "name": "DANS Data Station Social Sciences and Humanities",
+            "url": "https://dans.knaw.nl/en/social-sciences-and-humanities/",
+            "base_url": null,
+            "records": 15494,
+            "source": "data provider"
+          },
+          {
+            "name": "ISIS Neutron and Muon Source",
+            "url": "https://www.isis.stfc.ac.uk/Pages/home.aspx",
+            "base_url": null,
+            "records": 11416,
+            "source": "data provider"
+          },
+          {
+            "name": "DataverseNL",
+            "url": "https://dataverse.nl/",
+            "base_url": null,
+            "records": 10109,
+            "source": "data provider"
+          },
+          {
+            "name": "LIFE+Respira",
+            "url": "https://www.liferespira.eu/",
+            "base_url": null,
+            "records": 9130,
+            "source": "data provider"
+          },
+          {
+            "name": "RADAR",
+            "url": "https://www.radar-service.eu/radar/de/home",
+            "base_url": null,
+            "records": 8342,
+            "source": "data provider"
+          },
+          {
+            "name": "ESRF",
+            "url": "https://www.esrf.fr",
+            "base_url": null,
+            "records": 7755,
+            "source": "data provider"
+          },
+          {
+            "name": "UHH-RDR",
+            "url": "https://b2find.eudat.eu/organization/uhh",
+            "base_url": null,
+            "records": 5705,
+            "source": "data provider (no link given; its page on the aggregator)"
+          },
+          {
+            "name": "CLARIN",
+            "url": "https://www.clarin.eu/",
+            "base_url": null,
+            "records": 5332,
+            "source": "data provider"
+          },
+          {
+            "name": "DARIAH-DE",
+            "url": "https://repository.de.dariah.eu/search/?lang=en",
+            "base_url": null,
+            "records": 4531,
+            "source": "data provider"
+          },
+          {
+            "name": "CORA.RDR",
+            "url": "https://dataverse.csuc.cat/",
+            "base_url": null,
+            "records": 4330,
+            "source": "data provider"
+          },
+          {
+            "name": "INRAE",
+            "url": "https://www.inrae.fr/en",
+            "base_url": null,
+            "records": 4221,
+            "source": "data provider"
+          },
+          {
+            "name": "ILL",
+            "url": "https://www.ill.eu/",
+            "base_url": null,
+            "records": 4123,
+            "source": "data provider"
+          },
+          {
+            "name": "DaRUS",
+            "url": "https://b2find.eudat.eu/organization/darus",
+            "base_url": null,
+            "records": 4028,
+            "source": "data provider (no link given; its page on the aggregator)"
+          },
+          {
+            "name": "Sextant",
+            "url": "https://sextant.ifremer.fr/",
+            "base_url": null,
+            "records": 3488,
+            "source": "data provider"
+          },
+          {
+            "name": "WDCC",
+            "url": "https://www.wdc-climate.de/ui/",
+            "base_url": null,
+            "records": 2222,
+            "source": "data provider"
+          },
+          {
+            "name": "DataverseNO",
+            "url": "https://dataverse.no/",
+            "base_url": null,
+            "records": 2125,
+            "source": "data provider"
+          },
+          {
+            "name": "EDMOND",
+            "url": "https://edmond.mpg.de/",
+            "base_url": null,
+            "records": 2110,
+            "source": "data provider"
+          },
+          {
+            "name": "DANS Data Station Life Sciences",
+            "url": "https://dans.knaw.nl/en/life-sciences/",
+            "base_url": null,
+            "records": 2006,
+            "source": "data provider"
+          },
+          {
+            "name": "SEANOE",
+            "url": "https://www.seanoe.org/",
+            "base_url": null,
+            "records": 1720,
+            "source": "data provider"
+          },
+          {
+            "name": "DANS Data Station Physical and Technical Sciences",
+            "url": "https://dans.knaw.nl/en/physical-and-technical-sciences/",
+            "base_url": null,
+            "records": 1695,
+            "source": "data provider"
+          },
+          {
+            "name": "SURF Data Repository",
+            "url": "https://repository.surfsara.nl/",
+            "base_url": null,
+            "records": 1544,
+            "source": "data provider"
+          },
+          {
+            "name": "LTER",
+            "url": "https://b2find.eudat.eu/organization/lter",
+            "base_url": null,
+            "records": 1543,
+            "source": "data provider (no link given; its page on the aggregator)"
+          },
+          {
+            "name": "Materials Cloud",
+            "url": "https://www.materialscloud.org/home",
+            "base_url": null,
+            "records": 1536,
+            "source": "data provider"
+          },
+          {
+            "name": "RODARE",
+            "url": "https://rodare.hzdr.de/",
+            "base_url": null,
+            "records": 1523,
+            "source": "data provider"
+          },
+          {
+            "name": "UCL",
+            "url": "https://www.ucl.ac.uk/",
+            "base_url": null,
+            "records": 1479,
+            "source": "data provider"
+          },
+          {
+            "name": "heiDATA",
+            "url": "https://heidata.uni-heidelberg.de/",
+            "base_url": null,
+            "records": 1409,
+            "source": "data provider"
+          },
+          {
+            "name": "DEIMS",
+            "url": "https://deims.org/",
+            "base_url": null,
+            "records": 1378,
+            "source": "data provider"
+          },
+          {
+            "name": "EUDAT",
+            "url": "https://www.eudat.eu/eudat-cdi",
+            "base_url": null,
+            "records": 1363,
+            "source": "data provider"
+          },
+          {
+            "name": "TUdatalib",
+            "url": "https://tudatalib.ulb.tu-darmstadt.de/",
+            "base_url": null,
+            "records": 1332,
+            "source": "data provider"
+          },
+          {
+            "name": "ICOS",
+            "url": "https://www.icos-cp.eu/",
+            "base_url": null,
+            "records": 952,
+            "source": "data provider"
+          },
+          {
+            "name": "EnviDat",
+            "url": "https://www.envidat.ch",
+            "base_url": null,
+            "records": 885,
+            "source": "data provider"
+          },
+          {
+            "name": "TU Wien",
+            "url": "https://researchdata.tuwien.ac.at/",
+            "base_url": null,
+            "records": 854,
+            "source": "data provider"
+          },
+          {
+            "name": "GFZ Data Services",
+            "url": "https://bib.telegrafenberg.de/dataservices",
+            "base_url": null,
+            "records": 744,
+            "source": "data provider"
+          },
+          {
+            "name": "NIRD",
+            "url": "https://archive.norstore.no/",
+            "base_url": null,
+            "records": 677,
+            "source": "data provider"
+          },
+          {
+            "name": "ESS",
+            "url": "https://europeanspallationsource.se/about/",
+            "base_url": null,
+            "records": 457,
+            "source": "data provider"
+          },
+          {
+            "name": "DataDOI",
+            "url": "https://datadoi.ee/",
+            "base_url": null,
+            "records": 440,
+            "source": "data provider"
+          },
+          {
+            "name": "LAGO",
+            "url": "http://lagoproject.net/",
+            "base_url": null,
+            "records": 428,
+            "source": "data provider"
+          },
+          {
+            "name": "SDDB - Scientific Drilling Database",
+            "url": "http://www.scientificdrilling.org",
+            "base_url": null,
+            "records": 356,
+            "source": "data provider"
+          },
+          {
+            "name": "FMI",
+            "url": "https://en.ilmatieteenlaitos.fi/",
+            "base_url": null,
+            "records": 208,
+            "source": "data provider"
+          },
+          {
+            "name": "IST",
+            "url": "https://ist.ac.at/home",
+            "base_url": null,
+            "records": 205,
+            "source": "data provider"
+          },
+          {
+            "name": "PSI",
+            "url": "https://www.psi.ch/en",
+            "base_url": null,
+            "records": 200,
+            "source": "data provider"
+          },
+          {
+            "name": "HZB",
+            "url": "https://www.helmholtz-berlin.de/index_en.html",
+            "base_url": null,
+            "records": 181,
+            "source": "data provider"
+          },
+          {
+            "name": "FID GEO",
+            "url": "https://www.fidgeo.de/en/",
+            "base_url": null,
+            "records": 175,
+            "source": "data provider"
+          },
+          {
+            "name": "GEOFON",
+            "url": "https://geofon.gfz-potsdam.de/",
+            "base_url": null,
+            "records": 154,
+            "source": "data provider"
+          },
+          {
+            "name": "TERENO",
+            "url": "http://teodoor.icg.kfa-juelich.de/",
+            "base_url": null,
+            "records": 135,
+            "source": "data provider"
+          },
+          {
+            "name": "Acta Chimica Slovenica",
+            "url": "https://acta.chem-soc.si/",
+            "base_url": null,
+            "records": 132,
+            "source": "data provider"
+          },
+          {
+            "name": "MIDAS",
+            "url": "https://midas.lt/public-app.html#/midas?lang=en",
+            "base_url": null,
+            "records": 127,
+            "source": "data provider"
+          },
+          {
+            "name": "InGRID",
+            "url": "https://www.ingridportal.eu/en",
+            "base_url": null,
+            "records": 126,
+            "source": "data provider"
+          },
+          {
+            "name": "Université de Lille",
+            "url": "https://b2find.eudat.eu/organization/ulille",
+            "base_url": null,
+            "records": 113,
+            "source": "data provider (no link given; its page on the aggregator)"
+          },
+          {
+            "name": "DATICE",
+            "url": "https://ssri.is/",
+            "base_url": null,
+            "records": 90,
+            "source": "data provider"
+          },
+          {
+            "name": "ISG - International Service for the Geoid",
+            "url": "http://www.isgeoid.polimi.it/",
+            "base_url": null,
+            "records": 88,
+            "source": "data provider"
+          },
+          {
+            "name": "CRC 1211 Database",
+            "url": "https://www.crc1211db.uni-koeln.de/",
+            "base_url": null,
+            "records": 84,
+            "source": "data provider"
+          },
+          {
+            "name": "PIK - Potsdam Institute for Climate Impact Research",
+            "url": "https://www.pik-potsdam.de/en",
+            "base_url": null,
+            "records": 71,
+            "source": "data provider"
+          },
+          {
+            "name": "OpenEBench",
+            "url": "https://openebench.bsc.es",
+            "base_url": null,
+            "records": 62,
+            "source": "data provider"
+          },
+          {
+            "name": "HPC-Europa3",
+            "url": "http://www.hpc-europa.eu/",
+            "base_url": null,
+            "records": 55,
+            "source": "data provider"
+          },
+          {
+            "name": "Data Repository Grenoble Alpes",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/univ-grenoble-alpes",
+            "base_url": null,
+            "records": 54,
+            "source": "data provider"
+          },
+          {
+            "name": "AquaINFRA",
+            "url": "https://aquainfra.eu/",
+            "base_url": null,
+            "records": 51,
+            "source": "data provider"
+          },
+          {
+            "name": "ICGEM - International Centre for Global Earth Models",
+            "url": "http://icgem.gfz-potsdam.de/home",
+            "base_url": null,
+            "records": 47,
+            "source": "data provider"
+          },
+          {
+            "name": "Data Univ. Gustave Eiffel",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/univ-gustave-eiffel",
+            "base_url": null,
+            "records": 44,
+            "source": "data provider"
+          },
+          {
+            "name": "GIPP - Geophysical Instrument Pool Potsdam ",
+            "url": "https://www.gfz-potsdam.de/en/section/geophysical-imaging/infrastructure/geophysical-instrument-pool-potsdam-gipp",
+            "base_url": null,
+            "records": 41,
+            "source": "data provider"
+          },
+          {
+            "name": "RDA",
+            "url": "https://www.rd-alliance.org/",
+            "base_url": null,
+            "records": 39,
+            "source": "data provider"
+          },
+          {
+            "name": "Université de Strasbourg",
+            "url": "https://b2find.eudat.eu/organization/unistra",
+            "base_url": null,
+            "records": 35,
+            "source": "data provider (no link given; its page on the aggregator)"
+          },
+          {
+            "name": "Inria",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/inria",
+            "base_url": null,
+            "records": 33,
+            "source": "data provider"
+          },
+          {
+            "name": "TOAR",
+            "url": "http://www.igacproject.org/activities/TOAR",
+            "base_url": null,
+            "records": 33,
+            "source": "data provider"
+          },
+          {
+            "name": "WSM - World Stress Map",
+            "url": "http://www.world-stress-map.org/",
+            "base_url": null,
+            "records": 30,
+            "source": "data provider"
+          },
+          {
+            "name": "Université de Lorraine",
+            "url": "https://dorel.univ-lorraine.fr/dataverse/univ-lorraine",
+            "base_url": null,
+            "records": 28,
+            "source": "data provider"
+          },
+          {
+            "name": "FID move",
+            "url": "https://data.fid-move.de/en/",
+            "base_url": null,
+            "records": 27,
+            "source": "data provider"
+          },
+          {
+            "name": "Sorbonne Université",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/sorbonne-univ",
+            "base_url": null,
+            "records": 27,
+            "source": "data provider"
+          },
+          {
+            "name": "IGETS - International Geodynamics and Earth Tide Service",
+            "url": "http://isdc.gfz-potsdam.de/igets-data-base/",
+            "base_url": null,
+            "records": 26,
+            "source": "data provider"
+          },
+          {
+            "name": "KiCoS",
+            "url": "https://b2find.eudat.eu/organization/kicos",
+            "base_url": null,
+            "records": 25,
+            "source": "data provider (no link given; its page on the aggregator)"
+          },
+          {
+            "name": "EnMAP",
+            "url": "http://www.enmap.org/",
+            "base_url": null,
+            "records": 24,
+            "source": "data provider"
+          },
+          {
+            "name": "BBMRI",
+            "url": "https://www.bbmri-eric.eu/",
+            "base_url": null,
+            "records": 21,
+            "source": "data provider"
+          },
+          {
+            "name": "Helmholtz",
+            "url": "https://b2find.eudat.eu/organization/helmholtz",
+            "base_url": null,
+            "records": 19,
+            "source": "data provider (no link given; its page on the aggregator)"
+          },
+          {
+            "name": "École des Ponts ParisTech",
+            "url": "https://b2find.eudat.eu/organization/edpp",
+            "base_url": null,
+            "records": 19,
+            "source": "data provider (no link given; its page on the aggregator)"
+          },
+          {
+            "name": "Data_UMontpellier",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/umontpellier",
+            "base_url": null,
+            "records": 14,
+            "source": "data provider"
+          },
+          {
+            "name": "EUON",
+            "url": "https://eudat.eu/about-euon",
+            "base_url": null,
+            "records": 14,
+            "source": "data provider"
+          },
+          {
+            "name": "Arts et Métiers Institute of Technology",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/artsetmetiers",
+            "base_url": null,
+            "records": 13,
+            "source": "data provider"
+          },
+          {
+            "name": "CompBioMed",
+            "url": "https://www.compbiomed.eu/",
+            "base_url": null,
+            "records": 11,
+            "source": "data provider"
+          },
+          {
+            "name": "INTERMAGNET",
+            "url": "https://intermagnet.github.io/",
+            "base_url": null,
+            "records": 9,
+            "source": "data provider"
+          },
+          {
+            "name": "Institut Pasteur",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/pasteur",
+            "base_url": null,
+            "records": 8,
+            "source": "data provider"
+          },
+          {
+            "name": "CERIC",
+            "url": "https://www.ceric-eric.eu/",
+            "base_url": null,
+            "records": 7,
+            "source": "data provider"
+          },
+          {
+            "name": "EGI DataHub",
+            "url": "https://b2find.eudat.eu/organization/egidatahub",
+            "base_url": null,
+            "records": 7,
+            "source": "data provider (no link given; its page on the aggregator)"
+          },
+          {
+            "name": "DRIHM",
+            "url": "http://www.drihm.eu/",
+            "base_url": null,
+            "records": 6,
+            "source": "data provider"
+          },
+          {
+            "name": "EURO-CORDEX",
+            "url": "https://www.euro-cordex.net/",
+            "base_url": null,
+            "records": 4,
+            "source": "data provider"
+          },
+          {
+            "name": "Naturhistoriska Riksmuseet",
+            "url": "https://herbarium.nrm.se/",
+            "base_url": null,
+            "records": 2,
+            "source": "data provider"
+          },
+          {
+            "name": "STARS4ALL",
+            "url": "https://stars4all.eu/",
+            "base_url": null,
+            "records": 2,
+            "source": "data provider"
+          }
+        ],
+        "complete": true,
+        "records_read": 1477977,
+        "records_declared": null,
+        "requests": 5,
+        "seconds": 1.3,
+        "notes": [
+          "1 data provider(s) without records left out."
+        ]
       },
       "node_name": "EUDAT",
       "checks": [
@@ -3837,7 +4703,7 @@
       "probe": {
         "url": "https://b2find.eudat.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 1.65,
+        "seconds": 1.41,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3875,6 +4741,25 @@
       "display_endpoint": "",
       "note": "This is all of Zenodo; the node's records are one community, so a harvest needs that community's OAI set, still to be identified.",
       "listed": {},
+      "repositories": {
+        "method": "self",
+        "count": 1,
+        "repositories": [
+          {
+            "name": "Zenodo",
+            "url": "https://zenodo.org/",
+            "base_url": "https://zenodo.org/oai2d",
+            "records": null,
+            "source": "the catalogue itself"
+          }
+        ],
+        "complete": true,
+        "records_read": null,
+        "records_declared": null,
+        "requests": 0,
+        "seconds": 0.0,
+        "notes": []
+      },
       "node_name": "EOSC DTO (D4Science)",
       "checks": [
         {
@@ -3917,7 +4802,7 @@
       "probe": {
         "url": "https://zenodo.org/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 14.16,
+        "seconds": 0.53,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3954,6 +4839,39 @@
       "note": "Shown as https://nma.du.cesnet.cz/oai2d, the intended production address, but queried at https://test1.nma.du.cesnet.cz/oai2d, the address the production sheet lists. On 4 November 2026 the production address did not work: its server presented a generic certificate (\"TRAEFIK DEFAULT CERT\", not valid for the host) and answered \"404 page not found\"; the test1 address answered Identify.",
       "listed": {
         "evaluation_eosc_a": "https://test1.nma.du.cesnet.cz/"
+      },
+      "repositories": {
+        "method": "provenance",
+        "count": 3,
+        "repositories": [
+          {
+            "name": "LINDAT/CLARIAH-CZ digital library at the Institute of Formal and Applied Linguistics (ÚFAL)",
+            "url": "https://lindat.mff.cuni.cz/",
+            "base_url": "https://lindat.mff.cuni.cz/repository/server/oai/request",
+            "records": 1174,
+            "source": "OAI-PMH provenance"
+          },
+          {
+            "name": "National Metadata Directory",
+            "url": "https://nma.du.cesnet.cz/",
+            "base_url": "https://nma.du.cesnet.cz/oai2d",
+            "records": 21,
+            "source": "the catalogue itself"
+          },
+          {
+            "name": "zenodo.org",
+            "url": "https://zenodo.org/",
+            "base_url": "https://zenodo.org",
+            "records": 10,
+            "source": "OAI-PMH provenance, named by its host"
+          }
+        ],
+        "complete": true,
+        "records_read": 1205,
+        "records_declared": 1205,
+        "requests": 123,
+        "seconds": 50.5,
+        "notes": []
       },
       "node_name": "EOSC Node Czechia",
       "checks": [
@@ -3997,7 +4915,7 @@
       "probe": {
         "url": "https://test1.nma.du.cesnet.cz/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 1.33,
+        "seconds": 1.04,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4033,6 +4951,25 @@
       "display_endpoint": "",
       "note": "Hub record 21.11166/kFNSMX (registered 5 October 2026), re3data r3d100013366. The Hub records it as not OpenAIRE-compliant (\"Not compatible / Not relevant\"). Identify reports its baseURL with a trailing slash.",
       "listed": {},
+      "repositories": {
+        "method": "self",
+        "count": 1,
+        "repositories": [
+          {
+            "name": "MOST Wiedzy",
+            "url": "https://mostwiedzy.pl/",
+            "base_url": "https://mostwiedzy.pl/en/oai-pmh",
+            "records": null,
+            "source": "the catalogue itself"
+          }
+        ],
+        "complete": true,
+        "records_read": null,
+        "records_declared": null,
+        "requests": 0,
+        "seconds": 0.0,
+        "notes": []
+      },
       "node_name": "EOSC Node Poland",
       "checks": [
         {
@@ -4075,7 +5012,7 @@
       "probe": {
         "url": "https://mostwiedzy.pl/en/oai-pmh?verb=Identify",
         "http_status": 200,
-        "seconds": 0.9,
+        "seconds": 0.86,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4113,6 +5050,25 @@
       "display_endpoint": "",
       "note": "Hub record 21.11166/3S6tct (registered 7 October 2026). The Hub declares https://repod.icm.edu.pl/oai?verb=Identify; the base URL is used here, as Identify confirms (a Dataverse OAI server). The Hub records it as not OpenAIRE-compliant.",
       "listed": {},
+      "repositories": {
+        "method": "self",
+        "count": 1,
+        "repositories": [
+          {
+            "name": "RepOD Dataverse OAI Archive",
+            "url": "https://repod.icm.edu.pl/",
+            "base_url": "https://repod.icm.edu.pl/oai",
+            "records": null,
+            "source": "the catalogue itself"
+          }
+        ],
+        "complete": true,
+        "records_read": null,
+        "records_declared": null,
+        "requests": 0,
+        "seconds": 0.0,
+        "notes": []
+      },
       "node_name": "EOSC Node Poland",
       "checks": [
         {
@@ -4155,7 +5111,7 @@
       "probe": {
         "url": "https://repod.icm.edu.pl/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.88,
+        "seconds": 2.55,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4191,6 +5147,25 @@
       "display_endpoint": "",
       "note": "Hub record 21.11166/l9sqU5 (registered 7 October 2026), re3data r3d100013832, declared OpenAIRE 4.0 compatible. Its Identify response gives a broken baseURL (\"https://<arguments.base.Str object at …>/api/oai2d/\"), which a harvester that trusts Identify would follow.",
       "listed": {},
+      "repositories": {
+        "method": "self",
+        "count": 1,
+        "repositories": [
+          {
+            "name": "rohub2020 repository",
+            "url": "https://reliance.rohub.org/",
+            "base_url": "https://api.rohub.org/api/oai2d/",
+            "records": null,
+            "source": "the catalogue itself"
+          }
+        ],
+        "complete": true,
+        "records_read": null,
+        "records_declared": null,
+        "requests": 0,
+        "seconds": 0.0,
+        "notes": []
+      },
       "node_name": "EOSC Node Poland",
       "checks": [
         {
@@ -4233,18 +5208,18 @@
       "probe": {
         "url": "https://api.rohub.org/api/oai2d/?verb=Identify",
         "http_status": 200,
-        "seconds": 0.96,
+        "seconds": 0.91,
         "content_type": "application/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
         "facts": {
           "repositoryName": "rohub2020 repository",
           "protocolVersion": "2.0",
-          "baseURL": "https://<arguments.base.Str object at 0x7ff922721bd0>/api/oai2d/",
+          "baseURL": "https://<arguments.base.Str object at 0x7f2cb8359b90>/api/oai2d/",
           "earliestDatestamp": "2012-12-14T10:35:19Z"
         },
         "observations": [
-          "Identify declares baseURL https://<arguments.base.Str object at 0x7ff922721bd0>/api/oai2d/, not the endpoint queried"
+          "Identify declares baseURL https://<arguments.base.Str object at 0x7f2cb8359b90>/api/oai2d/, not the endpoint queried"
         ]
       },
       "inventory": null,
@@ -4271,6 +5246,25 @@
       "display_endpoint": "",
       "note": "Added on 3 December 2026 at the maintainer's request; not in the production sheet. Identify answered the same day (a Dataverse OAI server, repositoryName \"DataverseLV Dataverse OAI Archive\") with a baseURL equal to the endpoint.",
       "listed": {},
+      "repositories": {
+        "method": "self",
+        "count": 1,
+        "repositories": [
+          {
+            "name": "DataverseLV Dataverse OAI Archive",
+            "url": "https://dv.dataverse.lv/",
+            "base_url": "https://dv.dataverse.lv/oai",
+            "records": null,
+            "source": "the catalogue itself"
+          }
+        ],
+        "complete": true,
+        "records_read": null,
+        "records_declared": null,
+        "requests": 0,
+        "seconds": 0.0,
+        "notes": []
+      },
       "node_name": "EOSC Node Latvia",
       "checks": [
         {
@@ -4313,7 +5307,7 @@
       "probe": {
         "url": "https://dv.dataverse.lv/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.79,
+        "seconds": 0.58,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
