@@ -183,10 +183,29 @@ with their names and URLs; see
 uv sync
 uv run catalogue-check version
 uv run catalogue-check catalogues   # list and validate catalogues.yaml
-uv run catalogue-check report       # write site/results.json (add --no-probe for offline)
+uv run catalogue-check report       # check, probe and inventory every catalogue: site/results.json
 uv run catalogue-check bundle       # write results/index.html, the self-contained page
 uv run pytest -q
 ```
+
+`uv run catalogue-check --help` lists the commands, and
+`uv run catalogue-check <command> --help` explains one. `report` checks, probes
+and inventories every catalogue, and writes the results as JSON:
+
+- for each catalogue in `catalogues.yaml`: the checks of its entry, then one
+  request to its endpoint (the availability probe);
+- for each Service Catalogue that answered: every service it lists, read page
+  by page;
+- for each Research Product Catalogue that answered: the unique repositories
+  it provides and their number of records;
+- then the services by scientific domain and the unique repositories across
+  all catalogues.
+
+With `--no-probe`, only the configuration checks are written and no catalogue
+is contacted. A full run takes a few minutes. Its other options are `--file`
+(the configuration, default `catalogues.yaml`), `--out` (default
+`site/results.json`), `--junit` (pytest results to include), `--markdown` (the
+results also as Markdown) and `--helpdesks` (default `node-helpdesks.yaml`).
 
 Step by step, including adding a catalogue and re-running the suite online:
 [docs/deployment-guide.md](docs/deployment-guide.md).
