@@ -1,5 +1,5 @@
 {
-  "source": "docs/README.md, section \"The 19 tests\"",
+  "source": "docs/README.md, section \"The 23 tests\"",
   "note": "Tests 8 to 11 are cases of one parametrized test; each writes a small invalid file to a temporary directory and expects a ConfigError with the given message.",
   "tests": {
     "test_the_first_catalogues_are_configured": {
@@ -113,8 +113,32 @@
     "test_report_without_probe_writes_per_catalogue_checks": {
       "n": 19,
       "file": "test_cli.py",
-      "asserts": "catalogue-check report --no-probe writes JSON with 25 catalogues. Each has a node name, no probe result, and all its configuration checks passing.",
+      "asserts": "catalogue-check report --no-probe writes JSON with 25 catalogues. Each has a node name, no probe result, no service inventory, and all its configuration checks passing.",
       "why": "The results page's data file is built correctly, without using the network."
+    },
+    "test_inventory_reads_a_catalogue_of_one_page": {
+      "n": 20,
+      "file": "test_inventory.py",
+      "asserts": "A catalogue of 6 services on one page is read in 1 request, with no paging parameters. Each service keeps its id, name, webpage, a plain-text summary (HTML and entities removed) and its scientific domains as labels.",
+      "why": "The count on each card and the list in the pop-up come from this reduction of each record."
+    },
+    "test_inventory_pages_with_from_and_quantity": {
+      "n": 21,
+      "file": "test_inventory.py",
+      "asserts": "A catalogue of 21 services, 10 per page, is read completely in 2 requests; the second asks for from=10 and quantity=100.",
+      "why": "Catalogues larger than one page, such as Data Terra and PaNOSC, are listed in full."
+    },
+    "test_inventory_copes_with_a_server_that_ignores_from": {
+      "n": 22,
+      "file": "test_inventory.py",
+      "asserts": "A server that ignores from but honours quantity still yields all 34 distinct services, and the inventory notes that from was ignored.",
+      "why": "The D4Science catalogues (DTO, Italy) behave this way; duplicates must not inflate the count."
+    },
+    "test_inventory_reports_a_listing_short_of_the_declared_total": {
+      "n": 23,
+      "file": "test_inventory.py",
+      "asserts": "A catalogue that declares 5 services but returns only 3 is reported as incomplete (3 of 5), stops after a page with nothing new, and says so in a note.",
+      "why": "A count on a card never hides a gap between what a catalogue declares and what it returns."
     }
   }
 }

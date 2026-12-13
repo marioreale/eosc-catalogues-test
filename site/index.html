@@ -23,7 +23,7 @@
       <p class="eyebrow">eosc-catalogues-test · results</p>
       <h1>EOSC Federation <span class="title-accent">Nodes Catalogues</span></h1>
       <p class="lede">This page reports the status and preliminary basic compliance tests outcome for the Nodes Catalogues (both Services and Research Products) that are contributed to the EOSC Exchange by the EOSC Production 1.0 Federation Nodes (excluding the EOSC EU Node [EEN] itself). These resources, in addition to the ones directly contributed by the EEN, are published by the <a href="https://open-science-cloud.ec.europa.eu/resources/all" target="_blank" rel="noopener">EEN Resource Hub</a>.</p>
-      <p class="lede">The test suite today only checks that each endpoint is configured correctly and answers in the right form. Every catalogue configured in <code>catalogues.yaml</code>, one card each, with the node that contributes it. Service Catalogues and Research Product Catalogues are reported separately. Further details on what the test suite tests <a href="#scope-dialog" id="scope-open" aria-haspopup="dialog">here</a>.</p>
+      <p class="lede">The test suite today checks that each endpoint is configured correctly and answers in the right form, and lists the services that each Service Catalogue contains. Every catalogue configured in <code>catalogues.yaml</code>, one card each, with the node that contributes it. Service Catalogues and Research Product Catalogues are reported separately. Further details on what the test suite tests <a href="#scope-dialog" id="scope-open" aria-haspopup="dialog">here</a>.</p>
       <p class="meta" id="meta">Loading results…</p>
 
       <div class="kpis" id="kpis" aria-live="polite"></div>
@@ -57,6 +57,12 @@
             <li>It also notes <code>total</code>, <code>totalCount</code> or <code>count</code> and the number of items on the first page, if it finds them.</li>
             <li>It does not check field names or types, or that the API follows the EEN services API.</li>
           </ul>
+          <p><b>Service inventory:</b> when the probe answered, every service of the catalogue is read, page by page (<code>from</code> and <code>quantity</code>).</p>
+          <ul>
+            <li>Each card shows how many services were listed, against the <code>total</code> the catalogue declares, and its three most frequent scientific domains.</li>
+            <li><b>List all</b> opens the list: name, abbreviation, a short summary, id, scientific domains and webpage of each service.</li>
+            <li>It notes a listing that stops short of the declared total, or a server that ignores <code>from</code>. These notes do not change the badge.</li>
+          </ul>
           <p><b>OAI-PMH (research products):</b> a single <code>?verb=Identify</code>.</p>
           <ul>
             <li>Green means HTTP 200, valid XML, no OAI-PMH <code>&lt;error&gt;</code>, and an <code>&lt;Identify&gt;</code> element.</li>
@@ -70,7 +76,7 @@
               <tr><td><b>OAI-PMH protocol</b></td><td>The other five verbs (<code>ListMetadataFormats</code>, <code>ListSets</code>, <code>ListIdentifiers</code>, <code>ListRecords</code>, <code>GetRecord</code>), resumption tokens, error codes for bad arguments, date ranges, XML schema validation of the responses</td></tr>
               <tr><td><b>OpenAIRE guidelines</b></td><td>Whether <code>oai_openaire</code> or <code>oai_datacite</code> is offered, the required elements, and the vocabularies</td></tr>
               <tr><td><b>EEN services API</b></td><td>The response schema, required fields, paging, filtering, versioning</td></tr>
-              <tr><td><b>Harvesting</b></td><td>Reading the whole catalogue, record counts against declared totals, duplicates, deleted records</td></tr>
+              <tr><td><b>Harvesting</b></td><td>OAI-PMH records (Research Product Catalogues are not read beyond Identify), deleted records; for Service Catalogues, the content of the records beyond the fields listed</td></tr>
               <tr><td><b>Metadata quality</b></td><td>Validation against DCAT or DCAT-AP (for example with SHACL), mandatory properties, licences, persistent identifiers</td></tr>
             </tbody>
           </table>
@@ -103,11 +109,15 @@
           <p>One request per endpoint during the run: <code>GET</code> the services endpoint (must answer 200 with JSON) or <code>?verb=Identify</code> on the OAI-PMH base URL (must answer 200 with an Identify response).</p>
         </div>
         <div class="scope-item">
+          <span class="tag tag-svc">Services</span>
+          <p>Service Catalogues only: the number of services the catalogue lists, read page by page during the run, and its most frequent scientific domains. <b>List all</b> opens every service with its summary, id, domains and webpage.</p>
+        </div>
+        <div class="scope-item">
           <span class="tag tag-quote">Source</span>
           <p>Endpoints come from the production sheet (<code>production_env_node_services.xlsx</code>, October 2026), the EOSC EU Node Resource Hub and, for Latvia, Scholarly Commons and Life Sciences Connect, the maintainer.</p>
         </div>
       </div>
-      <p class="caveat"><strong>Not tested:</strong> Full compliance with all the EEN services API or the OpenAIRE guidelines, harvesting of records, and metadata quality (DCAT/DCAT-AP). A green probe only means the endpoint is up and speaks the expected format.</p>
+      <p class="caveat"><strong>Not tested:</strong> Full compliance with all the EEN services API or the OpenAIRE guidelines, harvesting of OAI-PMH records, and metadata quality (DCAT/DCAT-AP). The services listed on the Service Catalogue cards are shown as the catalogues return them, without validation. A green probe only means the endpoint is up and speaks the expected format.</p>
     </section>
 
     <section id="services" class="group group-svc" aria-labelledby="svc-h">
@@ -143,6 +153,19 @@
         <div id="nd-why-row"><h4>What it means</h4><p>The endpoint answered the OAI-PMH <code>Identify</code> request correctly, so the catalogue is up. But the <code>baseURL</code> it declares about itself differs from the address queried. OAI-PMH 2.0 expects them to match; a harvester that trusts <code>Identify</code> would follow the declared address.</p></div>
         <p class="td-src">Recorded by the availability probe in this run. See the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#3-availability-probe" target="_blank" rel="noopener">documentation</a>.</p>
       </dialog>
+      <dialog id="svc-dialog" class="test-dialog kpi-dialog svc-dialog" aria-labelledby="sv-title">
+        <form method="dialog" class="td-close-form"><button class="td-close" aria-label="Close">×</button></form>
+        <p class="td-n" id="sv-n"></p>
+        <h3 id="sv-title" class="td-name td-label"></h3>
+        <p class="kd-intro"><code id="sv-endpoint" class="td-value"></code></p>
+        <p id="sv-meta" class="kd-intro"></p>
+        <ul id="sv-notes" class="nd-list" hidden></ul>
+        <div class="sv-tools"><input id="sv-filter" type="search" placeholder="Filter by name, id, summary or domain" aria-label="Filter the services"><span id="sv-count" class="kd-sub" aria-live="polite"></span></div>
+        <div id="sv-body" class="kd-body">
+          <table class="kd-table"><thead><tr><th>#</th><th>Service, summary and id</th><th>Scientific domains</th><th>Webpage</th></tr></thead><tbody id="sv-tbody"></tbody></table>
+        </div>
+        <p class="td-src">Read from the catalogue's services API in this run (<code>GET</code>, then <code>from</code> and <code>quantity</code> for further pages). The summary is the service's tagline or the start of its description. Listing the services does not validate them.</p>
+      </dialog>
       <dialog id="check-dialog" class="test-dialog" aria-labelledby="cd-name">
         <form method="dialog" class="td-close-form"><button class="td-close" aria-label="Close">×</button></form>
         <p class="td-n" id="cd-n"></p>
@@ -165,7 +188,7 @@
         <p id="td-asserts"></p>
         <div id="td-why-row"><h4>Why</h4><p id="td-why"></p></div>
         <p id="td-param" class="td-param" hidden></p>
-        <p class="td-src">From the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-19-tests" target="_blank" rel="noopener">documentation</a>.</p>
+        <p class="td-src">From the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-23-tests" target="_blank" rel="noopener">documentation</a>.</p>
       </dialog>
     </section>
   </main>

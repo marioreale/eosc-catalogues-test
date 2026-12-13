@@ -7,7 +7,7 @@ runs it and what each test asserts.
 - [The configuration file](#the-configuration-file)
 - [The three layers of checks](#the-three-layers-of-checks)
 - [Workflows](#workflows)
-- [The 19 tests](#the-19-tests)
+- [The 23 tests](#the-23-tests)
 - [What the results page shows](#what-the-results-page-shows)
 - [What is not tested](#what-is-not-tested)
 - [Running it locally](#running-it-locally)
@@ -25,8 +25,9 @@ Three layers act on it:
 | Layer | Where | Network | What it does |
 |---|---|---|---|
 | Validation | `src/catalogue_check/config.py` | no | Rejects a malformed file before anything else runs. |
-| Test suite | `tests/` (pytest) | no | 19 tests: the committed file and the validation rules. |
+| Test suite | `tests/` (pytest) | no | 23 tests: the committed file, the validation rules and the service inventory. |
 | Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded. |
+| Service inventory | `src/catalogue_check/report.py` | yes | Every service of each Service Catalogue that answered, read page by page. |
 
 The probe and the test results are written to `site/results.json`. They can
 be seen in two places:
@@ -110,12 +111,14 @@ flowchart TD
 
 ### 2. Test suite
 
-pytest runs 19 tests in two files; they are described [below](#the-19-tests).
+pytest runs 23 tests in three files; they are described [below](#the-23-tests).
 None of them uses the network.
 
 - `tests/test_config.py` checks the committed `catalogues.yaml` and proves that
   bad entries are rejected.
 - `tests/test_cli.py` runs the command-line tool.
+- `tests/test_inventory.py` reads small catalogues served by `httpx.MockTransport`
+  and checks the paging of the service inventory.
 
 ### 3. Availability probe
 
@@ -157,6 +160,38 @@ card on the page shows them:
 | `source` | Endpoint taken from the production sheet | `source: production` |
 | `source` | Resource Hub entry names its Hub record | `source: resource-hub`, with no `listed` and `Hub record 21.11166/` in `note` |
 | `source` | Maintainer entry says when it was added | `source: maintainer`, with no `listed` and `Added on ` in `note` |
+
+### 4. Service inventory
+
+For each Service Catalogue whose probe answered, `catalogue-check report` then
+reads every service the catalogue lists. It is a separate step: the probe
+itself still sends one request.
+
+```mermaid
+flowchart TD
+    A([Service Catalogue, probe passed]) --> G["GET endpoint"]
+    G --> R["add the items not seen yet<br/>(keyed by id)"]
+    R --> C{"fewer listed than the total declared?"}
+    C -- no --> D([done: listed = total])
+    C -- yes --> Q["GET endpoint?from=N&quantity=100<br/>(N = services listed so far)"]
+    Q --> N{"anything new?"}
+    N -- yes --> R
+    N -- no --> S([stop: note 'declares a total of X, but Y'])
+```
+
+- At most 50 requests per catalogue; an HTTP or JSON error stops the listing
+  with a note.
+- A server that answers with a different `from` than asked is noted ("ignored
+  the from parameter"); duplicates are skipped, so the count stays right. The
+  D4Science catalogues (DTO, Italy) do this today.
+- Each service is reduced to `id`, `name`, `abbreviation`, `webpage`, a
+  `summary` (the `tagline`, or the first 240 characters of the `description`,
+  without HTML) and its `scientificDomains` as labels.
+- The result is stored per catalogue as `inventory` in `results.json`:
+  `total_declared`, `listed`, `complete`, `requests`, `seconds`, `notes`,
+  `services`.
+
+Inventory notes appear in the pop-up only; they do not change the card's badge.
 
 Each card shows one of the two `source` checks, so OAI-PMH cards show six
 checks and Service Catalogue cards show five.
@@ -228,7 +263,7 @@ sequenceDiagram
     end
 ```
 
-## The 19 tests
+## The 23 tests
 
 ### `tests/test_config.py`: the committed file and the validation rules
 
@@ -261,7 +296,19 @@ case writes a small invalid file to a temporary directory and expects a
 | 16 | `test_catalogues_lists_the_configured_ones` | `catalogue-check catalogues` exits 0, lists `bbmri-eric-services`, and ends with `25 catalogue(s): 12 service, 13 research product.` | The listing command reads the committed file and counts it correctly. |
 | 17 | `test_an_empty_list_is_reported` | An empty `catalogues: []` file prints `No catalogues configured yet.` and exits 0. | An empty file is reported, not treated as an error. |
 | 18 | `test_a_bad_file_is_a_configuration_error` | An entry with only an `id` makes the command exit with status 2. | A malformed file stops the tool with a distinct exit code. |
-| 19 | `test_report_without_probe_writes_per_catalogue_checks` | `catalogue-check report --no-probe` writes JSON with 25 catalogues. Each has a node name, no probe result, and all its configuration checks passing. | The results page's data file is built correctly, without using the network. |
+| 19 | `test_report_without_probe_writes_per_catalogue_checks` | `catalogue-check report --no-probe` writes JSON with 25 catalogues. Each has a node name, no probe result, no service inventory, and all its configuration checks passing. | The results page's data file is built correctly, without using the network. |
+
+### `tests/test_inventory.py`: the service inventory
+
+Each test serves a small catalogue through `httpx.MockTransport`, in the EEN
+services API envelope `{total, from, to, results}`; no network is used.
+
+| # | Test | What it asserts | Why |
+|---|---|---|---|
+| 20 | `test_inventory_reads_a_catalogue_of_one_page` | A catalogue of 6 services on one page is read in 1 request, with no paging parameters. Each service keeps its id, name, webpage, a plain-text summary and its scientific domains as labels. | The count on each card and the list in the pop-up come from this reduction of each record. |
+| 21 | `test_inventory_pages_with_from_and_quantity` | A catalogue of 21 services, 10 per page, is read completely in 2 requests; the second asks for `from=10&quantity=100`. | Catalogues larger than one page, such as Data Terra and PaNOSC, are listed in full. |
+| 22 | `test_inventory_copes_with_a_server_that_ignores_from` | A server that ignores `from` but honours `quantity` still yields all 34 distinct services, and the inventory notes that `from` was ignored. | The D4Science catalogues (DTO, Italy) behave this way; duplicates must not inflate the count. |
+| 23 | `test_inventory_reports_a_listing_short_of_the_declared_total` | A catalogue that declares 5 services but returns 3 is reported as incomplete (3 of 5), stops after a page with nothing new, and says so in a note. | A count on a card never hides a gap between what a catalogue declares and what it returns. |
 
 On the [results page](https://marioreale.github.io/eosc-catalogues-test/),
 selecting a test in the Test suite list opens these descriptions. They are kept
@@ -276,6 +323,13 @@ opens, in a new tab, the node's page on eosc.eu, the one linked from the node's
 card in the EOSC Nodes tab of [Building the EOSC Federation](https://eosc.eu/building-the-eosc-federation)
 (for example `https://eosc.eu/building-the-eosc-federation/eosc-node-czechia`). The same page is
 published on GitHub Pages and copied to `results/` in the repository.
+
+Each Service Catalogue card also has a **Services** row: the number of services
+listed in this run, the total the catalogue declares, the number of requests, and
+its three most frequent scientific domains. **List all** opens a pop-up with
+every service, sorted by name: name and abbreviation, summary, id, scientific
+domains and a link to its webpage, with a filter box. Inventory notes, if any,
+are shown at the top of the pop-up.
 
 | Badge | Meaning |
 |---|---|
@@ -292,7 +346,7 @@ listing what it counts, from the same `results.json`:
 
 | Box | Pop-up |
 |---|---|
-| Service Catalogues | Each Service Catalogue, its endpoint and its contributing node. |
+| Service Catalogues | Each Service Catalogue, its endpoint, its contributing node and the number of services it lists; selecting the number opens the list of its services. |
 | Research Product Catalogues | Each Research Product Catalogue, its OAI-PMH base URL and its contributing node. |
 | contributing nodes | Each node with the catalogues it contributes, marked Service or Research Product. |
 | endpoints answered the probe | Each endpoint queried, its node and the probe result (HTTP status, time); endpoints that did not answer first. |
@@ -302,7 +356,9 @@ listing what it counts, from the same `results.json`:
 
 - Compliance with the EOSC EU Node services API schema or the OpenAIRE
   guidelines.
-- Harvesting: no `ListRecords`, `ListSets` or paging is requested.
+- OAI-PMH harvesting: no `ListRecords`, `ListSets` or paging is requested.
+- Validation of the service records: the inventory lists what each Service
+  Catalogue returns, without checking it against the EEN services API schema.
 - Metadata quality, including DCAT/DCAT-AP.
 - Authentication, rate limits, or behaviour over time; each run sends a single
   request per endpoint.
@@ -315,7 +371,7 @@ format at the time of the run.
 ```sh
 uv sync --locked
 uv run ruff check src tests
-uv run pytest -q                                   # the 19 tests, offline
+uv run pytest -q                                   # the 23 tests, offline
 uv run catalogue-check catalogues                  # list and validate catalogues.yaml
 uv run catalogue-check report --no-probe           # results.json without network
 uv run pytest -q --junitxml=junit.xml

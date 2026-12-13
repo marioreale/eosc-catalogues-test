@@ -7,12 +7,18 @@ Two kinds of result, kept apart:
 - an availability probe: one HTTP request per endpoint (GET /services for a
   Service Catalogue, ?verb=Identify for an OAI-PMH base URL). An answer shows
   that the endpoint is up and speaks the expected format, nothing about
-  compliance or record quality.
+  compliance or record quality;
+- a service inventory, for Service Catalogues whose probe answered: every
+  service the catalogue lists, read page by page with the EEN services API
+  paging parameters (from, quantity), with its id, name, webpage, a short
+  summary and its scientific domains. It shows what a catalogue contains; it
+  does not validate the records.
 """
 
 from __future__ import annotations
 
 import base64
+import html as html_lib
 import json
 import os
 import re
@@ -120,6 +126,132 @@ def _probe_oai(r: httpx.Response) -> tuple[bool, str, dict]:
     return True, "Answered Identify", facts
 
 
+PAGE_SIZE = 100   # services asked for per page by the inventory
+MAX_PAGES = 50    # hard stop for the inventory, whatever the server answers
+SUMMARY_CHARS = 240
+
+
+def _service_page(body: object) -> tuple[list[dict], int | None]:
+    """The items of one page of a services response, and the declared total."""
+    if isinstance(body, list):
+        return [i for i in body if isinstance(i, dict)], None
+    if not isinstance(body, dict):
+        return [], None
+    total = next((body[k] for k in ("total", "totalCount", "count")
+                  if isinstance(body.get(k), int) and not isinstance(body.get(k), bool)), None)
+    items = next((body[k] for k in ("results", "items", "data", "services")
+                  if isinstance(body.get(k), list)), [])
+    return [i for i in items if isinstance(i, dict)], total
+
+
+def _plain(text: object) -> str:
+    """Text without HTML tags or entities, on one line."""
+    text = re.sub(r"<[^>]+>", " ", str(text or ""))
+    return re.sub(r"\s+", " ", html_lib.unescape(text)).strip()
+
+
+def _shorten(text: str, limit: int = SUMMARY_CHARS) -> str:
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",;:.")
+    return cut + " …"
+
+
+def _vocab_label(value: object, prefix: str) -> str:
+    """'scientific_domain-natural_sciences' -> 'Natural sciences'."""
+    v = str(value or "")
+    if v.startswith(prefix):
+        v = v[len(prefix):]
+    v = v.replace("_", " ").replace("-", " · ").strip()
+    return v[:1].upper() + v[1:]
+
+
+def service_entry(item: dict) -> dict:
+    """One service of a catalogue, reduced to what the results page shows."""
+    s = item.get("service") if isinstance(item.get("service"), dict) else item
+    domains = []
+    for d in s.get("scientificDomains") or []:
+        label = _vocab_label(d.get("scientificDomain") if isinstance(d, dict) else d,
+                             "scientific_domain-")
+        if label and label not in domains:
+            domains.append(label)
+    summary = _plain(s.get("tagline")) or _shorten(_plain(s.get("description")))
+    return {
+        "id": str(item.get("id") or s.get("id") or ""),
+        "name": _plain(s.get("name")) or "(no name)",
+        "abbreviation": _plain(s.get("abbreviation")),
+        "webpage": str(s.get("webpage") or "").strip(),
+        "summary": summary,
+        "domains": domains,
+    }
+
+
+def inventory(c: Catalogue, client: httpx.Client) -> dict:
+    """Every service a Service Catalogue lists, read page by page.
+
+    The first request is the plain GET of the endpoint, as in the probe. While
+    fewer services than the declared total have been read, the next page is
+    asked for with from=<services read so far> and quantity=PAGE_SIZE. Items
+    already seen are skipped, so a server that ignores `from` but honours
+    `quantity` is still read completely; a page that brings nothing new ends
+    the listing.
+    """
+    started = time.monotonic()
+    services: dict[str, dict] = {}
+    notes: list[str] = []
+    requests = 0
+    total = None
+    ignored_from = False
+
+    def add(items: list[dict]) -> int:
+        new = 0
+        for item in items:
+            e = service_entry(item)
+            key = e["id"] or f"#{len(services)}"
+            if key not in services:
+                services[key] = e
+                new += 1
+        return new
+
+    params: dict | None = None
+    while requests < MAX_PAGES:
+        requests += 1
+        try:
+            r = client.get(c.endpoint, params=params)
+            r.raise_for_status()
+            body = r.json()
+        except (httpx.HTTPError, ValueError) as exc:
+            notes.append(f"Listing stopped after {len(services)} services: "
+                         f"{type(exc).__name__} on request {requests}")
+            break
+        items, declared = _service_page(body)
+        if total is None:
+            total = declared
+        if params and isinstance(body, dict) and body.get("from") not in (None, params["from"]):
+            ignored_from = True
+        if not add(items) and params:
+            break
+        if total is None or len(services) >= total:
+            break
+        params = {"from": len(services), "quantity": PAGE_SIZE}
+
+    if ignored_from:
+        notes.append("The server ignored the from parameter; the listing relied on quantity")
+    if total is not None and len(services) != total:
+        notes.append(f"Declares a total of {total}, but {len(services)} distinct services "
+                     "could be listed")
+    listed = sorted(services.values(), key=lambda e: e["name"].casefold())
+    return {
+        "total_declared": total,
+        "listed": len(listed),
+        "complete": total is None or len(listed) >= total,
+        "requests": requests,
+        "seconds": round(time.monotonic() - started, 2),
+        "notes": notes,
+        "services": listed,
+    }
+
+
 def probe(c: Catalogue, client: httpx.Client) -> dict:
     if c.protocol == "oai-pmh":
         url = c.endpoint + ("&" if "?" in c.endpoint else "?") + "verb=Identify"
@@ -158,11 +290,15 @@ def build(catalogues: list[Catalogue], do_probe: bool, tests: dict | None) -> di
                                    "Accept": "application/json, text/xml, */*"})
     with client:
         for c in catalogues:
+            p = probe(c, client) if do_probe else None
+            inv = (inventory(c, client)
+                   if p and p["outcome"] == "pass" and c.protocol == "een-services-api" else None)
             rows.append({
                 **asdict(c),
                 "node_name": NODE_NAMES.get(c.node, c.node),
                 "checks": config_checks(c),
-                "probe": probe(c, client) if do_probe else None,
+                "probe": p,
+                "inventory": inv,
             })
     return {
         "generated": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -228,6 +364,14 @@ def _probe_cell(p: dict | None) -> str:
     return f"{verdict} ({status}{p['seconds']} s)"
 
 
+def _services_cell(inv: dict | None) -> str:
+    if not inv:
+        return ""
+    if inv["complete"] or inv["total_declared"] is None:
+        return f"{inv['listed']} listed"
+    return f"{inv['listed']} of {inv['total_declared']} listed"
+
+
 def markdown(data: dict) -> str:
     """The results as Markdown, for reading on GitHub next to the copy of the page."""
     rows = data["catalogues"]
@@ -262,8 +406,12 @@ def markdown(data: dict) -> str:
     if t:
         lines.append(f"- Tests: {t['passed']} passed, {t['failed']} failed, "
                      f"{t['skipped']} skipped, of {t['total']}")
-    lines += ["", "| Node | Catalogue | Type | Checks | Probe | Notes |",
-              "|---|---|---|---|---|---|"]
+    inventories = [r for r in rows if r.get("inventory")]
+    if inventories:
+        lines.append(f"- Services listed: {sum(r['inventory']['listed'] for r in inventories)}"
+                     f" from {len(inventories)} Service Catalogues")
+    lines += ["", "| Node | Catalogue | Type | Checks | Probe | Services | Notes |",
+              "|---|---|---|---|---|---|---|"]
     for r in rows:
         ok = sum(c["passed"] for c in r["checks"])
         endpoint = r.get("display_endpoint") or r["endpoint"]
@@ -271,7 +419,27 @@ def markdown(data: dict) -> str:
         kind = TYPE_LABELS.get(r["type"], r["type"])
         lines.append(
             f"| {_cell(r['node_name'])} | [{_cell(r['name'])}]({endpoint}) | {kind}"
-            f" | {ok}/{len(r['checks'])} | {_probe_cell(r['probe'])} | {notes} |")
+            f" | {ok}/{len(r['checks'])} | {_probe_cell(r['probe'])}"
+            f" | {_services_cell(r.get('inventory'))} | {notes} |")
+    if inventories:
+        lines += ["", "## Services listed by each Service Catalogue", "",
+                  "Read from each catalogue's services API in this run, sorted by name.", ""]
+        for r in inventories:
+            inv = r["inventory"]
+            lines += ["<details>",
+                      f"<summary>{_cell(r['node_name'])} · {_cell(r['name'])}: "
+                      f"{_services_cell(inv)}</summary>", ""]
+            lines += [f"- {n}" for n in inv["notes"]]
+            if inv["notes"]:
+                lines.append("")
+            lines += ["| # | Service | Id | Scientific domains |", "|---|---|---|---|"]
+            for i, sv in enumerate(inv["services"], 1):
+                name = _cell(sv["name"])
+                if sv["webpage"].startswith(("http://", "https://")):
+                    name = f"[{name}]({sv['webpage'].replace(' ', '%20')})"
+                lines.append(f"| {i} | {name} | `{_cell(sv['id'])}` | "
+                             f"{_cell(', '.join(sv['domains']))} |")
+            lines += ["", "</details>", ""]
     lines += ["", "A green probe only means the endpoint is up and speaks the expected format;",
               "none of this is a compliance verdict.", ""]
     return "\n".join(lines)

@@ -1,0 +1,79 @@
+"""The service inventory: reading every service of a Service Catalogue.
+
+Each test serves a small catalogue from httpx.MockTransport, so no network is
+used. The pages follow the EEN services API envelope {total, from, to, results}.
+"""
+
+import httpx
+
+from catalogue_check.config import Catalogue
+from catalogue_check.report import inventory
+
+ENDPOINT = "https://x.example/services"
+
+
+def _catalogue() -> Catalogue:
+    return Catalogue(id="x-services", node="egi", name="X", type="service-catalogue",
+                     protocol="een-services-api", endpoint=ENDPOINT, source="production")
+
+
+def _item(n: int) -> dict:
+    return {"id": f"x:{n:02d}", "service": {
+        "name": f"Service {n:02d}", "webpage": f"https://x.example/{n}",
+        "description": f"<p>Service number&nbsp;{n}</p>",
+        "scientificDomains": [{"scientificDomain": "scientific_domain-natural_sciences"}]}}
+
+
+def _server(total: int, page: int, honour_from: bool = True, serve: int | None = None):
+    """A catalogue of `total` services, `page` per page unless quantity is given;
+    only the first `serve` services (default: all) can actually be returned."""
+    served = [_item(n) for n in range(1, (serve or total) + 1)]
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(dict(request.url.params))
+        start = int(request.url.params.get("from", 0)) if honour_from else 0
+        size = int(request.url.params.get("quantity", page))
+        chunk = served[start:start + size]
+        return httpx.Response(200, json={"total": total, "from": start,
+                                         "to": start + len(chunk), "results": chunk})
+
+    return httpx.Client(transport=httpx.MockTransport(handler)), calls
+
+
+def test_inventory_reads_a_catalogue_of_one_page():
+    client, calls = _server(total=6, page=10)
+    inv = inventory(_catalogue(), client)
+    assert (inv["total_declared"], inv["listed"], inv["complete"]) == (6, 6, True)
+    assert inv["requests"] == 1
+    assert calls == [{}]
+    first = inv["services"][0]
+    assert first == {"id": "x:01", "name": "Service 01", "abbreviation": "",
+                     "webpage": "https://x.example/1", "summary": "Service number 1",
+                     "domains": ["Natural sciences"]}
+    assert inv["notes"] == []
+
+
+def test_inventory_pages_with_from_and_quantity():
+    client, calls = _server(total=21, page=10)
+    inv = inventory(_catalogue(), client)
+    assert (inv["listed"], inv["complete"], inv["requests"]) == (21, True, 2)
+    assert calls[1] == {"from": "10", "quantity": "100"}
+    assert [s["id"] for s in inv["services"]] == [f"x:{n:02d}" for n in range(1, 22)]
+    assert inv["notes"] == []
+
+
+def test_inventory_copes_with_a_server_that_ignores_from():
+    client, _ = _server(total=34, page=10, honour_from=False)
+    inv = inventory(_catalogue(), client)
+    assert (inv["listed"], inv["complete"]) == (34, True)
+    assert len({s["id"] for s in inv["services"]}) == 34
+    assert any("ignored the from parameter" in n for n in inv["notes"])
+
+
+def test_inventory_reports_a_listing_short_of_the_declared_total():
+    client, _ = _server(total=5, page=10, serve=3)
+    inv = inventory(_catalogue(), client)
+    assert (inv["total_declared"], inv["listed"], inv["complete"]) == (5, 3, False)
+    assert inv["requests"] == 2   # the second page brings nothing new and ends the listing
+    assert any("total of 5, but 3" in n for n in inv["notes"])

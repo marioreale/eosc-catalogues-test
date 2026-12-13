@@ -46,5 +46,6 @@ def test_report_without_probe_writes_per_catalogue_checks(tmp_path: Path):
     assert len(data["catalogues"]) == 25
     for row in data["catalogues"]:
         assert row["probe"] is None
+        assert row["inventory"] is None
         assert row["node_name"]
         assert all(c["passed"] for c in row["checks"]), row["id"]

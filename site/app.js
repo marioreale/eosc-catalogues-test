@@ -77,10 +77,74 @@
         : esc(row.endpoint)}</div>
       <div class="row"><span>Config ${passed}/${row.checks.length}</span><div class="checks">${checks}</div></div>
       <div class="row"><span>Probe</span>${probe}</div>
+      ${row.type === 'service-catalogue' ? `<div class="row"><span>Services</span>${servicesRow(row)}</div>` : ''}
       <div class="row"><span>Source</span><div class="quote">${quoted.join('')}</div></div>
       ${row.note ? `<details class="note"><summary>Note</summary><p>${esc(row.note)}</p></details>` : ''}
     </article>`;
   }
+
+  // Service inventory: the number of services a Service Catalogue lists, and a
+  // button that opens #svc-dialog with all of them.
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  function servicesRow(row) {
+    const inv = row.inventory;
+    if (!inv) return `<span class="probe-line">${row.probe ? 'Not listed: the probe did not answer' : 'Not listed in this run'}</span>`;
+    const count = inv.complete || inv.total_declared == null
+      ? `<b class="svc-n">${inv.listed}</b> ${inv.listed === 1 ? 'service' : 'services'} listed`
+      : `<b class="svc-n">${inv.listed}</b> of ${inv.total_declared} services listed`;
+    const domains = {};
+    inv.services.forEach((s) => s.domains.forEach((d) => { domains[d] = (domains[d] || 0) + 1; }));
+    const top = Object.entries(domains).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3);
+    return `<div class="svc-sum">
+        <span class="probe-line">${count}</span>
+        ${inv.listed ? `<button type="button" class="svc-open" data-svc="${esc(row.id)}" aria-haspopup="dialog" title="List all the services of this catalogue">List all ›</button>` : ''}
+        <div class="t">${inv.total_declared != null ? `total declared ${inv.total_declared} · ` : ''}${plural(inv.requests, 'request')} · ${inv.seconds}s${inv.notes.length ? ` · ${plural(inv.notes.length, 'note')}` : ''}</div>
+        ${top.length ? `<div class="facts">${top.map(([d, n]) => `<span class="fact">${esc(d)} <b>${n}</b></span>`).join('')}</div>` : ''}
+      </div>`;
+  }
+
+  function svcRows(list) {
+    return list.map((s, i) => `<tr data-q="${esc([s.name, s.abbreviation, s.id, s.summary, s.domains.join(' ')].join(' ').toLowerCase())}">
+      <td class="kd-i">${i + 1}</td>
+      <td><b>${esc(s.name)}</b>${s.abbreviation && s.abbreviation !== s.name ? ` <span class="svc-abbr">${esc(s.abbreviation)}</span>` : ''}
+        ${s.summary ? `<div class="kd-sub">${esc(s.summary)}</div>` : ''}
+        <div class="kd-url"><code>${esc(s.id)}</code></div></td>
+      <td>${s.domains.length ? s.domains.map((d) => `<span class="svc-dom">${esc(d)}</span>`).join(' ') : '<span class="kd-sub">–</span>'}</td>
+      <td>${/^https?:\/\//.test(s.webpage) ? `<a class="svc-web" href="${esc(s.webpage)}" target="_blank" rel="noopener" title="${esc(s.webpage)}">Webpage ↗</a>` : '<span class="kd-sub">–</span>'}</td>
+    </tr>`).join('');
+  }
+
+  function openServices(row, opener) {
+    const inv = row.inventory;
+    $('#sv-n').textContent = `${row.node_name} · Service Catalogue`;
+    $('#sv-title').textContent = `${plural(inv.listed, 'service')} · ${row.name}`;
+    $('#sv-endpoint').textContent = row.endpoint;
+    $('#sv-meta').textContent = (inv.total_declared != null ? `The catalogue declares a total of ${inv.total_declared}; ` : 'No total declared; ')
+      + `${inv.listed} distinct services were read in ${plural(inv.requests, 'request')} (${inv.seconds}s), sorted by name.`;
+    $('#sv-notes').innerHTML = inv.notes.map((n) => `<li>${esc(n)}</li>`).join('');
+    $('#sv-notes').hidden = !inv.notes.length;
+    $('#sv-tbody').innerHTML = svcRows(inv.services);
+    const q = $('#sv-filter');
+    q.value = '';
+    $('#sv-count').textContent = '';
+    const dlg = $('#svc-dialog');
+    dlg.returnFocusTo = opener;
+    dlg.showModal();
+    $('#sv-body').scrollTop = 0;
+  }
+  $('#sv-filter').addEventListener('input', (ev) => {
+    const q = ev.target.value.trim().toLowerCase();
+    let shown = 0;
+    const trs = document.querySelectorAll('#sv-tbody tr');
+    trs.forEach((tr) => { tr.hidden = !!q && !tr.dataset.q.includes(q); if (!tr.hidden) shown += 1; });
+    $('#sv-count').textContent = q ? `${shown} of ${trs.length} shown` : '';
+  });
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button.svc-open');
+    if (!b) return;
+    const row = rowsById.get(b.dataset.svc);
+    if (row && row.inventory) openServices(row, b);
+  });
 
   // Each summary box is a button: it opens #kpi-dialog with the items it counts.
   function kpi(cls, value, label, bar, key) {
@@ -95,9 +159,12 @@
   const typeTag = (r) => r.type === 'service-catalogue'
     ? '<span class="kd-type svc">Service</span>' : '<span class="kd-type rp">Research Product</span>';
 
-  function catalogueTable(list) {
-    return `<table class="kd-table"><thead><tr><th>#</th><th>Catalogue and endpoint</th><th>Contributing node</th></tr></thead><tbody>${
-      list.map((r, i) => `<tr><td class="kd-i">${i + 1}</td><td><b>${esc(r.name)}</b><div class="kd-url">${plain(endpointOf(r), r.display_endpoint || r.endpoint)}</div></td><td>${esc(r.node_name)}</td></tr>`).join('')
+  function catalogueTable(list, withServices) {
+    const svcCell = (r) => (r.inventory
+      ? `<td class="kd-nw"><button type="button" class="svc-open svc-open-sm" data-svc="${esc(r.id)}" aria-haspopup="dialog" title="List all the services of this catalogue">${r.inventory.listed} ›</button></td>`
+      : '<td class="kd-sub">–</td>');
+    return `<table class="kd-table"><thead><tr><th>#</th><th>Catalogue and endpoint</th><th>Contributing node</th>${withServices ? '<th>Services</th>' : ''}</tr></thead><tbody>${
+      list.map((r, i) => `<tr><td class="kd-i">${i + 1}</td><td><b>${esc(r.name)}</b><div class="kd-url">${plain(endpointOf(r), r.display_endpoint || r.endpoint)}</div></td><td>${esc(r.node_name)}</td>${withServices ? svcCell(r) : ''}</tr>`).join('')
     }</tbody></table>`;
   }
 
@@ -105,11 +172,15 @@
     const rows = data.catalogues;
     const svc = rows.filter((r) => r.type === 'service-catalogue');
     const rp = rows.filter((r) => r.type === 'research-product-catalogue');
-    if (key === 'svc') return {
-      title: `${svc.length} Service Catalogues`,
-      sub: 'Queried through the EOSC EU Node services API (GET /services).',
-      body: catalogueTable(svc),
-    };
+    if (key === 'svc') {
+      const listed = svc.reduce((n, r) => n + (r.inventory ? r.inventory.listed : 0), 0);
+      const read = svc.filter((r) => r.inventory).length;
+      return {
+        title: `${svc.length} Service Catalogues`,
+        sub: `Queried through the EOSC EU Node services API (GET /services). ${listed} services listed in this run, from ${read} of ${svc.length} catalogues; select a number to list them.`,
+        body: catalogueTable(svc, true),
+      };
+    }
     if (key === 'rp') return {
       title: `${rp.length} Research Product Catalogues`,
       sub: 'Queried through OAI-PMH (?verb=Identify) on the base URL.',
@@ -155,7 +226,7 @@
         sub: `pytest, same run: ${t.passed} passed, ${t.failed} failed, ${t.skipped} skipped. Failed tests are listed first.`,
         body: `<table class="kd-table"><thead><tr><th>#</th><th>Test</th><th>File</th><th>Outcome</th></tr></thead><tbody>${
           list.map((c, i) => `<tr><td class="kd-i">${i + 1}</td><td><code>${esc(c.name)}</code></td><td class="kd-nw"><code>${esc(c.file.replace(/^tests\./, ''))}.py</code></td><td><span class="td-outcome ${esc(c.outcome)}">${esc(OUTCOME[c.outcome] || c.outcome)}</span></td></tr>`).join('')
-        }</tbody></table><p class="td-src">What each test checks: see the <a href="#suite-h">Test suite</a> section below, or the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-19-tests" target="_blank" rel="noopener">documentation</a>.</p>`,
+        }</tbody></table><p class="td-src">What each test checks: see the <a href="#suite-h">Test suite</a> section below, or the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-23-tests" target="_blank" rel="noopener">documentation</a>.</p>`,
       };
     }
     return null;
@@ -192,7 +263,8 @@
 
     const nodeBar = '<div class="bar-mini">' + nodes.map(([id], i) => `<i style="background:${BAR_COLORS[i % 3]};width:${100 * rows.filter((r) => r.node === id).length / rows.length}%"></i>`).join('') + '</div>';
     $('#kpis').innerHTML = [
-      kpi('k-svc', svc.length, 'Service Catalogues', '', 'svc'),
+      kpi('k-svc', svc.length, 'Service Catalogues' + (svc.some((r) => r.inventory)
+        ? ` · ${svc.reduce((n, r) => n + (r.inventory ? r.inventory.listed : 0), 0)} services` : ''), '', 'svc'),
       kpi('k-rp', rp.length, 'Research Product Catalogues', '', 'rp'),
       kpi('', nodes.length, 'contributing nodes', nodeBar, 'nodes'),
       kpi(probed && up === probed ? 'k-pass' : 'k-fail', probed ? `${up}/${probed}` : '–', 'endpoints answered the probe', '', probed ? 'probe' : ''),
@@ -300,7 +372,7 @@
     if (row) loadCheckInfo().then((d) => openCheck(row, Number(b.dataset.k), d, b));
   });
 
-  // Test descriptions, the same as docs/README.md "The 19 tests".
+  // Test descriptions, the same as docs/README.md "The 23 tests".
   let descriptions = null;
   function loadDescriptions() {
     if (!descriptions) {
@@ -323,7 +395,7 @@
   function openTest(c, d, opener) {
     const dlg = $('#test-dialog');
     const info = describe(c.name, d);
-    $('#td-n').textContent = info ? `Test ${info.n} of 19 · ${info.file}` : c.file.replace(/^tests\./, '') + '.py';
+    $('#td-n').textContent = info ? `Test ${info.n} of ${Object.keys(d.tests || {}).length} · ${info.file}` : c.file.replace(/^tests\./, '') + '.py';
     $('#td-name').textContent = c.name;
     const o = $('#td-outcome');
     o.textContent = OUTCOME[c.outcome] || c.outcome;
@@ -345,7 +417,7 @@
     dlg.querySelector('.sd-body').scrollTop = 0;
   });
 
-  ['test-dialog', 'check-dialog', 'note-dialog', 'kpi-dialog', 'scope-dialog'].forEach((id) => {
+  ['test-dialog', 'check-dialog', 'note-dialog', 'kpi-dialog', 'scope-dialog', 'svc-dialog'].forEach((id) => {
     const dlg = document.getElementById(id);
     if (!dlg) return;
     dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });

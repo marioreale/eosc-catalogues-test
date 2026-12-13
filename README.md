@@ -46,6 +46,12 @@ the [deployment guide](docs/deployment-guide.md).
 queried through the EOSC EU Node services API (`GET /services`) and 13 Research
 Product Catalogues queried through OAI-PMH.
 
+For each Service Catalogue, the results page also shows how many services it
+lists, read page by page during the run, and a **List all** pop-up with every
+service (name, summary, id, scientific domains, webpage). In the run of 13
+December 2026 the 12 Service Catalogues listed **134 services**, from 1 (Life
+Sciences Connect) to 34 (EOSC DTO).
+
 Every endpoint but those of Poland, Latvia, Scholarly Commons and Life
 Sciences Connect comes from the production sheet
 `production_env_node_services.xlsx` (shared in October 2026): its "Service
@@ -118,7 +124,9 @@ Each run:
 2. runs `catalogue-check report`, which, for each catalogue, evaluates the
    configuration checks entry by entry and sends one request to its endpoint
    (`GET` for a Service Catalogue, `?verb=Identify` for OAI-PMH), recording
-   the HTTP status, the time taken and a few facts from the answer;
+   the HTTP status, the time taken and a few facts from the answer; for each
+   Service Catalogue that answered, it then reads every service it lists, page
+   by page (the service inventory);
 3. writes the self-contained copy of the page to `results/` (`catalogue-check
    bundle`) and commits it, as `github-actions[bot]`;
 4. publishes `site/` (static HTML reading `results.json`) to GitHub Pages.
@@ -127,6 +135,9 @@ A card is green when the endpoint answered in the expected format, amber when
 it answered but something deserves a look (for example an Identify `baseURL`
 that differs from the endpoint queried) or timed out, and red when it did not
 answer or a configuration check failed. None of this is a compliance verdict.
+Each Service Catalogue card also shows the number of services listed and a
+**List all** button that opens them all in a pop-up; see
+[What the results page shows](docs/README.md#what-the-results-page-shows).
 
 ```bash
 uv sync

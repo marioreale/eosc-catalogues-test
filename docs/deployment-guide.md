@@ -41,7 +41,7 @@ git clone https://github.com/marioreale/eosc-catalogues-test.git
 cd eosc-catalogues-test
 uv sync                              # creates .venv/ from uv.lock
 uv run catalogue-check version       # prints the version: the tool is installed
-uv run pytest -q                     # 19 passed
+uv run pytest -q                     # 23 passed
 ```
 
 If uv is not installed yet: `curl -LsSf https://astral.sh/uv/install.sh | sh`
@@ -84,7 +84,7 @@ The other settings live in code and rarely change:
 
 ```bash
 uv run catalogue-check catalogues          # list and validate catalogues.yaml
-uv run pytest -q --junitxml=junit.xml      # the 19 tests, no network
+uv run pytest -q --junitxml=junit.xml      # the 23 tests, no network
 uv run catalogue-check report --junit junit.xml \
     --out site/results.json --markdown results/README.md
                                            # probe every endpoint once (network)
@@ -252,7 +252,7 @@ numbers are updated:
 Then update the same numbers where they are described:
 
 - `site/test-descriptions.json` (pop-ups of tests 1, 16 and 19);
-- `docs/README.md` (configuration section, diagrams, "The 19 tests");
+- `docs/README.md` (configuration section, diagrams, "The 23 tests");
 - `docs/img/overview.svg` (the three sources, "25 entries · 16 nodes" and the two type counts);
 - `README.md` ("Status": the counts and the table of nodes and catalogues).
 
@@ -267,7 +267,7 @@ git grep -n -i -E "\b25\b|16 nodes|12 service|13 research|18 known" -- . ':!uv.l
 ```bash
 uv run catalogue-check catalogues                # the new entry is listed, the totals are right
 uv run ruff check src tests
-uv run pytest -q                                 # 19 passed
+uv run pytest -q                                 # 23 passed
 uv run catalogue-check report --out /tmp/r.json  # probe: look at the new entry
 python3 -c "import json; [print(r['id'], r['probe']['outcome'], r['probe']['summary']) for r in json.load(open('/tmp/r.json'))['catalogues'] if r['id'] == 'eosc-de-services']"
 git pull --rebase                                # take the workflow's latest results/ commit
@@ -285,7 +285,7 @@ Two workflows run on GitHub Actions:
 
 | Workflow | Runs when | Does |
 |---|---|---|
-| `tests` | every push and pull request, or by hand | ruff and the 19 tests; goes red if one fails |
+| `tests` | every push and pull request, or by hand | ruff and the 23 tests; goes red if one fails |
 | `results page` | every push to `main`, or by hand | tests, probe of every endpoint, results page on GitHub Pages, self-contained copy committed to `results/` |
 
 So **a push to `main` re-runs everything and re-publishes the results**. To
