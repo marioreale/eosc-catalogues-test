@@ -58,6 +58,16 @@ kept in `node-helpdesks.yaml`. In the run of 13
 December 2026 the 12 Service Catalogues listed **134 services**, from 1 (Life
 Sciences Connect) to 34 (EOSC DTO).
 
+For each Research Product Catalogue, the card shows how many different, unique
+repositories it provides, with a **List all** pop-up giving the name and URLs
+of each one (homepage, and OAI-PMH or source URL) and its number of records.
+Ten catalogues are one repository each; the aggregators are counted from their
+records' OAI-PMH provenance (Czech National Metadata Directory: 3, with
+LINDAT/CLARIAH-CZ and Zenodo), from a source label of their records (Data
+Terra: 4, MTEP, NFDI4Earth, HAL and the Data Terra Service Database), or from
+their list of data providers (B2FIND: 95). See
+[Repositories](docs/README.md#5-repositories).
+
 Every endpoint but those of Poland, Latvia, Scholarly Commons and Life
 Sciences Connect comes from the production sheet
 `production_env_node_services.xlsx` (shared in October 2026): its "Service
@@ -132,7 +142,8 @@ Each run:
    (`GET` for a Service Catalogue, `?verb=Identify` for OAI-PMH), recording
    the HTTP status, the time taken and a few facts from the answer; for each
    Service Catalogue that answered, it then reads every service it lists, page
-   by page (the service inventory);
+   by page (the service inventory), and for each Research Product Catalogue the
+   repositories it provides;
 3. writes the self-contained copy of the page to `results/` (`catalogue-check
    bundle`) and commits it, as `github-actions[bot]`;
 4. publishes `site/` (static HTML reading `results.json`) to GitHub Pages.
@@ -142,7 +153,9 @@ it answered but something deserves a look (for example an Identify `baseURL`
 that differs from the endpoint queried) or timed out, and red when it did not
 answer or a configuration check failed. None of this is a compliance verdict.
 Each Service Catalogue card also shows the number of services listed and a
-**List all** button that opens them all in a pop-up; see
+**List all** button that opens them all in a pop-up; each Research Product
+Catalogue card, the number of unique repositories it provides and a pop-up
+with their names and URLs; see
 [What the results page shows](docs/README.md#what-the-results-page-shows).
 
 ```bash

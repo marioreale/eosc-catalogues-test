@@ -7,7 +7,8 @@ runs it and what each test asserts.
 - [The configuration file](#the-configuration-file)
 - [The three layers of checks](#the-three-layers-of-checks)
 - [Workflows](#workflows)
-- [The 25 tests](#the-25-tests)
+- [Repositories](#5-repositories)
+- [The 33 tests](#the-33-tests)
 - [What the results page shows](#what-the-results-page-shows)
 - [What is not tested](#what-is-not-tested)
 - [Running it locally](#running-it-locally)
@@ -25,7 +26,7 @@ Three layers act on it:
 | Layer | Where | Network | What it does |
 |---|---|---|---|
 | Validation | `src/catalogue_check/config.py` | no | Rejects a malformed file before anything else runs. |
-| Test suite | `tests/` (pytest) | no | 25 tests: the committed file, the validation rules and the service inventory. |
+| Test suite | `tests/` (pytest) | no | 33 tests: the committed file, the validation rules, the service inventory and the repositories. |
 | Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded. |
 | Service inventory | `src/catalogue_check/report.py` | yes | Every service of each Service Catalogue that answered, read page by page. |
 
@@ -111,7 +112,7 @@ flowchart TD
 
 ### 2. Test suite
 
-pytest runs 25 tests in three files; they are described [below](#the-25-tests).
+pytest runs 33 tests in four files; they are described [below](#the-33-tests).
 None of them uses the network.
 
 - `tests/test_config.py` checks the committed `catalogues.yaml` and proves that
@@ -230,6 +231,31 @@ On the results page, selecting a tick opens a pop-up with the check, the
 value checked, when it passes, why it matters, and the tests that enforce the
 same rule. The texts are kept in `site/check-descriptions.json`.
 
+### 5. Repositories
+
+For each Research Product Catalogue whose probe answered, `catalogue-check
+report` then lists the different, unique repositories the catalogue provides.
+A catalogue is either one repository serving its own records or an aggregator
+of records from other repositories; the method is set per catalogue in
+`catalogues.yaml`, field `repositories`:
+
+| Method | Rule | Catalogues |
+|---|---|---|
+| `self` (default, no `repositories` field) | The catalogue is one repository, named by the `repositoryName` of its Identify answer; URL: its `website`, else the host of the endpoint. No further request. | BBMRI-ERIC, CERN Open Data, CNR IRIS, IRIS UniTo, RODARE, Zenodo, Most Wiedzy, RepOD, ROHub, DataverseLV |
+| `provenance` + `prefix` | Every record is read with `ListRecords` (and `resumptionToken`) and grouped by the `baseURL` of the innermost `<about><provenance><originDescription>`, the original source. Each origin is named by its own Identify answer when it is an OAI-PMH server, else by its host. Records without provenance are the catalogue's own. Optional `label` (`{namespace}local`, an element of the metadata naming the record's source) groups by that label first; optional `urls` gives the homepage of a label. | Data Terra (`dcat`, label `earthdata:source`), Czech National Metadata Directory (`oai_datacite`) |
+| `ckan-organizations` + `api` | The aggregator's CKAN `organization_list` (`all_fields=true`, 25 per page): each data provider with at least one record is one repository; its URL is the first link of its description, else its page on the aggregator. | B2FIND |
+
+- Deleted records are skipped. A provenance listing stops after 200 pages or
+  240 s with a note, and is then marked partial ("from X of Y records").
+- Zenodo is counted as one repository: the endpoint is all of Zenodo, and its
+  records carry no provenance.
+- The result is stored per catalogue as `repositories` in `results.json`:
+  `method`, `count`, `complete`, `records_read`, `records_declared`,
+  `requests`, `seconds`, `notes`, and `repositories` (each with `name`, `url`,
+  `base_url`, `records` and `source`, sorted by number of records).
+
+Listing the repositories does not validate them, nor the records.
+
 ## Workflows
 
 Two GitHub Actions workflows run independently:
@@ -293,7 +319,7 @@ sequenceDiagram
     end
 ```
 
-## The 25 tests
+## The 33 tests
 
 ### `tests/test_config.py`: the committed file and the validation rules
 
@@ -342,6 +368,22 @@ services API envelope `{total, from, to, results}`; no network is used.
 | 24 | `test_contacts_and_domains_of_the_services` | The contact is the helpdesk page, else the helpdesk email (a URL given there counts as a page), else the first public contact; a security or main contact alone gives none. Grouping by domain puts a service with two domains under both, one with none under "No domain given", orders domains by size with "Other" last, and skips catalogues without an inventory. | The table "Services by scientific domain" and its pop-ups are built from exactly this. |
 | 25 | `test_helpdesk_falls_back_on_the_node_landing_page` | From the node landing page checks (eosc-basic-compliance, point 6), each node keeps the first route its landing page gives: a `mailto:` is a helpdesk email, a link named Contact a contact page; a node whose landing page could not be read (FIREWALL) has none. A service shows its own contact first, else its node helpdesk, else none. The grouping by domain carries the node helpdesk to every service. | The "Helpdesk contact" column of the domain pop-ups is built from exactly this, and says where each contact comes from. |
 
+### `tests/test_repositories.py`: the repositories of a Research Product Catalogue
+
+Each test serves a small catalogue through `httpx.MockTransport`; no network is
+used.
+
+| # | Test | What it asserts | Why |
+|---|---|---|---|
+| 26 | `test_a_single_repository_is_the_catalogue_itself` | Without a `repositories` field, the catalogue is one repository, named by its Identify `repositoryName`, with its website and endpoint, and no request is sent. | Ten of the thirteen catalogues are one repository each. |
+| 27 | `test_provenance_groups_records_by_their_innermost_origin` | Records read over two `ListRecords` pages are grouped by the innermost provenance `baseURL`; an origin is named by its Identify answer, else by its host; records without provenance are the catalogue's own; the second page is asked with `resumptionToken` only. | The Czech National Metadata Directory harvests LINDAT and Zenodo; a re-harvested record belongs to its original source. |
+| 28 | `test_a_source_label_names_the_repository_before_the_provenance` | With a `label` element, records are grouped by its value first, with the homepage from `urls`; records without the label fall back on their provenance. | Data Terra tells apart NFDI4Earth and its Service Database only by `earthdata:source`. |
+| 29 | `test_ckan_organizations_are_the_data_providers_of_an_aggregator` | Each CKAN organization with records is one repository, its URL the first link of its description, else its page on the aggregator; empty ones are left out with a note. | B2FIND's data providers are its organizations. |
+| 30 | `test_bad_repositories_settings_are_rejected[…unknown repositories method]` | An unknown method is rejected. | Only the three methods exist. |
+| 31 | `test_bad_repositories_settings_are_rejected[…needs a prefix]` | `provenance` without a `prefix` is rejected. | ListRecords needs a metadataPrefix. |
+| 32 | `test_bad_repositories_settings_are_rejected[…https api URL]` | `ckan-organizations` with an `http://` api is rejected. | HTTPS only. |
+| 33 | `test_bad_repositories_settings_are_rejected[…https URLs]` | A `urls` entry that is not an `https://` URL is rejected. | Homepages set by hand are HTTPS too. |
+
 On the [results page](https://marioreale.github.io/eosc-catalogues-test/),
 selecting a test in the Test suite list opens these descriptions. They are kept
 in `site/test-descriptions.json`.
@@ -376,6 +418,13 @@ node helpdesk found on the node landing page (NLP, see
 [Node helpdesks](#node-helpdesks-nlp)); each contact says which of the two it
 is. The same grouping is in `results/README.md`.
 
+Each Research Product Catalogue card has a **Repositories** row: the number of
+different, unique repositories the catalogue provides, how they were found
+(see [Repositories](#5-repositories)), and the records and requests read.
+**List all** opens a pop-up with every repository: its name, its homepage, its
+OAI-PMH or source URL, its number of records and how it was found, with a
+filter box. `results/README.md` lists them too, per catalogue.
+
 | Badge | Meaning |
 |---|---|
 | UP | All configuration checks passed, and the probe passed with no observation. |
@@ -392,7 +441,7 @@ listing what it counts, from the same `results.json`:
 | Box | Pop-up |
 |---|---|
 | Service Catalogues | Each Service Catalogue, its endpoint, its contributing node and the number of services it lists; selecting the number opens the list of its services. |
-| Research Product Catalogues | Each Research Product Catalogue, its OAI-PMH base URL and its contributing node. |
+| Research Product Catalogues | Each Research Product Catalogue, its OAI-PMH base URL, its contributing node and the number of repositories it provides; selecting the number opens the list of its repositories. |
 | contributing nodes | Each node with the catalogues it contributes, marked Service or Research Product. |
 | endpoints answered the probe | Each endpoint queried, its node and the probe result (HTTP status, time); endpoints that did not answer first. |
 | tests passed | Each test case, its file and its outcome; failed tests first. |
@@ -401,7 +450,9 @@ listing what it counts, from the same `results.json`:
 
 - Compliance with the EOSC EU Node services API schema or the OpenAIRE
   guidelines.
-- OAI-PMH harvesting: no `ListRecords`, `ListSets` or paging is requested.
+- OAI-PMH harvesting: `ListRecords` is read only for the aggregators whose
+  repositories are found by provenance (Data Terra, Czech National Metadata
+  Directory), to count each record's source; records are not validated or kept.
 - Validation of the service records: the inventory lists what each Service
   Catalogue returns, without checking it against the EEN services API schema.
 - Metadata quality, including DCAT/DCAT-AP.
@@ -416,7 +467,7 @@ format at the time of the run.
 ```sh
 uv sync --locked
 uv run ruff check src tests
-uv run pytest -q                                   # the 25 tests, offline
+uv run pytest -q                                   # the 33 tests, offline
 uv run catalogue-check catalogues                  # list and validate catalogues.yaml
 uv run catalogue-check report --no-probe           # results.json without network
 uv run pytest -q --junitxml=junit.xml

@@ -78,6 +78,7 @@
       <div class="row"><span>Config ${passed}/${row.checks.length}</span><div class="checks">${checks}</div></div>
       <div class="row"><span>Probe</span>${probe}</div>
       ${row.type === 'service-catalogue' ? `<div class="row"><span>Services</span>${servicesRow(row)}</div>` : ''}
+      ${row.type === 'research-product-catalogue' ? `<div class="row"><span>Repositories</span>${reposRow(row)}</div>` : ''}
       <div class="row"><span>Source</span><div class="quote">${quoted.join('')}</div></div>
       ${row.note ? `<details class="note"><summary>Note</summary><p>${esc(row.note)}</p></details>` : ''}
     </article>`;
@@ -132,8 +133,69 @@
     dlg.showModal();
     $('#sv-body').scrollTop = 0;
   }
-  // The filter boxes of #svc-dialog and #dom-dialog.
-  [['#sv-filter', '#sv-tbody', '#sv-count'], ['#dm-filter', '#dm-tbody', '#dm-count']].forEach(([input, body, count]) => {
+  // Repositories: the distinct repositories a Research Product Catalogue
+  // provides, and a button that opens #repo-dialog with all of them.
+  const REPO_METHOD = {
+    self: 'the catalogue is one repository',
+    provenance: 'grouped by the records\' OAI-PMH provenance',
+    'ckan-organizations': 'the aggregator\'s data providers (CKAN organizations)',
+  };
+  function reposRow(row) {
+    const r = row.repositories;
+    if (!r) return `<span class="probe-line">${row.probe ? 'Not listed: the probe did not answer' : 'Not listed in this run'}</span>`;
+    const what = r.count === 1 ? 'unique repository' : 'unique repositories';
+    const partial = !r.complete && r.records_declared != null ? ` · from ${r.records_read} of ${r.records_declared} records` : '';
+    const read = r.method === 'self' ? 'no further request'
+      : `${r.records_read != null ? `${r.records_read.toLocaleString('en')} records · ` : ''}${plural(r.requests, 'request')} · ${r.seconds}s`;
+    return `<div class="svc-sum">
+        <span class="probe-line"><b class="svc-n">${r.count}</b> ${what}${partial}</span>
+        ${r.count ? `<button type="button" class="svc-open repo-open" data-repo="${esc(row.id)}" aria-haspopup="dialog" title="List the repositories of this catalogue">List all ›</button>` : ''}
+        <div class="t">${esc(REPO_METHOD[r.method] || r.method)} · ${read}${r.notes.length ? ` · ${plural(r.notes.length, 'note')}` : ''}</div>
+      </div>`;
+  }
+
+  const link = (u, text) => (/^https?:\/\//.test(u || '')
+    ? `<a class="svc-web" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(u)}">${esc(text || u)} ↗</a>`
+    : '<span class="kd-sub">–</span>');
+  function repoRows(list) {
+    return list.map((x, i) => `<tr data-q="${esc([x.name, x.url, x.base_url, x.source].join(' ').toLowerCase())}">
+      <td class="kd-i">${i + 1}</td>
+      <td data-label="Repository"><b>${esc(x.name)}</b></td>
+      <td data-label="Repository URL">${link(x.url)}</td>
+      <td data-label="OAI-PMH or source URL">${x.base_url ? `<div class="kd-url"><code>${esc(x.base_url)}</code></div>` : '<span class="kd-sub">–</span>'}</td>
+      <td class="kd-nw" data-label="Records">${x.records != null ? x.records.toLocaleString('en') : '<span class="kd-sub">–</span>'}</td>
+      <td data-label="How found"><span class="kd-sub">${esc(x.source)}</span></td>
+    </tr>`).join('');
+  }
+
+  function openRepos(row, opener) {
+    const r = row.repositories;
+    $('#rp-n').textContent = `${row.node_name} · Research Product Catalogue`;
+    $('#rp-title').textContent = `${r.count} ${r.count === 1 ? 'unique repository' : 'unique repositories'} · ${row.name}`;
+    $('#rp-endpoint').textContent = row.display_endpoint || row.endpoint;
+    let meta = `How found: ${REPO_METHOD[r.method] || r.method}. `;
+    if (r.method === 'self') meta += 'Named by the catalogue\'s Identify answer (repositoryName); no further request.';
+    else meta += `${r.records_read != null ? `${r.records_read.toLocaleString('en')} records read` : ''}${r.records_declared != null ? ` of ${r.records_declared.toLocaleString('en')} declared` : ''} in ${plural(r.requests, 'request')} (${r.seconds}s)${r.complete ? '' : ', partial'}. Sorted by number of records.`;
+    $('#rp-meta').textContent = meta;
+    $('#rp-notes').innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join('');
+    $('#rp-notes').hidden = !r.notes.length;
+    $('#rp-tbody').innerHTML = repoRows(r.repositories);
+    $('#rp-filter').value = '';
+    $('#rp-count').textContent = '';
+    const dlg = $('#repo-dialog');
+    dlg.returnFocusTo = opener;
+    dlg.showModal();
+    $('#rp-body').scrollTop = 0;
+  }
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button.repo-open');
+    if (!b) return;
+    const row = rowsById.get(b.dataset.repo);
+    if (row && row.repositories) openRepos(row, b);
+  });
+
+  // The filter boxes of #svc-dialog and #dom-dialog and #repo-dialog.
+  [['#sv-filter', '#sv-tbody', '#sv-count'], ['#dm-filter', '#dm-tbody', '#dm-count'], ['#rp-filter', '#rp-tbody', '#rp-count']].forEach(([input, body, count]) => {
     $(input).addEventListener('input', (ev) => {
       const q = ev.target.value.trim().toLowerCase();
       let shown = 0;
@@ -270,12 +332,15 @@
   const typeTag = (r) => r.type === 'service-catalogue'
     ? '<span class="kd-type svc">Service</span>' : '<span class="kd-type rp">Research Product</span>';
 
-  function catalogueTable(list, withServices) {
+  function catalogueTable(list, withServices, withRepos) {
+    const repoCell = (r) => (r.repositories
+      ? `<td class="kd-nw"><button type="button" class="svc-open svc-open-sm repo-open" data-repo="${esc(r.id)}" aria-haspopup="dialog" title="List the repositories of this catalogue">${r.repositories.count} ›</button></td>`
+      : '<td class="kd-sub">–</td>');
     const svcCell = (r) => (r.inventory
       ? `<td class="kd-nw"><button type="button" class="svc-open svc-open-sm" data-svc="${esc(r.id)}" aria-haspopup="dialog" title="List all the services of this catalogue">${r.inventory.listed} ›</button></td>`
       : '<td class="kd-sub">–</td>');
-    return `<table class="kd-table"><thead><tr><th>#</th><th>Catalogue and endpoint</th><th>Contributing node</th>${withServices ? '<th>Services</th>' : ''}</tr></thead><tbody>${
-      list.map((r, i) => `<tr><td class="kd-i">${i + 1}</td><td><b>${esc(r.name)}</b><div class="kd-url">${plain(endpointOf(r), r.display_endpoint || r.endpoint)}</div></td><td>${esc(r.node_name)}</td>${withServices ? svcCell(r) : ''}</tr>`).join('')
+    return `<table class="kd-table"><thead><tr><th>#</th><th>Catalogue and endpoint</th><th>Contributing node</th>${withServices ? '<th>Services</th>' : ''}${withRepos ? '<th>Repositories</th>' : ''}</tr></thead><tbody>${
+      list.map((r, i) => `<tr><td class="kd-i">${i + 1}</td><td><b>${esc(r.name)}</b><div class="kd-url">${plain(endpointOf(r), r.display_endpoint || r.endpoint)}</div></td><td>${esc(r.node_name)}</td>${withServices ? svcCell(r) : ''}${withRepos ? repoCell(r) : ''}</tr>`).join('')
     }</tbody></table>`;
   }
 
@@ -292,11 +357,15 @@
         body: catalogueTable(svc, true),
       };
     }
-    if (key === 'rp') return {
-      title: `${rp.length} Research Product Catalogues`,
-      sub: 'Queried through OAI-PMH (?verb=Identify) on the base URL.',
-      body: catalogueTable(rp),
-    };
+    if (key === 'rp') {
+      const repos = rp.reduce((n, r) => n + (r.repositories ? r.repositories.count : 0), 0);
+      const read = rp.filter((r) => r.repositories).length;
+      return {
+        title: `${rp.length} Research Product Catalogues`,
+        sub: `Queried through OAI-PMH (?verb=Identify) on the base URL. ${repos} repositories found in this run, from ${read} of ${rp.length} catalogues; select a number to list them.`,
+        body: catalogueTable(rp, false, true),
+      };
+    }
     if (key === 'nodes') {
       const nodes = [...new Map(rows.map((r) => [r.node, r.node_name])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
       return {
@@ -337,7 +406,7 @@
         sub: `pytest, same run: ${t.passed} passed, ${t.failed} failed, ${t.skipped} skipped. Failed tests are listed first.`,
         body: `<table class="kd-table"><thead><tr><th>#</th><th>Test</th><th>File</th><th>Outcome</th></tr></thead><tbody>${
           list.map((c, i) => `<tr><td class="kd-i">${i + 1}</td><td><code>${esc(c.name)}</code></td><td class="kd-nw"><code>${esc(c.file.replace(/^tests\./, ''))}.py</code></td><td><span class="td-outcome ${esc(c.outcome)}">${esc(OUTCOME[c.outcome] || c.outcome)}</span></td></tr>`).join('')
-        }</tbody></table><p class="td-src">What each test checks: see the <a href="#suite-h">Test suite</a> section below, or the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-25-tests" target="_blank" rel="noopener">documentation</a>.</p>`,
+        }</tbody></table><p class="td-src">What each test checks: see the <a href="#suite-h">Test suite</a> section below, or the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-33-tests" target="_blank" rel="noopener">documentation</a>.</p>`,
       };
     }
     return null;
@@ -484,7 +553,7 @@
     if (row) loadCheckInfo().then((d) => openCheck(row, Number(b.dataset.k), d, b));
   });
 
-  // Test descriptions, the same as docs/README.md "The 25 tests".
+  // Test descriptions, the same as docs/README.md "The 33 tests".
   let descriptions = null;
   function loadDescriptions() {
     if (!descriptions) {
@@ -529,7 +598,7 @@
     dlg.querySelector('.sd-body').scrollTop = 0;
   });
 
-  ['test-dialog', 'check-dialog', 'note-dialog', 'kpi-dialog', 'scope-dialog', 'svc-dialog', 'dom-dialog'].forEach((id) => {
+  ['test-dialog', 'check-dialog', 'note-dialog', 'kpi-dialog', 'scope-dialog', 'svc-dialog', 'dom-dialog', 'repo-dialog'].forEach((id) => {
     const dlg = document.getElementById(id);
     if (!dlg) return;
     dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });

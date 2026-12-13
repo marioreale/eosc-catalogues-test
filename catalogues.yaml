@@ -21,6 +21,15 @@
 #             for the three Poland catalogues, or "maintainer" for Latvia,
 #             Scholarly Commons and Life Sciences Connect
 #   note      anything a reader needs to know before trusting the entry
+#   repositories
+#             optional, Research Product Catalogues only: how the repositories
+#             the catalogue provides are found. Absent: the catalogue is one
+#             repository (method self). method provenance + prefix: every
+#             record is read and grouped by its OAI-PMH provenance origin.
+#             Optional label ({namespace}local element naming a record's
+#             source) and urls (label -> homepage).
+#             method ckan-organizations + api: the aggregator's CKAN list of
+#             data providers. See docs/README.md, "Repositories".
 #
 # Source: production_env_node_services.xlsx (shared in October 2026, a
 # snapshot, not a live census):
@@ -230,6 +239,17 @@ catalogues:
     endpoint: https://resources.earth-data.eu/oai
     listed: {comment: Improvement requested}
     source: production
+    repositories:
+      method: provenance
+      # dcat carries both the provenance and earthdata:source, the label that
+      # tells apart NFDI4Earth from the Data Terra Service Database (neither
+      # has provenance) and names HAL and MTEP.
+      prefix: dcat
+      label: "{https://w3id.org/earth-data/terms/}source"
+      urls:
+        HAL: https://hal.science/
+        NFDI4Earth: https://onestop4all.nfdi4earth.de/
+        Data Terra Service Database: https://services.earth-data.eu/
 
   - id: panosc-rodare-oai
     node: panosc
@@ -248,6 +268,9 @@ catalogues:
     endpoint: https://b2find.eudat.eu/oai
     listed: {evaluation_eosc_a: "Catalogue openly accessible, UAP/AUP linked"}
     source: production
+    repositories:
+      method: ckan-organizations
+      api: https://b2find.eudat.eu/api/3/action/organization_list
 
   - id: eosc-dto-zenodo-oai
     node: eosc-dto
@@ -276,6 +299,9 @@ catalogues:
       address did not work: its server presented a generic certificate ("TRAEFIK
       DEFAULT CERT", not valid for the host) and answered "404 page not
       found"; the test1 address answered Identify.
+    repositories:
+      method: provenance
+      prefix: oai_datacite
 
   # Poland: not in the production sheet, whose only Poland row
   # (https://odis.ecudo.pl/) is a web page; these three come from the Resource Hub.

@@ -22,6 +22,13 @@ LISTED_KEYS = {"comment", "evaluation_eosc_a"}
 REQUIRED = ("id", "node", "name", "type", "protocol", "endpoint", "source")
 
 
+# How the repositories of a Research Product Catalogue are found (see
+# catalogue_check.repositories): the catalogue is one repository ("self", the
+# default), the records name their source in OAI-PMH provenance, or the
+# aggregator lists its data providers as CKAN organizations.
+REPOSITORY_METHODS = {"self", "provenance", "ckan-organizations"}
+
+
 class ConfigError(ValueError):
     pass
 
@@ -39,6 +46,7 @@ class Catalogue:
     display_endpoint: str = ""
     note: str = ""
     listed: dict = field(default_factory=dict)
+    repositories: dict = field(default_factory=dict)
 
 
 def load(path: Path) -> list[Catalogue]:
@@ -72,6 +80,25 @@ def load(path: Path) -> list[Catalogue]:
         unknown = set(e.get("listed") or {}) - LISTED_KEYS
         if unknown:
             raise ConfigError(f"{where}: unknown listed field(s) {', '.join(sorted(unknown))}")
+        repos = e.get("repositories") or {}
+        if repos:
+            if e["type"] != "research-product-catalogue":
+                raise ConfigError(f"{where}: repositories is for Research Product Catalogues")
+            method = repos.get("method")
+            if method not in REPOSITORY_METHODS:
+                raise ConfigError(f"{where}: unknown repositories method {method!r}")
+            if method == "provenance" and not repos.get("prefix"):
+                raise ConfigError(f"{where}: repositories method provenance needs a prefix")
+            if method == "ckan-organizations" and not str(repos.get("api", "")).startswith(
+                    "https://"):
+                raise ConfigError(f"{where}: repositories method ckan-organizations needs "
+                                  "an https api URL")
+            urls = repos.get("urls") or {}
+            if not isinstance(urls, dict) or any(
+                    not str(u).startswith("https://") for u in urls.values()):
+                raise ConfigError(f"{where}: repositories urls must map labels to https URLs")
+            if repos.get("label") and not str(repos["label"]).startswith("{"):
+                raise ConfigError(f"{where}: repositories label must be {{namespace}}local")
         out.append(
             Catalogue(
                 **{k: e[k] for k in REQUIRED},
@@ -79,6 +106,7 @@ def load(path: Path) -> list[Catalogue]:
                 display_endpoint=shown,
                 note=e.get("note") or "",
                 listed=e.get("listed") or {},
+                repositories=repos,
             )
         )
     return out

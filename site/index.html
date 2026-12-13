@@ -23,7 +23,7 @@
       <p class="eyebrow">eosc-catalogues-test · results</p>
       <h1>EOSC Federation <span class="title-accent">Nodes Catalogues</span></h1>
       <p class="lede">This page reports the status and preliminary basic compliance tests outcome for the Nodes Catalogues (both Services and Research Products) that are contributed to the EOSC Exchange by the EOSC Production 1.0 Federation Nodes (excluding the EOSC EU Node [EEN] itself). These resources, in addition to the ones directly contributed by the EEN, are published by the <a href="https://open-science-cloud.ec.europa.eu/resources/all" target="_blank" rel="noopener">EEN Resource Hub</a>.</p>
-      <p class="lede">The test suite today checks that each endpoint is configured correctly and answers in the right form, and lists the services that each Service Catalogue contains. Every catalogue configured in <code>catalogues.yaml</code>, one card each, with the node that contributes it. Service Catalogues and Research Product Catalogues are reported separately. Further details on what the test suite tests <a href="#scope-dialog" id="scope-open" aria-haspopup="dialog">here</a>.</p>
+      <p class="lede">The test suite today checks that each endpoint is configured correctly and answers in the right form, lists the services that each Service Catalogue contains, and the repositories that each Research Product Catalogue provides. Every catalogue configured in <code>catalogues.yaml</code>, one card each, with the node that contributes it. Service Catalogues and Research Product Catalogues are reported separately. Further details on what the test suite tests <a href="#scope-dialog" id="scope-open" aria-haspopup="dialog">here</a>.</p>
       <p class="meta" id="meta">Loading results…</p>
 
       <div class="kpis" id="kpis" aria-live="polite"></div>
@@ -70,6 +70,13 @@
             <li>It reports <code>repositoryName</code>, <code>protocolVersion</code>, <code>baseURL</code> and <code>earliestDatestamp</code>.</li>
             <li>It flags a declared <code>baseURL</code> that differs from the endpoint queried, but that does not turn the probe red.</li>
           </ul>
+          <p><b>Repositories:</b> when the probe answered, each Research Product Catalogue card shows how many different, unique repositories the catalogue provides, found by the method set in <code>catalogues.yaml</code>:</p>
+          <ul>
+            <li>a single repository: the catalogue itself, named by its Identify answer (no further request);</li>
+            <li>an aggregator whose records carry OAI-PMH provenance: every record is read with <code>ListRecords</code> and grouped by the innermost <code>originDescription/baseURL</code>, or by a source label of the record where one is configured (Data Terra);</li>
+            <li>B2FIND: its data providers, read from its CKAN <code>organization_list</code>.</li>
+            <li><b>List all</b> opens the name, homepage and OAI-PMH or source URL of each repository, with its number of records.</li>
+          </ul>
           <h4>What it does not test</h4>
           <table class="kd-table sd-table">
             <thead><tr><th>Area</th><th>Not tested</th></tr></thead>
@@ -114,11 +121,15 @@
           <p>Service Catalogues only: the number of services the catalogue lists, read page by page during the run, and its most frequent scientific domains. <b>List all</b> opens every service with its summary, id, domains and webpage.</p>
         </div>
         <div class="scope-item">
+          <span class="tag tag-svc">Repositories</span>
+          <p>Research Product Catalogues only: the number of different, unique repositories the catalogue provides: the catalogue itself, the origins named by the OAI-PMH provenance of its records, or the data providers of the aggregator. <b>List all</b> opens the name and URLs of each repository.</p>
+        </div>
+        <div class="scope-item">
           <span class="tag tag-quote">Source</span>
           <p>Endpoints come from the production sheet (<code>production_env_node_services.xlsx</code>, October 2026), the EOSC EU Node Resource Hub and, for Latvia, Scholarly Commons and Life Sciences Connect, the maintainer.</p>
         </div>
       </div>
-      <p class="caveat"><strong>Not tested:</strong> Full compliance with all the EEN services API or the OpenAIRE guidelines, harvesting of OAI-PMH records, and metadata quality (DCAT/DCAT-AP). The services listed on the Service Catalogue cards are shown as the catalogues return them, without validation. A green probe only means the endpoint is up and speaks the expected format.</p>
+      <p class="caveat"><strong>Not tested:</strong> Full compliance with all the EEN services API or the OpenAIRE guidelines, harvesting of OAI-PMH records beyond counting their sources, and metadata quality (DCAT/DCAT-AP). The services listed on the Service Catalogue cards are shown as the catalogues return them, without validation. A green probe only means the endpoint is up and speaks the expected format.</p>
     </section>
 
     <section id="services" class="group group-svc" aria-labelledby="svc-h">
@@ -179,6 +190,19 @@
         </div>
         <p class="td-src">From the service records read in this run. Domains, URLs and contacts are shown as the catalogues give them, without validation. Node helpdesks come from the node landing page checks of <a href="https://github.com/marioreale/eosc-basic-compliance" target="_blank" rel="noopener">eosc-basic-compliance</a> (checklist point 6), kept in <code>node-helpdesks.yaml</code>.</p>
       </dialog>
+      <dialog id="repo-dialog" class="test-dialog kpi-dialog svc-dialog" aria-labelledby="rp-title">
+        <form method="dialog" class="td-close-form"><button class="td-close" aria-label="Close">×</button></form>
+        <p class="td-n" id="rp-n"></p>
+        <h3 id="rp-title" class="td-name td-label"></h3>
+        <p class="kd-intro"><code id="rp-endpoint" class="td-value"></code></p>
+        <p id="rp-meta" class="kd-intro"></p>
+        <ul id="rp-notes" class="nd-list" hidden></ul>
+        <div class="sv-tools"><input id="rp-filter" type="search" placeholder="Filter by name or URL" aria-label="Filter the repositories"><span id="rp-count" class="kd-sub" aria-live="polite"></span></div>
+        <div id="rp-body" class="kd-body">
+          <table class="kd-table"><thead><tr><th>#</th><th>Repository</th><th>Repository URL</th><th>OAI-PMH or source URL</th><th>Records</th><th>How found</th></tr></thead><tbody id="rp-tbody"></tbody></table>
+        </div>
+        <p class="td-src">Found in this run, by the method set for each catalogue in <code>catalogues.yaml</code> (<code>repositories</code>): the catalogue itself, the OAI-PMH provenance of its records (<code>&lt;about&gt;&lt;provenance&gt;</code>), a source label of its records, or the aggregator's list of data providers. Names and URLs are shown as the sources give them; listing the repositories does not validate them. See the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#repositories" target="_blank" rel="noopener">documentation</a>.</p>
+      </dialog>
       <dialog id="check-dialog" class="test-dialog" aria-labelledby="cd-name">
         <form method="dialog" class="td-close-form"><button class="td-close" aria-label="Close">×</button></form>
         <p class="td-n" id="cd-n"></p>
@@ -201,7 +225,7 @@
         <p id="td-asserts"></p>
         <div id="td-why-row"><h4>Why</h4><p id="td-why"></p></div>
         <p id="td-param" class="td-param" hidden></p>
-        <p class="td-src">From the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-25-tests" target="_blank" rel="noopener">documentation</a>.</p>
+        <p class="td-src">From the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-33-tests" target="_blank" rel="noopener">documentation</a>.</p>
       </dialog>
     </section>
   </main>

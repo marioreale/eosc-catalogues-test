@@ -364,8 +364,16 @@ details.note p { margin: 8px 0 0; }
 @media (max-width: 640px) { .svc-domains { padding: 16px 12px 6px; } .dom-table td.dom-sum { min-width: 0; font-size: 13px; } .dom-table td, .dom-table th { padding: 8px 6px; } .dom-table td:first-child { min-width: 84px; } }
 @media (max-width: 640px) { .dom-table th:nth-child(2), .dom-table td:nth-child(2) { display: none; } }
 #dom-dialog td.dm-url { min-width: 190px; }
+#repo-dialog td .kd-url code, #repo-dialog td a.svc-web { word-break: break-all; white-space: normal; }
+#repo-dialog td:nth-child(3), #repo-dialog td:nth-child(4) { max-width: 300px; }
 #dom-dialog td.dm-hd { min-width: 210px; }
 @media (max-width: 640px) {
+  #repo-dialog thead { display: none; }
+  #repo-dialog table, #repo-dialog tbody, #repo-dialog tr, #repo-dialog td { display: block; width: auto; min-width: 0; }
+  #repo-dialog tr { padding: 10px 0; border-bottom: 1px solid var(--line, rgba(255,255,255,.12)); }
+  #repo-dialog td { border: 0; padding: 3px 0; }
+  #repo-dialog td.kd-i { display: none; }
+  #repo-dialog td[data-label]::before { content: attr(data-label); display: block; font: 600 10.5px/1.4 var(--font-mono, monospace); letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin-top: 4px; }
   #dom-dialog thead { display: none; }
   #dom-dialog table, #dom-dialog tbody, #dom-dialog tr, #dom-dialog td { display: block; width: auto; min-width: 0; }
   #dom-dialog tr { padding: 10px 0; border-bottom: 1px solid var(--line, rgba(255,255,255,.12)); }

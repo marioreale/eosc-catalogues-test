@@ -12,7 +12,10 @@ Two kinds of result, kept apart:
   service the catalogue lists, read page by page with the EEN services API
   paging parameters (from, quantity), with its id, name, webpage, a short
   summary and its scientific domains. It shows what a catalogue contains; it
-  does not validate the records.
+  does not validate the records;
+- repositories, for Research Product Catalogues whose probe answered: the
+  different, unique repositories the catalogue provides (see
+  catalogue_check.repositories).
 """
 
 from __future__ import annotations
@@ -32,6 +35,7 @@ import httpx
 
 from catalogue_check import __version__
 from catalogue_check.config import PROTOCOL_FOR_TYPE, Catalogue
+from catalogue_check.repositories import repositories
 
 # Node ids and names of eosc-basic-compliance's nodes.yaml (16 nodes), plus Latvia
 # and Scholarly Commons.
@@ -333,12 +337,15 @@ def build(catalogues: list[Catalogue], do_probe: bool, tests: dict | None,
             p = probe(c, client) if do_probe else None
             inv = (inventory(c, client)
                    if p and p["outcome"] == "pass" and c.protocol == "een-services-api" else None)
+            repos = (repositories(c, p.get("facts") or {}, client)
+                     if p and p["outcome"] == "pass" and c.protocol == "oai-pmh" else None)
             rows.append({
                 **asdict(c),
                 "node_name": NODE_NAMES.get(c.node, c.node),
                 "checks": config_checks(c),
                 "probe": p,
                 "inventory": inv,
+                "repositories": repos,
                 "node_helpdesk": (helpdesks or {}).get(c.node),
             })
     return {
@@ -411,6 +418,40 @@ def _services_cell(inv: dict | None) -> str:
     if inv["complete"] or inv["total_declared"] is None:
         return f"{inv['listed']} listed"
     return f"{inv['listed']} of {inv['total_declared']} listed"
+
+
+def _repos_cell(rep: dict | None) -> str:
+    if not rep:
+        return ""
+    word = "repository" if rep["count"] == 1 else "repositories"
+    partial = "" if rep["complete"] else " (partial)"
+    return f"{rep['count']} {word}{partial}"
+
+
+def _repo_lines(rows: list[dict]) -> list[str]:
+    lines = ["", "## Repositories provided by each Research Product Catalogue", "",
+             "Found in this run by the method set in `catalogues.yaml` (`repositories`):",
+             "the catalogue itself, the OAI-PMH provenance or source label of its",
+             "records, or the aggregator's data providers. Sorted by number of records.", ""]
+    for r in rows:
+        rep = r["repositories"]
+        lines += ["<details>",
+                  f"<summary>{_cell(r['node_name'])} · {_cell(r['name'])}: "
+                  f"{_repos_cell(rep)} ({rep['method']})</summary>", ""]
+        lines += [f"- {n}" for n in rep["notes"]]
+        if rep["notes"]:
+            lines.append("")
+        lines += ["| # | Repository | Repository URL | OAI-PMH or source URL | Records"
+                  " | How found |", "|---|---|---|---|---|---|"]
+        for i, x in enumerate(rep["repositories"], 1):
+            url = x.get("url") or ""
+            url = f"<{url}>" if url.startswith(("https://", "http://")) else ""
+            base = f"`{_cell(x['base_url'])}`" if x.get("base_url") else ""
+            n = "" if x.get("records") is None else f"{x['records']:,}"
+            lines.append(f"| {i} | {_cell(x['name'])} | {url} | {base} | {n} "
+                         f"| {_cell(x['source'])} |")
+        lines += ["", "</details>", ""]
+    return lines
 
 
 def domains(rows: list[dict]) -> dict[str, list[dict]]:
@@ -521,7 +562,11 @@ def markdown(data: dict) -> str:
     if inventories:
         lines.append(f"- Services listed: {sum(r['inventory']['listed'] for r in inventories)}"
                      f" from {len(inventories)} Service Catalogues")
-    lines += ["", "| Node | Catalogue | Type | Checks | Probe | Services | Notes |",
+    with_repos = [r for r in rows if r.get("repositories")]
+    if with_repos:
+        lines.append(f"- Repositories: {sum(r['repositories']['count'] for r in with_repos)}"
+                     f" from {len(with_repos)} Research Product Catalogues")
+    lines += ["", "| Node | Catalogue | Type | Checks | Probe | Services or repositories | Notes |",
               "|---|---|---|---|---|---|---|"]
     for r in rows:
         ok = sum(c["passed"] for c in r["checks"])
@@ -531,7 +576,8 @@ def markdown(data: dict) -> str:
         lines.append(
             f"| {_cell(r['node_name'])} | [{_cell(r['name'])}]({endpoint}) | {kind}"
             f" | {ok}/{len(r['checks'])} | {_probe_cell(r['probe'])}"
-            f" | {_services_cell(r.get('inventory'))} | {notes} |")
+            f" | {_services_cell(r.get('inventory')) or _repos_cell(r.get('repositories'))}"
+            f" | {notes} |")
     if inventories:
         lines += _domain_lines(inventories)
     if inventories:
@@ -553,6 +599,8 @@ def markdown(data: dict) -> str:
                 lines.append(f"| {i} | {name} | `{_cell(sv['id'])}` | "
                              f"{_cell(', '.join(sv['domains']))} |")
             lines += ["", "</details>", ""]
+    if with_repos:
+        lines += _repo_lines(with_repos)
     lines += ["", "A green probe only means the endpoint is up and speaks the expected format;",
               "none of this is a compliance verdict.", ""]
     return "\n".join(lines)
