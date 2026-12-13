@@ -13,42 +13,42 @@ The same results as the [results page](https://marioreale.github.io/eosc-catalog
 - `results.json`: the data of the run.
 - `README.md`: this summary.
 
-Generated 2026-12-13T18:03:10Z from commit `b25a34a` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/49144120488)).
+Generated 2026-12-13T18:16:28Z from commit `108cf3e` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/49145441116)).
 
 - Catalogues: 25 from 16 nodes
 - Configuration checks passed: 138 of 138
 - Endpoints that answered the probe: 25 of 25
-- Tests: 34 passed, 0 failed, 0 skipped, of 34
+- Tests: 36 passed, 0 failed, 0 skipped, of 36
 - Services listed: 134 from 12 Service Catalogues
 - Repositories: 112 from 13 Research Product Catalogues
 
 | Node | Catalogue | Type | Checks | Probe | Services or repositories | Notes |
 |---|---|---|---|---|---|---|
-| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Service Catalogue](https://eosc-catalogue.bbmri-eric.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.47 s) | 6 listed |  |
-| EOSC Finland | [EOSC-FI Service Catalogue](https://data.eosc.fi/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.95 s) | 8 listed |  |
-| EOSC DTO (D4Science) | [European DTO Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services) | Service | 5/5 | Up (HTTP 200 · 1.2 s) | 34 listed |  |
-| EOSC Node Slovakia | [EOSC Slovakia - Service Catalogue](https://sc.eosc.sk/api/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.54 s) | 3 listed |  |
-| Data Terra | [Data Terra EOSC Node Service Catalogue](https://services.earth-data.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.48 s) | 21 listed |  |
-| EUDAT | [EUDAT Node Service Catalogue](https://portal.eudat.eu/api/services) | Service | 5/5 | Up (HTTP 200 · 0.64 s) | 7 listed |  |
-| GÉANT | [GEANT Service Catalogue](https://geant-node-catalogue.geant.org/services) | Service | 5/5 | Up (HTTP 200 · 0.57 s) | 4 listed |  |
-| EGI | [EGI Service Catalogue](https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services) | Service | 5/5 | Up (HTTP 200 · 0.66 s) | 16 listed |  |
-| EOSC Node Italy | [EOSC Node \| Italy Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services) | Service | 5/5 | Up (HTTP 200 · 3.01 s) | 6 listed |  |
+| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Service Catalogue](https://eosc-catalogue.bbmri-eric.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.64 s) | 6 listed |  |
+| EOSC Finland | [EOSC-FI Service Catalogue](https://data.eosc.fi/v1/services) | Service | 5/5 | Up (HTTP 200 · 1.33 s) | 8 listed |  |
+| EOSC DTO (D4Science) | [European DTO Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services) | Service | 5/5 | Up (HTTP 200 · 6.36 s) | 34 listed |  |
+| EOSC Node Slovakia | [EOSC Slovakia - Service Catalogue](https://sc.eosc.sk/api/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.68 s) | 3 listed |  |
+| Data Terra | [Data Terra EOSC Node Service Catalogue](https://services.earth-data.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.62 s) | 21 listed |  |
+| EUDAT | [EUDAT Node Service Catalogue](https://portal.eudat.eu/api/services) | Service | 5/5 | Up (HTTP 200 · 0.6 s) | 7 listed |  |
+| GÉANT | [GEANT Service Catalogue](https://geant-node-catalogue.geant.org/services) | Service | 5/5 | Up (HTTP 200 · 0.62 s) | 4 listed |  |
+| EGI | [EGI Service Catalogue](https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services) | Service | 5/5 | Up (HTTP 200 · 1.22 s) | 16 listed |  |
+| EOSC Node Italy | [EOSC Node \| Italy Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services) | Service | 5/5 | Up (HTTP 200 · 0.4 s) | 6 listed |  |
 | PaNOSC | [PaNOSC Service Catalogue](https://pan-training.eu/service-catalogue/api/v3/services) | Service | 5/5 | Up (HTTP 200 · 0.58 s) | 19 listed |  |
-| EOSC Node Scholarly Commons | [EOSC Node \| Scholarly Commons Service Catalogue](https://eosc.scholarlycommons.eu/api/eosc/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.41 s) | 9 listed |  |
-| Life Sciences Connect | [EOSC Node \| Life Sciences Connect Service Catalogue](https://node.eosc-lifesciences-connect.eu/catalogue/services) | Service | 5/5 | Up (HTTP 200 · 0.81 s) | 1 listed |  |
-| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Data Set Catalogue](https://eosc-catalogue.bbmri-eric.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.34 s) | 1 repository |  |
-| CERN | [CERN Open Data Portal](https://opendata.cern/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.57 s) | 1 repository |  |
-| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.63 s) | 1 repository |  |
-| EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.43 s) | 1 repository |  |
-| Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.5 s) | 4 repositories |  |
-| PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.61 s) | 1 repository |  |
-| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Up · note (HTTP 200 · 1.79 s) | 95 repositories | Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried |
-| EOSC DTO (D4Science) | [EOSC Node \| EU DTO Zenodo Community](https://zenodo.org/oai2d) | Research product | 6/6 | Up (HTTP 200 · 10.96 s) | 1 repository |  |
-| EOSC Node Czechia | [National Metadata Directory](https://nma.du.cesnet.cz/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.86 s) | 3 repositories |  |
-| EOSC Node Poland | [Most Wiedzy Open Research Data Catalog](https://mostwiedzy.pl/en/oai-pmh) | Research product | 6/6 | Up · note (HTTP 200 · 0.49 s) | 1 repository | Identify declares baseURL https://mostwiedzy.pl/en/oai-pmh/, not the endpoint queried |
-| EOSC Node Poland | [RepOD Repository for Open Data](https://repod.icm.edu.pl/oai) | Research product | 6/6 | Up (HTTP 200 · 0.55 s) | 1 repository |  |
-| EOSC Node Poland | [ROHub](https://api.rohub.org/api/oai2d/) | Research product | 6/6 | Up · note (HTTP 200 · 0.74 s) | 1 repository | Identify declares baseURL https://&lt;arguments.base.Str object at 0x7ff922721bd0&gt;/api/oai2d/, not the endpoint queried |
-| EOSC Node Latvia | [DataverseLV Dataverse OAI Archive](https://dv.dataverse.lv/oai) | Research product | 6/6 | Up (HTTP 200 · 0.42 s) | 1 repository |  |
+| EOSC Node Scholarly Commons | [EOSC Node \| Scholarly Commons Service Catalogue](https://eosc.scholarlycommons.eu/api/eosc/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.59 s) | 9 listed |  |
+| Life Sciences Connect | [EOSC Node \| Life Sciences Connect Service Catalogue](https://node.eosc-lifesciences-connect.eu/catalogue/services) | Service | 5/5 | Up (HTTP 200 · 0.74 s) | 1 listed |  |
+| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Data Set Catalogue](https://eosc-catalogue.bbmri-eric.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.78 s) | 1 repository |  |
+| CERN | [CERN Open Data Portal](https://opendata.cern/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.11 s) | 1 repository |  |
+| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.75 s) | 1 repository |  |
+| EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.7 s) | 1 repository |  |
+| Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.66 s) | 4 repositories |  |
+| PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.72 s) | 1 repository |  |
+| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Up · note (HTTP 200 · 1.52 s) | 95 repositories | Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried |
+| EOSC DTO (D4Science) | [EOSC Node \| EU DTO Zenodo Community](https://zenodo.org/oai2d) | Research product | 6/6 | Up (HTTP 200 · 15.03 s) | 1 repository |  |
+| EOSC Node Czechia | [National Metadata Directory](https://nma.du.cesnet.cz/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.46 s) | 3 repositories |  |
+| EOSC Node Poland | [Most Wiedzy Open Research Data Catalog](https://mostwiedzy.pl/en/oai-pmh) | Research product | 6/6 | Up · note (HTTP 200 · 0.86 s) | 1 repository | Identify declares baseURL https://mostwiedzy.pl/en/oai-pmh/, not the endpoint queried |
+| EOSC Node Poland | [RepOD Repository for Open Data](https://repod.icm.edu.pl/oai) | Research product | 6/6 | Up (HTTP 200 · 1.22 s) | 1 repository |  |
+| EOSC Node Poland | [ROHub](https://api.rohub.org/api/oai2d/) | Research product | 6/6 | Up · note (HTTP 200 · 1.06 s) | 1 repository | Identify declares baseURL https://&lt;arguments.base.Str object at 0x7ff922721bd0&gt;/api/oai2d/, not the endpoint queried |
+| EOSC Node Latvia | [DataverseLV Dataverse OAI Archive](https://dv.dataverse.lv/oai) | Research product | 6/6 | Up (HTTP 200 · 0.87 s) | 1 repository |  |
 
 ## Services by scientific domain
 
@@ -549,13 +549,16 @@ by more than one catalogue is counted once (112 found in all).
 Found in this run by the method set in `catalogues.yaml` (`repositories`):
 the catalogue itself, the OAI-PMH provenance or source label of its
 records, or the aggregator's data providers. Sorted by number of records.
+Records: read from the records (provenance), the aggregator's count (data
+providers), or, for a catalogue that is one repository, the total its
+ListIdentifiers answer reports (reported) or the identifiers listed (counted).
 
 <details>
 <summary>BBMRI-ERIC · EOSC Node BBMRI-ERIC Data Set Catalogue: 1 repository (self)</summary>
 
 | # | Repository | Repository URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
-| 1 | BBMRI-ERIC EOSC Node Research Product Catalogue | <https://eosc-catalogue.bbmri-eric.eu/> | `https://eosc-catalogue.bbmri-eric.eu/oai` |  | the catalogue itself |
+| 1 | BBMRI-ERIC EOSC Node Research Product Catalogue | <https://eosc-catalogue.bbmri-eric.eu/> | `https://eosc-catalogue.bbmri-eric.eu/oai` | 1 (counted) | the catalogue itself |
 
 </details>
 
@@ -564,7 +567,7 @@ records, or the aggregator's data providers. Sorted by number of records.
 
 | # | Repository | Repository URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
-| 1 | CERN Open Data Portal | <https://opendata.cern/> | `https://opendata.cern/oai2d` |  | the catalogue itself |
+| 1 | CERN Open Data Portal | <https://opendata.cern/> | `https://opendata.cern/oai2d` | 74,646 (reported) | the catalogue itself |
 
 </details>
 
@@ -573,7 +576,7 @@ records, or the aggregator's data providers. Sorted by number of records.
 
 | # | Repository | Repository URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
-| 1 | IRIS - CNR - prod | <https://iris.cnr.it/> | `https://iris.cnr.it/oai/openaire4` |  | the catalogue itself |
+| 1 | IRIS - CNR - prod | <https://iris.cnr.it/> | `https://iris.cnr.it/oai/openaire4` | 463,006 (reported) | the catalogue itself |
 
 </details>
 
@@ -582,7 +585,7 @@ records, or the aggregator's data providers. Sorted by number of records.
 
 | # | Repository | Repository URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
-| 1 | IRIS - UNITO - prod | <https://iris.unito.it/> | `https://iris.unito.it/oai/openaire4` |  | the catalogue itself |
+| 1 | IRIS - UNITO - prod | <https://iris.unito.it/> | `https://iris.unito.it/oai/openaire4` | 291,431 (reported) | the catalogue itself |
 
 </details>
 
@@ -603,7 +606,7 @@ records, or the aggregator's data providers. Sorted by number of records.
 
 | # | Repository | Repository URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
-| 1 | RODARE | <https://rodare.hzdr.de/> | `https://rodare.hzdr.de/oai2d` |  | the catalogue itself |
+| 1 | RODARE | <https://rodare.hzdr.de/> | `https://rodare.hzdr.de/oai2d` | 1,610 (reported) | the catalogue itself |
 
 </details>
 
@@ -717,7 +720,7 @@ records, or the aggregator's data providers. Sorted by number of records.
 
 | # | Repository | Repository URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
-| 1 | Zenodo | <https://zenodo.org/> | `https://zenodo.org/oai2d` |  | the catalogue itself |
+| 1 | Zenodo | <https://zenodo.org/> | `https://zenodo.org/oai2d` | 9,336,326 (reported) | the catalogue itself |
 
 </details>
 
@@ -737,7 +740,7 @@ records, or the aggregator's data providers. Sorted by number of records.
 
 | # | Repository | Repository URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
-| 1 | MOST Wiedzy | <https://mostwiedzy.pl/> | `https://mostwiedzy.pl/en/oai-pmh` |  | the catalogue itself |
+| 1 | MOST Wiedzy | <https://mostwiedzy.pl/> | `https://mostwiedzy.pl/en/oai-pmh` | 23,992 (reported) | the catalogue itself |
 
 </details>
 
@@ -746,7 +749,7 @@ records, or the aggregator's data providers. Sorted by number of records.
 
 | # | Repository | Repository URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
-| 1 | RepOD Dataverse OAI Archive | <https://repod.icm.edu.pl/> | `https://repod.icm.edu.pl/oai` |  | the catalogue itself |
+| 1 | RepOD Dataverse OAI Archive | <https://repod.icm.edu.pl/> | `https://repod.icm.edu.pl/oai` | 4,672 (counted) | the catalogue itself |
 
 </details>
 
@@ -755,7 +758,7 @@ records, or the aggregator's data providers. Sorted by number of records.
 
 | # | Repository | Repository URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
-| 1 | rohub2020 repository | <https://reliance.rohub.org/> | `https://api.rohub.org/api/oai2d/` |  | the catalogue itself |
+| 1 | rohub2020 repository | <https://reliance.rohub.org/> | `https://api.rohub.org/api/oai2d/` | 3,696 (reported) | the catalogue itself |
 
 </details>
 
@@ -764,7 +767,7 @@ records, or the aggregator's data providers. Sorted by number of records.
 
 | # | Repository | Repository URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
-| 1 | DataverseLV Dataverse OAI Archive | <https://dv.dataverse.lv/> | `https://dv.dataverse.lv/oai` |  | the catalogue itself |
+| 1 | DataverseLV Dataverse OAI Archive | <https://dv.dataverse.lv/> | `https://dv.dataverse.lv/oai` | 93 (counted) | the catalogue itself |
 
 </details>
 
