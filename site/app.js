@@ -157,7 +157,7 @@
     svcRows.filter((r) => r.inventory).forEach((r) => r.inventory.services.forEach((s) => {
       (s.domains.length ? s.domains : ['No domain given']).forEach((d) => {
         if (!index.has(d)) index.set(d, []);
-        index.get(d).push({ ...s, node: r.node, node_name: r.node_name, catalogue: r.name });
+        index.get(d).push({ ...s, node: r.node, node_name: r.node_name, catalogue: r.name, node_helpdesk: r.node_helpdesk || null });
       });
     }));
     index.forEach((list) => list.sort((a, b) => a.name.localeCompare(b.name) || a.node_name.localeCompare(b.node_name)));
@@ -186,7 +186,7 @@
     const order = [...domainIndex.entries()].sort((a, b) =>
       (a[0] === 'Other') - (b[0] === 'Other') || b[1].length - a[1].length || a[0].localeCompare(b[0]));
     box.innerHTML = `<h3 id="dom-h">Services by scientific domain</h3>
-      <p class="dom-intro">The ${listed} services listed in this run by ${read} Service Catalogues, grouped by the scientific domains their records declare. A service with several domains is counted under each of them, so the counts add up to more than ${listed}. Select a row's button to list its services, with the providing node and the contact URL. The table covers all nodes, whatever the node filter.</p>
+      <p class="dom-intro">The ${listed} services listed in this run by ${read} Service Catalogues, grouped by the scientific domains their records declare. A service with several domains is counted under each of them, so the counts add up to more than ${listed}. Select a row's button to list its services, with the providing node, the service endpoint URL and the helpdesk contact. The table covers all nodes, whatever the node filter.</p>
       <div class="dom-wrap"><table class="kd-table dom-table"><thead><tr><th>Domain</th><th>Services</th><th>Providing nodes</th><th>Summary</th><th><span class="sr-only">List</span></th></tr></thead><tbody>${
         order.map(([d, list]) => {
           const { nodes, txt } = domainSummary(list);
@@ -197,27 +197,48 @@
         }).join('')
       }</tbody></table></div>`;
   }
-  function contactCell(s) {
+  const isWeb = (u) => /^https?:\/\//.test(u || '');
+  const linkTo = (url) => {
+    const mail = url.startsWith('mailto:');
+    return `<a class="svc-web dom-contact" href="${esc(url)}"${mail ? '' : ' target="_blank" rel="noopener"'}>${esc(mail ? url.slice(7) : url)}</a>`;
+  };
+  // Service endpoint URL: the webpage of the record.
+  function serviceUrlCell(s) {
+    return isWeb(s.webpage) ? linkTo(s.webpage) : '<span class="kd-sub">No URL in the record</span>';
+  }
+  // The record's contact, else the node helpdesk from the node landing page (NLP).
+  function helpdeskOf(s) {
     const c = s.contact;
-    if (c && /^(https?:|mailto:)/.test(c.url)) {
-      const shown = c.url.startsWith('mailto:') ? c.url.slice(7) : c.url;
-      return `<a class="svc-web dom-contact" href="${esc(c.url)}"${c.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(shown)}</a><div class="kd-sub">${esc(c.kind)}</div>`;
+    if (c && /^(https?:|mailto:)/.test(c.url)) return { ...c, source: 'record' };
+    const n = s.node_helpdesk;
+    if (n && /^(https?:|mailto:)/.test(n.url || '')) return { url: n.url, kind: n.kind || 'helpdesk page', source: 'nlp' };
+    return null;
+  }
+  function helpdeskCell(s) {
+    const h = helpdeskOf(s);
+    if (!h) {
+      const n = s.node_helpdesk;
+      const why = n ? `the node landing page check gave ${n.verdict}` : 'no node landing page check';
+      return `<span class="kd-sub">None found: none in the record, ${esc(why)}</span>`;
     }
-    const web = /^https?:\/\//.test(s.webpage) ? `<div><a class="svc-web" href="${esc(s.webpage)}" target="_blank" rel="noopener">Webpage ↗</a></div>` : '';
-    return `<span class="kd-sub">No contact in the record</span>${web}`;
+    const sub = h.source === 'record' ? `${h.kind}, from the record` : `node ${h.kind}, from the node landing page (NLP)`;
+    return `${linkTo(h.url)}<div class="kd-sub">${esc(sub)}</div>`;
   }
   function openDomain(d, opener) {
     const list = domainIndex.get(d) || [];
     const { nodes } = domainSummary(list);
     const withContact = list.filter((s) => s.contact).length;
+    const fromNlp = list.filter((s) => !s.contact && helpdeskOf(s)).length;
+    const none = list.length - withContact - fromNlp;
     $('#dm-title').textContent = `${d} · ${plural(list.length, 'service')}`;
-    $('#dm-meta').textContent = `From ${plural(nodes.length, 'node')}: ${nodes.map(([n, c]) => `${n} (${c})`).join(', ')}. ${withContact} of ${list.length} records give a contact; the contact is the helpdesk page, else the helpdesk email, else the first public contact.`;
-    $('#dm-tbody').innerHTML = list.map((s, i) => `<tr data-q="${esc([s.name, s.abbreviation, s.summary, s.node_name, s.catalogue, (s.contact || {}).url || ''].join(' ').toLowerCase())}">
+    $('#dm-meta').textContent = `From ${plural(nodes.length, 'node')}: ${nodes.map(([n, c]) => `${n} (${c})`).join(', ')}. The service endpoint URL is the webpage of the record. Helpdesk contact: ${withContact} of ${list.length} records give one (their helpdesk page, else helpdesk email, else first public contact); ${fromNlp} more show the node helpdesk found on the node landing page (NLP)${none ? `; ${none} have none` : ''}.`;
+    $('#dm-tbody').innerHTML = list.map((s, i) => `<tr data-q="${esc([s.name, s.abbreviation, s.summary, s.node_name, s.catalogue, s.webpage || '', (helpdeskOf(s) || {}).url || ''].join(' ').toLowerCase())}">
       <td class="kd-i">${i + 1}</td>
       <td><b>${esc(s.name)}</b>${s.abbreviation && s.abbreviation !== s.name ? ` <span class="svc-abbr">${esc(s.abbreviation)}</span>` : ''}
         ${s.summary ? `<div class="kd-sub">${esc(s.summary)}</div>` : ''}</td>
-      <td><b>${esc(s.node_name)}</b><div class="kd-sub">${esc(s.catalogue)}</div></td>
-      <td>${contactCell(s)}</td></tr>`).join('');
+      <td data-label="Providing node"><b>${esc(s.node_name)}</b><div class="kd-sub">${esc(s.catalogue)}</div></td>
+      <td class="dm-url" data-label="Service endpoint URL">${serviceUrlCell(s)}</td>
+      <td class="dm-hd" data-label="Helpdesk contact">${helpdeskCell(s)}</td></tr>`).join('');
     $('#dm-filter').value = '';
     $('#dm-count').textContent = '';
     const dlg = $('#dom-dialog');
@@ -316,7 +337,7 @@
         sub: `pytest, same run: ${t.passed} passed, ${t.failed} failed, ${t.skipped} skipped. Failed tests are listed first.`,
         body: `<table class="kd-table"><thead><tr><th>#</th><th>Test</th><th>File</th><th>Outcome</th></tr></thead><tbody>${
           list.map((c, i) => `<tr><td class="kd-i">${i + 1}</td><td><code>${esc(c.name)}</code></td><td class="kd-nw"><code>${esc(c.file.replace(/^tests\./, ''))}.py</code></td><td><span class="td-outcome ${esc(c.outcome)}">${esc(OUTCOME[c.outcome] || c.outcome)}</span></td></tr>`).join('')
-        }</tbody></table><p class="td-src">What each test checks: see the <a href="#suite-h">Test suite</a> section below, or the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-24-tests" target="_blank" rel="noopener">documentation</a>.</p>`,
+        }</tbody></table><p class="td-src">What each test checks: see the <a href="#suite-h">Test suite</a> section below, or the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-25-tests" target="_blank" rel="noopener">documentation</a>.</p>`,
       };
     }
     return null;
@@ -463,7 +484,7 @@
     if (row) loadCheckInfo().then((d) => openCheck(row, Number(b.dataset.k), d, b));
   });
 
-  // Test descriptions, the same as docs/README.md "The 24 tests".
+  // Test descriptions, the same as docs/README.md "The 25 tests".
   let descriptions = null;
   function loadDescriptions() {
     if (!descriptions) {

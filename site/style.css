@@ -363,3 +363,13 @@ details.note p { margin: 8px 0 0; }
 .dom-open { white-space: nowrap; }
 @media (max-width: 640px) { .svc-domains { padding: 16px 12px 6px; } .dom-table td.dom-sum { min-width: 0; font-size: 13px; } .dom-table td, .dom-table th { padding: 8px 6px; } .dom-table td:first-child { min-width: 84px; } }
 @media (max-width: 640px) { .dom-table th:nth-child(2), .dom-table td:nth-child(2) { display: none; } }
+#dom-dialog td.dm-url { min-width: 190px; }
+#dom-dialog td.dm-hd { min-width: 210px; }
+@media (max-width: 640px) {
+  #dom-dialog thead { display: none; }
+  #dom-dialog table, #dom-dialog tbody, #dom-dialog tr, #dom-dialog td { display: block; width: auto; min-width: 0; }
+  #dom-dialog tr { padding: 10px 0; border-bottom: 1px solid var(--line, rgba(255,255,255,.12)); }
+  #dom-dialog td { border: 0; padding: 3px 0; }
+  #dom-dialog td.kd-i { display: none; }
+  #dom-dialog td[data-label]::before { content: attr(data-label); display: block; font: 600 10.5px/1.4 var(--font-mono, monospace); letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin-top: 4px; }
+}

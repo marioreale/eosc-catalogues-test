@@ -62,7 +62,7 @@
             <li>Each card shows how many services were listed, against the <code>total</code> the catalogue declares, and its three most frequent scientific domains.</li>
             <li><b>List all</b> opens the list: name, abbreviation, a short summary, id, scientific domains and webpage of each service.</li>
             <li>It notes a listing that stops short of the declared total, or a server that ignores <code>from</code>. These notes do not change the badge.</li>
-            <li>The table <b>Services by scientific domain</b>, at the end of the Service Catalogues, groups the services by domain; each row opens the services of that domain with their node and contact URL.</li>
+            <li>The table <b>Services by scientific domain</b>, at the end of the Service Catalogues, groups the services by domain; each row opens the services of that domain with their node, service endpoint URL and helpdesk contact.</li>
           </ul>
           <p><b>OAI-PMH (research products):</b> a single <code>?verb=Identify</code>.</p>
           <ul>
@@ -173,11 +173,11 @@
         <p class="td-n">Services by scientific domain</p>
         <h3 id="dm-title" class="td-name td-label"></h3>
         <p id="dm-meta" class="kd-intro"></p>
-        <div class="sv-tools"><input id="dm-filter" type="search" placeholder="Filter by name, summary, node or contact" aria-label="Filter the services"><span id="dm-count" class="kd-sub" aria-live="polite"></span></div>
+        <div class="sv-tools"><input id="dm-filter" type="search" placeholder="Filter by name, summary, node or URL" aria-label="Filter the services"><span id="dm-count" class="kd-sub" aria-live="polite"></span></div>
         <div id="dm-body" class="kd-body">
-          <table class="kd-table"><thead><tr><th>#</th><th>Service and summary</th><th>Providing node</th><th>Contact URL</th></tr></thead><tbody id="dm-tbody"></tbody></table>
+          <table class="kd-table"><thead><tr><th>#</th><th>Service and summary</th><th>Providing node</th><th>Service endpoint URL</th><th>Helpdesk contact</th></tr></thead><tbody id="dm-tbody"></tbody></table>
         </div>
-        <p class="td-src">From the service records read in this run. Domains and contacts are shown as the catalogues give them, without validation.</p>
+        <p class="td-src">From the service records read in this run. Domains, URLs and contacts are shown as the catalogues give them, without validation. Node helpdesks come from the node landing page checks of <a href="https://github.com/marioreale/eosc-basic-compliance" target="_blank" rel="noopener">eosc-basic-compliance</a> (checklist point 6), kept in <code>node-helpdesks.yaml</code>.</p>
       </dialog>
       <dialog id="check-dialog" class="test-dialog" aria-labelledby="cd-name">
         <form method="dialog" class="td-close-form"><button class="td-close" aria-label="Close">×</button></form>
@@ -201,7 +201,7 @@
         <p id="td-asserts"></p>
         <div id="td-why-row"><h4>Why</h4><p id="td-why"></p></div>
         <p id="td-param" class="td-param" hidden></p>
-        <p class="td-src">From the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-24-tests" target="_blank" rel="noopener">documentation</a>.</p>
+        <p class="td-src">From the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-25-tests" target="_blank" rel="noopener">documentation</a>.</p>
       </dialog>
     </section>
   </main>

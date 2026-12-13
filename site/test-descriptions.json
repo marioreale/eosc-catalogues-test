@@ -1,5 +1,5 @@
 {
-  "source": "docs/README.md, section \"The 24 tests\"",
+  "source": "docs/README.md, section \"The 25 tests\"",
   "note": "Tests 8 to 11 are cases of one parametrized test; each writes a small invalid file to a temporary directory and expects a ConfigError with the given message.",
   "tests": {
     "test_the_first_catalogues_are_configured": {
@@ -145,6 +145,12 @@
       "file": "test_inventory.py",
       "asserts": "The contact is the helpdesk page, else the helpdesk email (a URL given there counts as a page), else the first public contact; a security contact or main contact alone gives none. Grouping by domain puts a service with two domains under both, one with none under \"No domain given\", orders domains by size with \"Other\" last, and skips catalogues without an inventory.",
       "why": "The table \"Services by scientific domain\" and its pop-ups are built from exactly this."
+    },
+    "test_helpdesk_falls_back_on_the_node_landing_page": {
+      "n": 25,
+      "file": "test_inventory.py",
+      "asserts": "From the node landing page checks (eosc-basic-compliance, checklist point 6), each node keeps the first route its landing page gives: a mailto: is a helpdesk email, a link named Contact a contact page; a node whose landing page could not be read (FIREWALL) has none. A service shows its own contact first and falls back on its node helpdesk; with neither, it has none. The grouping by domain carries the node helpdesk to every service.",
+      "why": "The \"Helpdesk contact\" column of the domain pop-ups is built from exactly this, and it must say where each contact comes from."
     }
   }
 }

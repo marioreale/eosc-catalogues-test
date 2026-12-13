@@ -50,8 +50,11 @@ For each Service Catalogue, the results page also shows how many services it
 lists, read page by page during the run, and a **List all** pop-up with every
 service (name, summary, id, scientific domains, webpage). A table at the end
 of the section, **Services by scientific domain**, sums them up by domain, with
-a pop-up per domain listing each service, its providing node and its contact
-URL. In the run of 13
+a pop-up per domain listing each service, its providing node, its service
+endpoint URL and a helpdesk contact: the record's own, or else the node
+helpdesk found on the node landing page (NLP), from the landing page checks of
+[eosc-basic-compliance](https://github.com/marioreale/eosc-basic-compliance)
+kept in `node-helpdesks.yaml`. In the run of 13
 December 2026 the 12 Service Catalogues listed **134 services**, from 1 (Life
 Sciences Connect) to 34 (EOSC DTO).
 

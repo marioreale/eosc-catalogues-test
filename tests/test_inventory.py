@@ -7,7 +7,8 @@ used. The pages follow the EEN services API envelope {total, from, to, results}.
 import httpx
 
 from catalogue_check.config import Catalogue
-from catalogue_check.report import domains, inventory, service_entry
+from catalogue_check.helpdesks import from_compliance
+from catalogue_check.report import domains, helpdesk, inventory, service_entry
 
 ENDPOINT = "https://x.example/services"
 
@@ -107,3 +108,36 @@ def test_contacts_and_domains_of_the_services():
     assert list(grouped) == ["Generic", "No domain given", "Other"]
     assert [e["name"] for e in grouped["Generic"]] == ["A", "B"]
     assert grouped["No domain given"][0]["node_name"] == "Node 2"
+
+
+def test_helpdesk_falls_back_on_the_node_landing_page():
+    compliance = {"nodes": [
+        {"id": "egi", "name": "EGI", "url": "https://egi.example/", "results": [
+            {"point_id": "6", "verdict": "PASS",
+             "evidence": ['"EGI Helpdesk" -> mailto:helpdesk@egi.example']}]},
+        {"id": "cern", "name": "CERN", "url": "https://cern.example/", "results": [
+            {"point_id": "6", "verdict": "PASS",
+             "evidence": ['"Contact" -> https://cern.example/contact',
+                          "followed: https://cern.example/contact -> HTTP 200"]}]},
+        {"id": "geant", "name": "GÉANT", "url": "https://geant.example/", "results": [
+            {"point_id": "6", "verdict": "FIREWALL", "evidence": ["HTTP 403"]}]},
+    ]}
+    nlp = {e["node"]: e for e in from_compliance(compliance)}
+    assert nlp["egi"]["url"] == "mailto:helpdesk@egi.example"
+    assert nlp["egi"]["kind"] == "helpdesk email"
+    assert (nlp["cern"]["url"], nlp["cern"]["kind"]) == ("https://cern.example/contact",
+                                                         "contact page")
+    assert nlp["geant"]["url"] is None and nlp["geant"]["verdict"] == "FIREWALL"
+
+    own = {"url": "https://hd.example/", "kind": "helpdesk page"}
+    assert helpdesk({"contact": own, "node_helpdesk": nlp["egi"]})["source"] == "record"
+    assert helpdesk({"contact": None, "node_helpdesk": nlp["egi"]}) == {
+        "url": "mailto:helpdesk@egi.example", "kind": "helpdesk email",
+        "source": "node landing page"}
+    assert helpdesk({"contact": None, "node_helpdesk": nlp["geant"]}) is None
+    assert helpdesk({"contact": None, "node_helpdesk": None}) is None
+
+    rows = [{"node_name": "EGI", "name": "EGI Services", "node_helpdesk": nlp["egi"],
+             "inventory": {"services": [{**service_entry(_item(1)), "contact": None}]}}]
+    (entry,) = [e for list_ in domains(rows).values() for e in list_]
+    assert helpdesk(entry)["url"] == "mailto:helpdesk@egi.example"

@@ -7,7 +7,7 @@ runs it and what each test asserts.
 - [The configuration file](#the-configuration-file)
 - [The three layers of checks](#the-three-layers-of-checks)
 - [Workflows](#workflows)
-- [The 24 tests](#the-24-tests)
+- [The 25 tests](#the-25-tests)
 - [What the results page shows](#what-the-results-page-shows)
 - [What is not tested](#what-is-not-tested)
 - [Running it locally](#running-it-locally)
@@ -25,7 +25,7 @@ Three layers act on it:
 | Layer | Where | Network | What it does |
 |---|---|---|---|
 | Validation | `src/catalogue_check/config.py` | no | Rejects a malformed file before anything else runs. |
-| Test suite | `tests/` (pytest) | no | 24 tests: the committed file, the validation rules and the service inventory. |
+| Test suite | `tests/` (pytest) | no | 25 tests: the committed file, the validation rules and the service inventory. |
 | Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded. |
 | Service inventory | `src/catalogue_check/report.py` | yes | Every service of each Service Catalogue that answered, read page by page. |
 
@@ -111,7 +111,7 @@ flowchart TD
 
 ### 2. Test suite
 
-pytest runs 24 tests in three files; they are described [below](#the-24-tests).
+pytest runs 25 tests in three files; they are described [below](#the-25-tests).
 None of them uses the network.
 
 - `tests/test_config.py` checks the committed `catalogues.yaml` and proves that
@@ -197,6 +197,32 @@ flowchart TD
 
 Inventory notes appear in the pop-up only; they do not change the card's badge.
 
+#### Node helpdesks (NLP)
+
+For the services whose record gives no contact, the results page shows the
+helpdesk of the providing node, as found on the node landing page (NLP). This
+suite does not visit the landing pages: it reads point 6 of the checklist,
+"Means of contacting the node helpdesk", from the results of
+[eosc-basic-compliance](https://github.com/marioreale/eosc-basic-compliance),
+and keeps a snapshot in `node-helpdesks.yaml` (run, source, and per node the
+landing page, the verdict, the route `url`, its `kind` and the link text).
+
+- The route is the first link the landing page gives for point 6, kept when the
+  verdict is PASS or MANUAL_REVIEW; for any other verdict (FIREWALL, FAIL) the
+  node has none. A `mailto:` is a helpdesk email; a link whose text or URL
+  names a helpdesk, support, ticket or request is a helpdesk page; any other
+  is a contact page.
+- `catalogue-check report` adds it to each catalogue as `node_helpdesk` in
+  `results.json`.
+- Refresh the snapshot after a new landing page run with
+  `uv run catalogue-check helpdesks` (default source: the published
+  `results/results.json` of eosc-basic-compliance; `--source` takes another
+  URL or a local file), then commit `node-helpdesks.yaml`.
+
+The snapshot of the run of 10 December 2026 gives a route for 16 of its 19
+nodes; GÉANT and Latvia (landing page behind a firewall) and Germany (no route
+found) have none.
+
 Each card shows one of the two `source` checks, so OAI-PMH cards show six
 checks and Service Catalogue cards show five.
 
@@ -267,7 +293,7 @@ sequenceDiagram
     end
 ```
 
-## The 24 tests
+## The 25 tests
 
 ### `tests/test_config.py`: the committed file and the validation rules
 
@@ -314,6 +340,7 @@ services API envelope `{total, from, to, results}`; no network is used.
 | 22 | `test_inventory_copes_with_a_server_that_ignores_from` | A server that ignores `from` but honours `quantity` still yields all 34 distinct services, and the inventory notes that `from` was ignored. | The D4Science catalogues (DTO, Italy) behave this way; duplicates must not inflate the count. |
 | 23 | `test_inventory_reports_a_listing_short_of_the_declared_total` | A catalogue that declares 5 services but returns 3 is reported as incomplete (3 of 5), stops after a page with nothing new, and says so in a note. | A count on a card never hides a gap between what a catalogue declares and what it returns. |
 | 24 | `test_contacts_and_domains_of_the_services` | The contact is the helpdesk page, else the helpdesk email (a URL given there counts as a page), else the first public contact; a security or main contact alone gives none. Grouping by domain puts a service with two domains under both, one with none under "No domain given", orders domains by size with "Other" last, and skips catalogues without an inventory. | The table "Services by scientific domain" and its pop-ups are built from exactly this. |
+| 25 | `test_helpdesk_falls_back_on_the_node_landing_page` | From the node landing page checks (eosc-basic-compliance, point 6), each node keeps the first route its landing page gives: a `mailto:` is a helpdesk email, a link named Contact a contact page; a node whose landing page could not be read (FIREWALL) has none. A service shows its own contact first, else its node helpdesk, else none. The grouping by domain carries the node helpdesk to every service. | The "Helpdesk contact" column of the domain pop-ups is built from exactly this, and says where each contact comes from. |
 
 On the [results page](https://marioreale.github.io/eosc-catalogues-test/),
 selecting a test in the Test suite list opens these descriptions. They are kept
@@ -342,9 +369,12 @@ their records declare. Each row gives the domain, the number of services, the
 providing nodes with their counts, and a summary: the number of nodes and the
 largest one, the three main categories, and three example services. A service
 with several domains is counted under each. The button of each row opens a
-pop-up with every service of the domain, its summary, the providing node and
-catalogue, and its contact URL (or "No contact in the record", with the
-webpage). The same grouping is in `results/README.md`.
+pop-up with every service of the domain: its summary, the providing node and
+catalogue, the **service endpoint URL** (the `webpage` of the record), and the
+**helpdesk contact**: the contact of the record when it gives one, else the
+node helpdesk found on the node landing page (NLP, see
+[Node helpdesks](#node-helpdesks-nlp)); each contact says which of the two it
+is. The same grouping is in `results/README.md`.
 
 | Badge | Meaning |
 |---|---|
@@ -386,7 +416,7 @@ format at the time of the run.
 ```sh
 uv sync --locked
 uv run ruff check src tests
-uv run pytest -q                                   # the 24 tests, offline
+uv run pytest -q                                   # the 25 tests, offline
 uv run catalogue-check catalogues                  # list and validate catalogues.yaml
 uv run catalogue-check report --no-probe           # results.json without network
 uv run pytest -q --junitxml=junit.xml
@@ -394,6 +424,7 @@ uv run catalogue-check report --junit junit.xml --out site/results.json
 python3 -m http.server -d site 8000                # then open http://localhost:8000
 uv run catalogue-check report --junit junit.xml --out site/results.json --markdown results/README.md
 uv run catalogue-check bundle                      # results/index.html, one self-contained file
+uv run catalogue-check helpdesks                   # refresh node-helpdesks.yaml from eosc-basic-compliance
 ```
 
 Adding a Service or Research Product Catalogue, a new node, re-running the

@@ -54,6 +54,8 @@ def report(
     probe: bool = typer.Option(True, "--probe/--no-probe", help="Send one request per endpoint."),
     junit: Path | None = typer.Option(None, "--junit", help="pytest JUnit XML to include."),
     md: Path | None = typer.Option(None, "--markdown", help="Also write the results as Markdown."),
+    helpdesks: Path = typer.Option(Path("node-helpdesks.yaml"), "--helpdesks",
+                                   help="Node helpdesks from the node landing pages."),
 ) -> None:
     """Write per-catalogue results (configuration checks and availability probe) as JSON."""
     from catalogue_check import report as rep
@@ -64,7 +66,9 @@ def report(
         typer.echo(f"Configuration error: {exc}", err=True)
         raise typer.Exit(2) from exc
     tests = rep.junit_summary(junit) if junit and junit.exists() else None
-    data = rep.build(entries, probe, tests)
+    from catalogue_check import helpdesks as hd
+
+    data = rep.build(entries, probe, tests, hd.load(helpdesks))
     rep.write(data, out)
     if md:
         md.parent.mkdir(parents=True, exist_ok=True)
@@ -72,6 +76,23 @@ def report(
     answered = sum((r["probe"] or {}).get("outcome") == "pass" for r in data["catalogues"])
     typer.echo(f"Wrote {out}: {len(entries)} catalogue(s)"
                + (f", {answered} answered the probe." if probe else "."))
+
+
+@app.command(name="helpdesks")
+def helpdesks_cmd(
+    source: str = typer.Option(None, "--source",
+                               help="eosc-basic-compliance results.json, URL or file."),
+    out: Path = typer.Option(Path("node-helpdesks.yaml"), "--out", help="Where to write."),
+) -> None:
+    """Refresh the node helpdesks snapshot from the node landing page checks."""
+    from catalogue_check import helpdesks as hd
+
+    source = source or hd.SOURCE
+    data = hd.fetch(source)
+    entries = hd.from_compliance(data)
+    out.write_text(hd.dump(entries, source, str(data.get("generated_at", ""))), encoding="utf-8")
+    found = sum(bool(e["url"]) for e in entries)
+    typer.echo(f"Wrote {out}: {found} of {len(entries)} node(s) with a helpdesk route.")
 
 
 @app.command()

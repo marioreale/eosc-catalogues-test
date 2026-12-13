@@ -1,0 +1,148 @@
+# Node helpdesks, as found on the node landing pages (NLP).
+#
+# Written by `catalogue-check helpdesks`; do not edit by hand. Source: checklist
+# point 6, "Means of contacting the node helpdesk", of the eosc-basic-compliance
+# results (https://raw.githubusercontent.com/marioreale/eosc-basic-compliance/main/results/results.json), run of 2026-12-10T17:41:58+00:00.
+#
+# The results page shows a node's helpdesk for the services whose record gives
+# no contact. url is the first route the landing page gives, kept when the
+# verdict is PASS, or MANUAL_REVIEW (a contact route the checker could not
+# confirm as a helpdesk); it is null for any other verdict (for example
+# FIREWALL: the landing page could not be read).
+
+run: '2026-12-10T17:41:58+00:00'
+source: https://raw.githubusercontent.com/marioreale/eosc-basic-compliance/main/results/results.json
+nodes:
+- node: bbmri-eric
+  name: BBMRI-ERIC
+  landing_page: https://dev3.bbmri-eric.eu/eosc-node-bbmri-eric/
+  verdict: PASS
+  url: https://dev3.bbmri-eric.eu/bbmri-helpdesk/
+  kind: helpdesk page
+  link_text: Helpdesk
+- node: cern
+  name: CERN
+  landing_page: https://eosc.cern/
+  verdict: PASS
+  url: https://eosc.cern/contact
+  kind: contact page
+  link_text: Contact
+- node: eosc-cz
+  name: EOSC Node Czechia
+  landing_page: https://www.eosc.cz/en/about-eosc-cz/eosc-node-czechia
+  verdict: PASS
+  url: mailto:support@eosc.cz
+  kind: helpdesk email
+  link_text: support@eosc.cz
+- node: eosc-dto
+  name: EOSC DTO (D4Science)
+  landing_page: https://eosc-dto.d4science.org/
+  verdict: PASS
+  url: https://support.d4science.org/projects/eosc-node-eu-dto-support/issues/new?issue%5Bassigned_to_id%5D=24684
+  kind: helpdesk page
+  link_text: Open a Node helpdesk request
+- node: data-terra
+  name: Data Terra
+  landing_page: https://www.earth-data.eu/
+  verdict: PASS
+  url: mailto:helpdesk@earth-data.eu
+  kind: helpdesk email
+  link_text: helpdesk@earth-data.eu
+- node: eosc-fi
+  name: EOSC Finland
+  landing_page: https://eosc.fi/
+  verdict: PASS
+  url: https://research.csc.fi/support
+  kind: helpdesk page
+  link_text: Service Desk
+- node: panosc
+  name: PaNOSC
+  landing_page: https://panosc.eu/panosc-eosc-node
+  verdict: PASS
+  url: mailto:panosc-helpdesk@scc.kit.edu
+  kind: helpdesk email
+  link_text: Create PaNOSC Helpdesk ticket
+- node: eudat
+  name: EUDAT
+  landing_page: https://portal.eudat.eu/
+  verdict: PASS
+  url: https://portal.eudat.eu/helpdesk
+  kind: helpdesk page
+  link_text: Open a request
+- node: egi
+  name: EGI
+  landing_page: https://www.egi.eu/egi-node
+  verdict: PASS
+  url: mailto:helpdesk@ggus.org
+  kind: helpdesk email
+  link_text: EGI EOSC Node Helpdesk
+- node: geant
+  name: GÉANT
+  landing_page: https://geant.org/geant-eosc-node/
+  verdict: FIREWALL
+  url: null
+  kind: null
+  link_text: null
+- node: eosc-pl
+  name: EOSC Node Poland
+  landing_page: https://eosc.pl/
+  verdict: PASS
+  url: mailto:contact@eosc.pl
+  kind: helpdesk email
+  link_text: contact@eosc.pl
+- node: eosc-it
+  name: EOSC Node Italy
+  landing_page: https://eosc.it/
+  verdict: PASS
+  url: https://support.d4science.org/projects/eoscnode-it-support/issues/new?issue%5Bassigned_to_id%5D=24703
+  kind: helpdesk page
+  link_text: Open the support portal
+- node: eosc-sk
+  name: EOSC Node Slovakia
+  landing_page: https://eosc.sk/
+  verdict: PASS
+  url: https://hd.eosc.sk
+  kind: helpdesk page
+  link_text: Open helpdesk
+- node: life-sciences-connect
+  name: Life Sciences Connect
+  landing_page: https://eosc-lifesciences-connect.eu/home
+  verdict: PASS
+  url: https://eosc-lifesciences-connect.eu/contact-information
+  kind: contact page
+  link_text: CONTACT US
+- node: eosc-de
+  name: EOSC Node Germany
+  landing_page: https://eosc-node.de
+  verdict: FAIL
+  url: null
+  kind: null
+  link_text: null
+- node: eosc-lv
+  name: EOSC Node Latvia
+  landing_page: https://eosc.lv/en/
+  verdict: FIREWALL
+  url: null
+  kind: null
+  link_text: null
+- node: scholarly-commons
+  name: Scholarly Commons
+  landing_page: https://eosc.scholarlycommons.eu/home
+  verdict: MANUAL_REVIEW
+  url: https://eosc.scholarlycommons.eu/contact
+  kind: contact page
+  link_text: Contact the Node team
+- node: metrofood-ri
+  name: METROFOOD-RI
+  landing_page: https://services.metrofood-services.eu/eosc
+  verdict: PASS
+  url: mailto:premotec-helpdesk@scc.kit.edu
+  kind: helpdesk email
+  link_text: premotec-helpdesk@scc.kit.edu
+- node: envri
+  name: ENVRI
+  landing_page: https://envri-hub.envri.eu/pages/envri-node-entry-point/
+  verdict: PASS
+  url: https://helpdesk.envri.eu/
+  kind: helpdesk page
+  link_text: Help Desk

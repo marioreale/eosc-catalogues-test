@@ -322,7 +322,8 @@ def probe(c: Catalogue, client: httpx.Client) -> dict:
             "observations": notes}
 
 
-def build(catalogues: list[Catalogue], do_probe: bool, tests: dict | None) -> dict:
+def build(catalogues: list[Catalogue], do_probe: bool, tests: dict | None,
+          helpdesks: dict[str, dict] | None = None) -> dict:
     rows = []
     client = httpx.Client(timeout=TIMEOUT, follow_redirects=True,
                           headers={"User-Agent": f"eosc-catalogues-test/{__version__}",
@@ -338,6 +339,7 @@ def build(catalogues: list[Catalogue], do_probe: bool, tests: dict | None) -> di
                 "checks": config_checks(c),
                 "probe": p,
                 "inventory": inv,
+                "node_helpdesk": (helpdesks or {}).get(c.node),
             })
     return {
         "generated": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -423,16 +425,42 @@ def domains(rows: list[dict]) -> dict[str, list[dict]]:
         for sv in (r.get("inventory") or {}).get("services", []):
             for d in sv["domains"] or ["No domain given"]:
                 out.setdefault(d, []).append({**sv, "node_name": r["node_name"],
-                                              "catalogue": r["name"]})
+                                              "catalogue": r["name"],
+                                              "node_helpdesk": r.get("node_helpdesk")})
     for list_ in out.values():
         list_.sort(key=lambda e: (e["name"].casefold(), e["node_name"]))
     return dict(sorted(out.items(), key=lambda kv: (kv[0] == "Other", -len(kv[1]), kv[0])))
 
 
+def helpdesk(e: dict) -> dict | None:
+    """The helpdesk contact of a service: its record's, else its node's (NLP).
+
+    Returns {url, kind, source}, source being "record" or "node landing page";
+    None when neither gives one.
+    """
+    if c := e.get("contact"):
+        return {**c, "source": "record"}
+    n = e.get("node_helpdesk") or {}
+    if n.get("url"):
+        return {"url": n["url"], "kind": n.get("kind") or "helpdesk page",
+                "source": "node landing page"}
+    return None
+
+
+def _helpdesk_cell(e: dict) -> str:
+    h = helpdesk(e)
+    if not h:
+        return "none found"
+    link = f"[{_cell(h['url'].removeprefix('mailto:'))}]({h['url']})"
+    return link if h["source"] == "record" else f"{link} (node helpdesk, NLP)"
+
+
 def _domain_lines(rows: list[dict]) -> list[str]:
     lines = ["", "## Services by scientific domain", "",
-             "A service with several domains is counted under each of them. The contact is",
-             "the helpdesk page, else the helpdesk email, else the first public contact.", "",
+             "A service with several domains is counted under each of them. The service URL",
+             "is the webpage of the record. The helpdesk contact is the record's helpdesk",
+             "page, else its helpdesk email, else its first public contact; when the record",
+             "gives none, the node helpdesk found on the node landing page (NLP).", "",
              "| Domain | Services | Providing nodes |", "|---|---|---|"]
     grouped = domains(rows)
     for d, list_ in grouped.items():
@@ -444,12 +472,13 @@ def _domain_lines(rows: list[dict]) -> list[str]:
         lines.append(f"| {_cell(d)} | {len(list_)} | {_cell(by_node)} |")
     for d, list_ in grouped.items():
         lines += ["", "<details>", f"<summary>{_cell(d)}: {len(list_)} services</summary>", "",
-                  "| # | Service | Node | Contact |", "|---|---|---|---|"]
+                  "| # | Service | Node | Service URL | Helpdesk contact |",
+                  "|---|---|---|---|---|"]
         for i, e in enumerate(list_, 1):
-            c = e.get("contact")
-            contact = (f"[{_cell(c['url'].removeprefix('mailto:'))}]({c['url']})"
-                       if c else "none in the record")
-            lines.append(f"| {i} | {_cell(e['name'])} | {_cell(e['node_name'])} | {contact} |")
+            web = e.get("webpage") or ""
+            web = f"<{web}>" if web.startswith(("https://", "http://")) else "none in the record"
+            lines.append(f"| {i} | {_cell(e['name'])} | {_cell(e['node_name'])} | {web} "
+                         f"| {_helpdesk_cell(e)} |")
         lines += ["", "</details>"]
     return lines
 
