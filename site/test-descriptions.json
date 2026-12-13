@@ -167,7 +167,7 @@
     "test_a_source_label_names_the_repository_before_the_provenance": {
       "n": 28,
       "file": "test_repositories.py",
-      "asserts": "With a label element, records are grouped by its value first, with the homepage from urls; records without the label fall back on their provenance.",
+      "asserts": "With a label element, records are grouped by its value first: one repository per label value, whatever the provenance of its records, with the homepage from urls and the most frequent provenance baseURL; records without the label fall back on their provenance.",
       "why": "Data Terra tells apart NFDI4Earth and its Service Database only by earthdata:source."
     },
     "test_ckan_organizations_are_the_data_providers_of_an_aggregator": {

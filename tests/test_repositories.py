@@ -87,9 +87,11 @@ def test_a_source_label_names_the_repository_before_the_provenance():
     r = repositories(_rp({"method": "provenance", "prefix": "dcat",
                           "label": "{https://s.example/}source",
                           "urls": {"HAL": "https://hal.example/"}}), {}, client)
-    got = {x["name"]: (x["url"], x["records"]) for x in r["repositories"]}
-    assert got["HAL"][0] == "https://hal.example/" and r["count"] == 4
-    assert got["Own DB"] == ("https://agg.example/", 1) and got["Repo A"][1] == 1
+    got = {x["name"]: (x["url"], x["base_url"], x["records"]) for x in r["repositories"]}
+    # one repository per label, whatever the provenance of its records
+    assert r["count"] == 3 and [x["name"] for x in r["repositories"]].count("HAL") == 1
+    assert got["HAL"] == ("https://hal.example/", a, 2)
+    assert got["Own DB"] == ("https://agg.example/", OAI_ENDPOINT, 1) and got["Repo A"][2] == 1
 
 
 def test_ckan_organizations_are_the_data_providers_of_an_aggregator():

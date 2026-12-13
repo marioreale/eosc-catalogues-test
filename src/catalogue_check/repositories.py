@@ -97,7 +97,10 @@ def _provenance(c: Catalogue, facts: dict, client: httpx.Client) -> dict:
     prefix = c.repositories["prefix"]
     params: dict = {"verb": "ListRecords", "metadataPrefix": prefix}
     label = c.repositories.get("label")
-    counts: dict[tuple[str | None, str | None], int] = {}
+    # key: ("label", value) for a labelled record, ("origin", baseURL or None)
+    # otherwise; origins[key] counts the provenance origins seen under a label.
+    counts: dict[tuple[str, str | None], int] = {}
+    origins: dict[tuple[str, str | None], dict[str | None, int]] = {}
     notes: list[str] = []
     read = requests = 0
     declared: int | None = None
@@ -128,8 +131,11 @@ def _provenance(c: Catalogue, facts: dict, client: httpx.Client) -> dict:
             if label:
                 lab = next((t.strip() for e in rec.iter(label) if (t := e.text) and t.strip()),
                            None)
-            key = (lab, origin(rec))
+            o = origin(rec)
+            key = ("label", lab) if lab is not None else ("origin", o)
             counts[key] = counts.get(key, 0) + 1
+            seen = origins.setdefault(key, {})
+            seen[o] = seen.get(o, 0) + 1
         tok = root.find(f".//{OAI}resumptionToken")
         if tok is not None and tok.get("completeListSize", "").isdigit():
             declared = int(tok.get("completeListSize"))
@@ -139,14 +145,20 @@ def _provenance(c: Catalogue, facts: dict, client: httpx.Client) -> dict:
         params = {"verb": "ListRecords", "resumptionToken": tok.text.strip()}
     repos = []
     label_urls = c.repositories.get("urls") or {}
-    for i, ((lab, base), n) in enumerate(sorted(counts.items(), key=lambda kv: -kv[1])):
-        if lab is not None:
+    for i, (key, n) in enumerate(sorted(counts.items(), key=lambda kv: -kv[1])):
+        kind, value = key
+        if kind == "label":
+            lab = value
+            # the most frequent provenance origin of the label's records, if any
+            found = sorted(((c_, b) for b, c_ in origins[key].items() if b), reverse=True)
+            base = found[0][1] if found else None
             url = label_urls.get(lab) or (site_of(base) if base else "")
             repos.append({"name": lab, "url": url or _self(c, facts)["url"],
                           "base_url": base or c.display_endpoint or c.endpoint, "records": n,
                           "source": "source label of the records"
                           + (", OAI-PMH provenance" if base else "")})
             continue
+        base = value
         if base is None:
             repos.append({**_self(c, facts), "name": c.name, "records": n})
             continue

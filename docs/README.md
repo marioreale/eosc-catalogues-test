@@ -234,27 +234,166 @@ same rule. The texts are kept in `site/check-descriptions.json`.
 ### 5. Repositories
 
 For each Research Product Catalogue whose probe answered, `catalogue-check
-report` then lists the different, unique repositories the catalogue provides.
-A catalogue is either one repository serving its own records or an aggregator
-of records from other repositories; the method is set per catalogue in
-`catalogues.yaml`, field `repositories`:
+report` lists the different, unique **repositories** the catalogue provides,
+and counts them. The code is `src/catalogue_check/repositories.py` (one
+catalogue) and `repository_summary()` in `src/catalogue_check/report.py` (all
+catalogues together). Listing the repositories does not validate them, nor
+their records.
 
-| Method | Rule | Catalogues |
-|---|---|---|
-| `self` (default, no `repositories` field) | The catalogue is one repository, named by the `repositoryName` of its Identify answer; URL: its `website`, else the host of the endpoint. No further request. | BBMRI-ERIC, CERN Open Data, CNR IRIS, IRIS UniTo, RODARE, Zenodo, Most Wiedzy, RepOD, ROHub, DataverseLV |
-| `provenance` + `prefix` | Every record is read with `ListRecords` (and `resumptionToken`) and grouped by the `baseURL` of the innermost `<about><provenance><originDescription>`, the original source. Each origin is named by its own Identify answer when it is an OAI-PMH server, else by its host. Records without provenance are the catalogue's own. Optional `label` (`{namespace}local`, an element of the metadata naming the record's source) groups by that label first; optional `urls` gives the homepage of a label. | Data Terra (`dcat`, label `earthdata:source`), Czech National Metadata Directory (`oai_datacite`) |
-| `ckan-organizations` + `api` | The aggregator's CKAN `organization_list` (`all_fields=true`, 25 per page): each data provider with at least one record is one repository; its URL is the first link of its description, else its page on the aggregator. | B2FIND |
+#### What counts as a repository
 
-- Deleted records are skipped. A provenance listing stops after 200 pages or
-  240 s with a note, and is then marked partial ("from X of Y records").
-- Zenodo is counted as one repository: the endpoint is all of Zenodo, and its
-  records carry no provenance.
-- The result is stored per catalogue as `repositories` in `results.json`:
-  `method`, `count`, `complete`, `records_read`, `records_declared`,
-  `requests`, `seconds`, `notes`, and `repositories` (each with `name`, `url`,
-  `base_url`, `records` and `source`, sorted by number of records).
+A **repository** is a source of research products with an identity of its own:
+a server or service that holds records and publishes them, either directly or
+through the catalogue. A Research Product Catalogue is one of two kinds:
 
-Listing the repositories does not validate them, nor the records.
+- **a single repository**: it serves its own records (a Dataverse, an IRIS
+  installation, Zenodo, CERN Open Data). It provides one repository, itself;
+- **an aggregator**: it gathers records from other repositories (B2FIND, the
+  Czech National Metadata Directory, Data Terra). It provides as many
+  repositories as there are distinct sources of its records, plus itself when
+  some records are its own.
+
+Which kind a catalogue is, and how its sources can be told apart, is not
+something OAI-PMH declares. It is therefore set once per catalogue in
+`catalogues.yaml`, field `repositories` (absent means a single repository),
+after reading the catalogue's records. The three methods below are the only
+ones; `config.load()` rejects any other value.
+
+#### How each catalogue is counted
+
+**Method `self` (default).** No request beyond the probe.
+
+| Field | Value |
+|---|---|
+| repositories | exactly **1** |
+| name | `repositoryName` of the catalogue's `Identify` answer (from the probe); the catalogue's name in `catalogues.yaml` if Identify gives none |
+| URL | the entry's `website`, else `scheme://host/` of the endpoint |
+| OAI-PMH URL | the endpoint (or its `display_endpoint`) |
+| records | not counted (`–`) |
+
+**Method `provenance`** (`prefix`, optional `label` and `urls`). Every record is
+read and assigned to exactly one source; the number of repositories is the
+number of distinct sources.
+
+1. `ListRecords` with the given `metadataPrefix`, then `resumptionToken` until
+   the token is empty. Each page is one request.
+2. Records whose header has `status="deleted"` are skipped; every other record
+   is counted once in `records_read`.
+3. Each record gets one **source key**, in this order:
+   - with `label` set and the record holding that element (first non-empty
+     occurrence, e.g. Data Terra's `earthdata:source`): the label value. All
+     the records with the same value are one repository, whatever their
+     provenance;
+   - otherwise, with an OAI-PMH provenance container
+     (`<about><provenance><originDescription>`): the `baseURL` of the
+     **innermost** `originDescription`. Provenance nests one level per
+     harvest, so the innermost level is the original repository, not an
+     intermediate aggregator. Two records with the same `baseURL` are the same
+     repository; different `baseURL`s are different repositories, even on the
+     same host;
+   - otherwise: the catalogue itself (its own records).
+4. Each source key becomes one repository, with the number of records it
+   holds:
+
+| Source key | Name | URL | OAI-PMH or source URL |
+|---|---|---|---|
+| a label | the label value | its entry in `urls`, else the site of the most frequent provenance `baseURL` of its records, else the catalogue's URL | that most frequent `baseURL`, else the catalogue's endpoint |
+| a provenance `baseURL` | `repositoryName` of an `Identify` request to that `baseURL` (15 s timeout; for the 60 largest sources at most), else its host | `scheme://host/` of the `baseURL` | the `baseURL` |
+| the catalogue itself | the catalogue's name in `catalogues.yaml` | as for `self` | the endpoint |
+
+The listing stops after 200 pages or 240 s, or at an HTTP, XML or OAI-PMH
+error, with a note. The count is then marked partial ("from X of Y records").
+
+**Method `ckan-organizations`** (`api`). For an aggregator built on CKAN,
+whose data providers are CKAN organizations (B2FIND).
+
+1. `organization_list?all_fields=true&limit=25&offset=N`, for N = 0, 25, 50, …,
+   until a page comes back empty.
+2. Each organization with `package_count` of at least 1 is **one repository**,
+   with that number of records. Organizations without records are left out,
+   and the number left out is noted.
+3. Name: the organization's `title`, else its `name`. URL: the first
+   `[text](https://…)` link in its `description`, normally the provider's home
+   page; else its page on the aggregator, `https://<host>/organization/<name>`,
+   marked "no link given".
+
+A provider that is itself an aggregator (for example DANS or GFZ in B2FIND)
+counts as one repository: the catalogue does not say which repositories are
+behind it.
+
+#### Settings and counts of this run
+
+| Catalogue | Method and settings | Read | Repositories |
+|---|---|---|---|
+| BBMRI-ERIC, CERN Open Data, CNR IRIS, IRIS AperTO, RODARE, Zenodo (EOSC DTO), Most Wiedzy, RepOD, ROHub, DataverseLV | `self` | the probe only | 1 each (10) |
+| Data Terra research products | `provenance`, `prefix: dcat`, `label: {https://w3id.org/earth-data/terms/}source`, `urls` for HAL, NFDI4Earth and the Data Terra Service Database | 387 records (390 declared, 3 deleted), 2 requests | 4: MTEP 146 (provenance `terra-vocabulary.org`), NFDI4Earth 134, HAL 86 (provenance `api.archives-ouvertes.fr`), Data Terra Service Database 21 |
+| National Metadata Directory (Czechia) | `provenance`, `prefix: oai_datacite` | 1,205 of 1,205 records, 121 pages and 2 Identify requests | 3: LINDAT/CLARIAH-CZ 1,174, the directory's own records 21, Zenodo 10 (named by its host, since `https://zenodo.org` does not answer Identify) |
+| B2FIND | `ckan-organizations`, `api: https://b2find.eudat.eu/api/3/action/organization_list` | 96 organizations, 5 requests | 95 (one without records left out); 9 have no link in their description |
+
+Why these settings:
+
+- Data Terra's provenance alone gives only two origins and puts NFDI4Earth
+  and the Service Database together with the node's own records; the
+  `earthdata:source` label of its `dcat` records names all four sources.
+- Zenodo is one repository: the endpoint is all of Zenodo (the node's
+  community set is not known) and its records carry no provenance.
+- B2FIND's 102 OAI-PMH sets were not used: six are umbrella sets, and
+  reading a page of each set is heavy (1.6–2.5 MB and about 10 s per set).
+  The organization list gives the same providers in 5 requests.
+- The other ten catalogues carry no provenance: each is one repository.
+
+#### Unique repositories across catalogues (the summary table)
+
+The table **Research products: unique repositories** merges the lists of all
+catalogues, so that a repository found by two catalogues is counted once.
+
+- Two repositories are **the same** when their URL is the same once the scheme
+  (`http://`, `https://`), a leading `www.`, the trailing `/` and the letter
+  case are ignored. Without a URL, the name decides (case ignored).
+- A merged repository keeps the name of the first catalogue that found it (in
+  the order of `catalogues.yaml`), adds up the records, and lists every
+  catalogue that found it with how.
+- **Unique repositories** of a node: the merged list of its catalogues.
+  **All nodes**: the merged list of every catalogue. **Contributing nodes**:
+  the nodes with at least one catalogue whose repositories were listed in this
+  run. **Found in all**: the sum of the per-catalogue counts, before merging.
+
+In this run: 112 found, **110 unique**, from **10 contributing nodes**. Zenodo
+is found by EOSC DTO (itself) and by the Czech directory (provenance); RODARE
+by PaNOSC (itself) and by B2FIND (a data provider). The data is in
+`results.json`, per catalogue as `repositories` and in all as
+`repository_summary`.
+
+#### Counting by hand
+
+```sh
+# self: one repository, named by Identify
+curl -s 'https://rodare.hzdr.de/oai2d?verb=Identify' | grep -o '<repositoryName>[^<]*'
+
+# provenance: innermost originDescription/baseURL of each record (first page shown)
+curl -s 'https://nma.du.cesnet.cz/oai2d?verb=ListRecords&metadataPrefix=oai_datacite' \
+  | grep -o '<baseURL>[^<]*' | sort | uniq -c
+
+# ckan-organizations: the data providers with records
+curl -s 'https://b2find.eudat.eu/api/3/action/organization_list?all_fields=true&limit=25&offset=0' \
+  | jq '[.result[] | select(.package_count > 0) | .title]'
+```
+
+The `grep` on `<baseURL>` also shows the outer levels of nested provenance and
+reads one page only; the tool counts the innermost level over all pages.
+`uv run catalogue-check report` does the whole count (see
+[Running it locally](#running-it-locally)).
+
+#### Limits
+
+- The count depends on what each catalogue exposes: records without
+  provenance or label are counted as the catalogue's own, even when they come
+  from elsewhere.
+- A repository reachable under two different URLs is counted twice in the
+  summary; one hidden behind an aggregating provider is not counted.
+- Names and URLs are shown as the sources give them (for example the Czech
+  directory's Identify `repositoryName` is `jejej`, so its own records are
+  shown under its name in `catalogues.yaml`).
 
 ## Workflows
 
@@ -377,7 +516,7 @@ used.
 |---|---|---|---|
 | 26 | `test_a_single_repository_is_the_catalogue_itself` | Without a `repositories` field, the catalogue is one repository, named by its Identify `repositoryName`, with its website and endpoint, and no request is sent. | Ten of the thirteen catalogues are one repository each. |
 | 27 | `test_provenance_groups_records_by_their_innermost_origin` | Records read over two `ListRecords` pages are grouped by the innermost provenance `baseURL`; an origin is named by its Identify answer, else by its host; records without provenance are the catalogue's own; the second page is asked with `resumptionToken` only. | The Czech National Metadata Directory harvests LINDAT and Zenodo; a re-harvested record belongs to its original source. |
-| 28 | `test_a_source_label_names_the_repository_before_the_provenance` | With a `label` element, records are grouped by its value first, with the homepage from `urls`; records without the label fall back on their provenance. | Data Terra tells apart NFDI4Earth and its Service Database only by `earthdata:source`. |
+| 28 | `test_a_source_label_names_the_repository_before_the_provenance` | With a `label` element, records are grouped by its value first: one repository per label value, whatever the provenance of its records, with the homepage from `urls` and the most frequent provenance `baseURL`; records without the label fall back on their provenance. | Data Terra tells apart NFDI4Earth and its Service Database only by `earthdata:source`. |
 | 29 | `test_ckan_organizations_are_the_data_providers_of_an_aggregator` | Each CKAN organization with records is one repository, its URL the first link of its description, else its page on the aggregator; empty ones are left out with a note. | B2FIND's data providers are its organizations. |
 | 30 | `test_bad_repositories_settings_are_rejected[…unknown repositories method]` | An unknown method is rejected. | Only the three methods exist. |
 | 31 | `test_bad_repositories_settings_are_rejected[…needs a prefix]` | `provenance` without a `prefix` is rejected. | ListRecords needs a metadataPrefix. |

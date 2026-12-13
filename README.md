@@ -69,7 +69,7 @@ their list of data providers (B2FIND: 95). A table at the end of the section,
 **Research products: unique repositories**, gives the total of unique
 repositories (a repository found by two catalogues, such as Zenodo, is counted
 once) and of contributing nodes, with a pop-up per node. See
-[Repositories](docs/README.md#5-repositories).
+[Repositories](docs/README.md#5-repositories), which explains how the repositories are found and counted.
 
 Every endpoint but those of Poland, Latvia, Scholarly Commons and Life
 Sciences Connect comes from the production sheet
