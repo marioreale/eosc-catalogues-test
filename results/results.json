@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-13T17:05:27Z",
+  "generated": "2026-12-13T17:15:50Z",
   "version": "0.1.0",
   "tests": {
-    "total": 33,
-    "passed": 33,
+    "total": 34,
+    "passed": 34,
     "failed": 0,
     "skipped": 0,
     "cases": [
@@ -171,11 +171,16 @@
         "name": "test_bad_repositories_settings_are_rejected[{method: provenance, prefix: dcat, urls: {A: http://a.example/}}-https URLs]",
         "file": "tests.test_repositories",
         "outcome": "passed"
+      },
+      {
+        "name": "test_the_summary_counts_unique_repositories_and_contributing_nodes",
+        "file": "tests.test_repositories",
+        "outcome": "passed"
       }
     ]
   },
-  "commit": "1bae86f5d8d21aa907393f5d81f9f029f6f0c364",
-  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/49138027206",
+  "commit": "e3312a4ecdddd771d72ef56856c24417b1fa0cf9",
+  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/49139154604",
   "catalogues": [
     {
       "id": "bbmri-eric-services",
@@ -226,7 +231,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/services",
         "http_status": 200,
-        "seconds": 0.42,
+        "seconds": 0.7,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -396,7 +401,7 @@
       "probe": {
         "url": "https://data.eosc.fi/v1/services",
         "http_status": 200,
-        "seconds": 0.93,
+        "seconds": 1.0,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -411,7 +416,7 @@
         "listed": 8,
         "complete": true,
         "requests": 1,
-        "seconds": 0.13,
+        "seconds": 0.12,
         "notes": [],
         "services": [
           {
@@ -622,7 +627,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services",
         "http_status": 200,
-        "seconds": 1.5,
+        "seconds": 1.2,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -637,7 +642,7 @@
         "listed": 34,
         "complete": true,
         "requests": 2,
-        "seconds": 0.92,
+        "seconds": 1.01,
         "notes": [
           "The server ignored the from parameter; the listing relied on quantity"
         ],
@@ -1290,7 +1295,7 @@
       "probe": {
         "url": "https://sc.eosc.sk/api/v1/services",
         "http_status": 200,
-        "seconds": 0.44,
+        "seconds": 0.57,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1426,7 +1431,7 @@
       "probe": {
         "url": "https://services.earth-data.eu/services",
         "http_status": 200,
-        "seconds": 0.4,
+        "seconds": 0.43,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1808,7 +1813,7 @@
       "probe": {
         "url": "https://portal.eudat.eu/api/services",
         "http_status": 200,
-        "seconds": 0.39,
+        "seconds": 0.64,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2011,7 +2016,7 @@
       "probe": {
         "url": "https://geant-node-catalogue.geant.org/services",
         "http_status": 200,
-        "seconds": 0.56,
+        "seconds": 0.55,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2159,7 +2164,7 @@
       "probe": {
         "url": "https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services",
         "http_status": 200,
-        "seconds": 1.15,
+        "seconds": 1.18,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2466,7 +2471,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services",
         "http_status": 200,
-        "seconds": 0.57,
+        "seconds": 0.39,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2481,7 +2486,7 @@
         "listed": 6,
         "complete": true,
         "requests": 1,
-        "seconds": 0.4,
+        "seconds": 0.39,
         "notes": [],
         "services": [
           {
@@ -2655,7 +2660,7 @@
       "probe": {
         "url": "https://pan-training.eu/service-catalogue/api/v3/services",
         "http_status": 200,
-        "seconds": 0.39,
+        "seconds": 0.37,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2670,7 +2675,7 @@
         "listed": 19,
         "complete": true,
         "requests": 2,
-        "seconds": 0.24,
+        "seconds": 0.22,
         "notes": [],
         "services": [
           {
@@ -3080,7 +3085,7 @@
       "probe": {
         "url": "https://eosc.scholarlycommons.eu/api/eosc/v1/services",
         "http_status": 200,
-        "seconds": 0.44,
+        "seconds": 0.47,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -3316,7 +3321,7 @@
       "probe": {
         "url": "https://node.eosc-lifesciences-connect.eu/catalogue/services",
         "http_status": 200,
-        "seconds": 0.65,
+        "seconds": 0.78,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -3436,7 +3441,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.4,
+        "seconds": 0.43,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3533,7 +3538,7 @@
       "probe": {
         "url": "https://opendata.cern/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.73,
+        "seconds": 0.8,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3630,7 +3635,7 @@
       "probe": {
         "url": "https://iris.cnr.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 0.59,
+        "seconds": 0.61,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3727,7 +3732,7 @@
       "probe": {
         "url": "https://iris.unito.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 0.49,
+        "seconds": 0.56,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3802,7 +3807,7 @@
         "records_read": 387,
         "records_declared": 390,
         "requests": 2,
-        "seconds": 3.7,
+        "seconds": 3.8,
         "notes": []
       },
       "node_name": "Data Terra",
@@ -3847,7 +3852,7 @@
       "probe": {
         "url": "https://resources.earth-data.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.49,
+        "seconds": 0.4,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4656,7 +4661,7 @@
         "records_read": 1477977,
         "records_declared": null,
         "requests": 5,
-        "seconds": 1.3,
+        "seconds": 1.5,
         "notes": [
           "1 data provider(s) without records left out."
         ]
@@ -4703,7 +4708,7 @@
       "probe": {
         "url": "https://b2find.eudat.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 1.41,
+        "seconds": 1.52,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4870,7 +4875,7 @@
         "records_read": 1205,
         "records_declared": 1205,
         "requests": 123,
-        "seconds": 50.5,
+        "seconds": 36.4,
         "notes": []
       },
       "node_name": "EOSC Node Czechia",
@@ -4915,7 +4920,7 @@
       "probe": {
         "url": "https://test1.nma.du.cesnet.cz/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 1.04,
+        "seconds": 0.89,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5012,7 +5017,7 @@
       "probe": {
         "url": "https://mostwiedzy.pl/en/oai-pmh?verb=Identify",
         "http_status": 200,
-        "seconds": 0.86,
+        "seconds": 0.89,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5111,7 +5116,7 @@
       "probe": {
         "url": "https://repod.icm.edu.pl/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 2.55,
+        "seconds": 1.43,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5208,18 +5213,18 @@
       "probe": {
         "url": "https://api.rohub.org/api/oai2d/?verb=Identify",
         "http_status": 200,
-        "seconds": 0.91,
+        "seconds": 1.1,
         "content_type": "application/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
         "facts": {
           "repositoryName": "rohub2020 repository",
           "protocolVersion": "2.0",
-          "baseURL": "https://<arguments.base.Str object at 0x7f2cb8359b90>/api/oai2d/",
+          "baseURL": "https://<arguments.base.Str object at 0x7ff922721bd0>/api/oai2d/",
           "earliestDatestamp": "2012-12-14T10:35:19Z"
         },
         "observations": [
-          "Identify declares baseURL https://<arguments.base.Str object at 0x7f2cb8359b90>/api/oai2d/, not the endpoint queried"
+          "Identify declares baseURL https://<arguments.base.Str object at 0x7ff922721bd0>/api/oai2d/, not the endpoint queried"
         ]
       },
       "inventory": null,
@@ -5307,7 +5312,7 @@
       "probe": {
         "url": "https://dv.dataverse.lv/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.58,
+        "seconds": 0.66,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5331,5 +5336,3017 @@
         "run": "2026-12-10T17:41:58+00:00"
       }
     }
-  ]
+  ],
+  "repository_summary": {
+    "nodes": [
+      {
+        "node": "eudat",
+        "node_name": "EUDAT",
+        "catalogues": [
+          "B2FIND"
+        ],
+        "count": 95,
+        "repositories": [
+          {
+            "name": "PANGAEA",
+            "url": "https://www.pangaea.de/",
+            "base_url": null,
+            "records": 448166,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "DANS Data Station Archaeology",
+            "url": "https://dans.knaw.nl/en/archaeology/",
+            "base_url": null,
+            "records": 267138,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "Askeladden",
+            "url": "https://www.kulturminnesok.no/",
+            "base_url": null,
+            "records": 234955,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "SLKS",
+            "url": "https://slks.dk/",
+            "base_url": null,
+            "records": 127409,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "TextGrid",
+            "url": "https://textgrid.de/en/",
+            "base_url": null,
+            "records": 110481,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "Blue-Cloud",
+            "url": "https://blue-cloud.org/data-infrastructures",
+            "base_url": null,
+            "records": 47536,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "da|ra",
+            "url": "https://www.da-ra.de/search",
+            "base_url": null,
+            "records": 41729,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "CESSDA",
+            "url": "https://www.cessda.eu/",
+            "base_url": null,
+            "records": 36815,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "IVOA",
+            "url": "https://ivoa.net/",
+            "base_url": null,
+            "records": 32040,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "DANS Data Station Social Sciences and Humanities",
+            "url": "https://dans.knaw.nl/en/social-sciences-and-humanities/",
+            "base_url": null,
+            "records": 15494,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "ISIS Neutron and Muon Source",
+            "url": "https://www.isis.stfc.ac.uk/Pages/home.aspx",
+            "base_url": null,
+            "records": 11416,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "DataverseNL",
+            "url": "https://dataverse.nl/",
+            "base_url": null,
+            "records": 10109,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "LIFE+Respira",
+            "url": "https://www.liferespira.eu/",
+            "base_url": null,
+            "records": 9130,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "RADAR",
+            "url": "https://www.radar-service.eu/radar/de/home",
+            "base_url": null,
+            "records": 8342,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "ESRF",
+            "url": "https://www.esrf.fr",
+            "base_url": null,
+            "records": 7755,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "UHH-RDR",
+            "url": "https://b2find.eudat.eu/organization/uhh",
+            "base_url": null,
+            "records": 5705,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider (no link given; its page on the aggregator)"
+              }
+            ]
+          },
+          {
+            "name": "CLARIN",
+            "url": "https://www.clarin.eu/",
+            "base_url": null,
+            "records": 5332,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "DARIAH-DE",
+            "url": "https://repository.de.dariah.eu/search/?lang=en",
+            "base_url": null,
+            "records": 4531,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "CORA.RDR",
+            "url": "https://dataverse.csuc.cat/",
+            "base_url": null,
+            "records": 4330,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "INRAE",
+            "url": "https://www.inrae.fr/en",
+            "base_url": null,
+            "records": 4221,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "ILL",
+            "url": "https://www.ill.eu/",
+            "base_url": null,
+            "records": 4123,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "DaRUS",
+            "url": "https://b2find.eudat.eu/organization/darus",
+            "base_url": null,
+            "records": 4028,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider (no link given; its page on the aggregator)"
+              }
+            ]
+          },
+          {
+            "name": "Sextant",
+            "url": "https://sextant.ifremer.fr/",
+            "base_url": null,
+            "records": 3488,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "WDCC",
+            "url": "https://www.wdc-climate.de/ui/",
+            "base_url": null,
+            "records": 2222,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "DataverseNO",
+            "url": "https://dataverse.no/",
+            "base_url": null,
+            "records": 2125,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "EDMOND",
+            "url": "https://edmond.mpg.de/",
+            "base_url": null,
+            "records": 2110,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "DANS Data Station Life Sciences",
+            "url": "https://dans.knaw.nl/en/life-sciences/",
+            "base_url": null,
+            "records": 2006,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "SEANOE",
+            "url": "https://www.seanoe.org/",
+            "base_url": null,
+            "records": 1720,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "DANS Data Station Physical and Technical Sciences",
+            "url": "https://dans.knaw.nl/en/physical-and-technical-sciences/",
+            "base_url": null,
+            "records": 1695,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "SURF Data Repository",
+            "url": "https://repository.surfsara.nl/",
+            "base_url": null,
+            "records": 1544,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "LTER",
+            "url": "https://b2find.eudat.eu/organization/lter",
+            "base_url": null,
+            "records": 1543,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider (no link given; its page on the aggregator)"
+              }
+            ]
+          },
+          {
+            "name": "Materials Cloud",
+            "url": "https://www.materialscloud.org/home",
+            "base_url": null,
+            "records": 1536,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "RODARE",
+            "url": "https://rodare.hzdr.de/",
+            "base_url": null,
+            "records": 1523,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "UCL",
+            "url": "https://www.ucl.ac.uk/",
+            "base_url": null,
+            "records": 1479,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "heiDATA",
+            "url": "https://heidata.uni-heidelberg.de/",
+            "base_url": null,
+            "records": 1409,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "DEIMS",
+            "url": "https://deims.org/",
+            "base_url": null,
+            "records": 1378,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "EUDAT",
+            "url": "https://www.eudat.eu/eudat-cdi",
+            "base_url": null,
+            "records": 1363,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "TUdatalib",
+            "url": "https://tudatalib.ulb.tu-darmstadt.de/",
+            "base_url": null,
+            "records": 1332,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "ICOS",
+            "url": "https://www.icos-cp.eu/",
+            "base_url": null,
+            "records": 952,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "EnviDat",
+            "url": "https://www.envidat.ch",
+            "base_url": null,
+            "records": 885,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "TU Wien",
+            "url": "https://researchdata.tuwien.ac.at/",
+            "base_url": null,
+            "records": 854,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "GFZ Data Services",
+            "url": "https://bib.telegrafenberg.de/dataservices",
+            "base_url": null,
+            "records": 744,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "NIRD",
+            "url": "https://archive.norstore.no/",
+            "base_url": null,
+            "records": 677,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "ESS",
+            "url": "https://europeanspallationsource.se/about/",
+            "base_url": null,
+            "records": 457,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "DataDOI",
+            "url": "https://datadoi.ee/",
+            "base_url": null,
+            "records": 440,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "LAGO",
+            "url": "http://lagoproject.net/",
+            "base_url": null,
+            "records": 428,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "SDDB - Scientific Drilling Database",
+            "url": "http://www.scientificdrilling.org",
+            "base_url": null,
+            "records": 356,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "FMI",
+            "url": "https://en.ilmatieteenlaitos.fi/",
+            "base_url": null,
+            "records": 208,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "IST",
+            "url": "https://ist.ac.at/home",
+            "base_url": null,
+            "records": 205,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "PSI",
+            "url": "https://www.psi.ch/en",
+            "base_url": null,
+            "records": 200,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "HZB",
+            "url": "https://www.helmholtz-berlin.de/index_en.html",
+            "base_url": null,
+            "records": 181,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "FID GEO",
+            "url": "https://www.fidgeo.de/en/",
+            "base_url": null,
+            "records": 175,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "GEOFON",
+            "url": "https://geofon.gfz-potsdam.de/",
+            "base_url": null,
+            "records": 154,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "TERENO",
+            "url": "http://teodoor.icg.kfa-juelich.de/",
+            "base_url": null,
+            "records": 135,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "Acta Chimica Slovenica",
+            "url": "https://acta.chem-soc.si/",
+            "base_url": null,
+            "records": 132,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "MIDAS",
+            "url": "https://midas.lt/public-app.html#/midas?lang=en",
+            "base_url": null,
+            "records": 127,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "InGRID",
+            "url": "https://www.ingridportal.eu/en",
+            "base_url": null,
+            "records": 126,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "Université de Lille",
+            "url": "https://b2find.eudat.eu/organization/ulille",
+            "base_url": null,
+            "records": 113,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider (no link given; its page on the aggregator)"
+              }
+            ]
+          },
+          {
+            "name": "DATICE",
+            "url": "https://ssri.is/",
+            "base_url": null,
+            "records": 90,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "ISG - International Service for the Geoid",
+            "url": "http://www.isgeoid.polimi.it/",
+            "base_url": null,
+            "records": 88,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "CRC 1211 Database",
+            "url": "https://www.crc1211db.uni-koeln.de/",
+            "base_url": null,
+            "records": 84,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "PIK - Potsdam Institute for Climate Impact Research",
+            "url": "https://www.pik-potsdam.de/en",
+            "base_url": null,
+            "records": 71,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "OpenEBench",
+            "url": "https://openebench.bsc.es",
+            "base_url": null,
+            "records": 62,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "HPC-Europa3",
+            "url": "http://www.hpc-europa.eu/",
+            "base_url": null,
+            "records": 55,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "Data Repository Grenoble Alpes",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/univ-grenoble-alpes",
+            "base_url": null,
+            "records": 54,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "AquaINFRA",
+            "url": "https://aquainfra.eu/",
+            "base_url": null,
+            "records": 51,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "ICGEM - International Centre for Global Earth Models",
+            "url": "http://icgem.gfz-potsdam.de/home",
+            "base_url": null,
+            "records": 47,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "Data Univ. Gustave Eiffel",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/univ-gustave-eiffel",
+            "base_url": null,
+            "records": 44,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "GIPP - Geophysical Instrument Pool Potsdam ",
+            "url": "https://www.gfz-potsdam.de/en/section/geophysical-imaging/infrastructure/geophysical-instrument-pool-potsdam-gipp",
+            "base_url": null,
+            "records": 41,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "RDA",
+            "url": "https://www.rd-alliance.org/",
+            "base_url": null,
+            "records": 39,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "Université de Strasbourg",
+            "url": "https://b2find.eudat.eu/organization/unistra",
+            "base_url": null,
+            "records": 35,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider (no link given; its page on the aggregator)"
+              }
+            ]
+          },
+          {
+            "name": "Inria",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/inria",
+            "base_url": null,
+            "records": 33,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "TOAR",
+            "url": "http://www.igacproject.org/activities/TOAR",
+            "base_url": null,
+            "records": 33,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "WSM - World Stress Map",
+            "url": "http://www.world-stress-map.org/",
+            "base_url": null,
+            "records": 30,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "Université de Lorraine",
+            "url": "https://dorel.univ-lorraine.fr/dataverse/univ-lorraine",
+            "base_url": null,
+            "records": 28,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "FID move",
+            "url": "https://data.fid-move.de/en/",
+            "base_url": null,
+            "records": 27,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "Sorbonne Université",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/sorbonne-univ",
+            "base_url": null,
+            "records": 27,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "IGETS - International Geodynamics and Earth Tide Service",
+            "url": "http://isdc.gfz-potsdam.de/igets-data-base/",
+            "base_url": null,
+            "records": 26,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "KiCoS",
+            "url": "https://b2find.eudat.eu/organization/kicos",
+            "base_url": null,
+            "records": 25,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider (no link given; its page on the aggregator)"
+              }
+            ]
+          },
+          {
+            "name": "EnMAP",
+            "url": "http://www.enmap.org/",
+            "base_url": null,
+            "records": 24,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "BBMRI",
+            "url": "https://www.bbmri-eric.eu/",
+            "base_url": null,
+            "records": 21,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "Helmholtz",
+            "url": "https://b2find.eudat.eu/organization/helmholtz",
+            "base_url": null,
+            "records": 19,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider (no link given; its page on the aggregator)"
+              }
+            ]
+          },
+          {
+            "name": "École des Ponts ParisTech",
+            "url": "https://b2find.eudat.eu/organization/edpp",
+            "base_url": null,
+            "records": 19,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider (no link given; its page on the aggregator)"
+              }
+            ]
+          },
+          {
+            "name": "Data_UMontpellier",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/umontpellier",
+            "base_url": null,
+            "records": 14,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "EUON",
+            "url": "https://eudat.eu/about-euon",
+            "base_url": null,
+            "records": 14,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "Arts et Métiers Institute of Technology",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/artsetmetiers",
+            "base_url": null,
+            "records": 13,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "CompBioMed",
+            "url": "https://www.compbiomed.eu/",
+            "base_url": null,
+            "records": 11,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "INTERMAGNET",
+            "url": "https://intermagnet.github.io/",
+            "base_url": null,
+            "records": 9,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "Institut Pasteur",
+            "url": "https://entrepot.recherche.data.gouv.fr/dataverse/pasteur",
+            "base_url": null,
+            "records": 8,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "CERIC",
+            "url": "https://www.ceric-eric.eu/",
+            "base_url": null,
+            "records": 7,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "EGI DataHub",
+            "url": "https://b2find.eudat.eu/organization/egidatahub",
+            "base_url": null,
+            "records": 7,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider (no link given; its page on the aggregator)"
+              }
+            ]
+          },
+          {
+            "name": "DRIHM",
+            "url": "http://www.drihm.eu/",
+            "base_url": null,
+            "records": 6,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "EURO-CORDEX",
+            "url": "https://www.euro-cordex.net/",
+            "base_url": null,
+            "records": 4,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "Naturhistoriska Riksmuseet",
+            "url": "https://herbarium.nrm.se/",
+            "base_url": null,
+            "records": 2,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          },
+          {
+            "name": "STARS4ALL",
+            "url": "https://stars4all.eu/",
+            "base_url": null,
+            "records": 2,
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "data provider"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "node": "data-terra",
+        "node_name": "Data Terra",
+        "catalogues": [
+          "Data Terra research products"
+        ],
+        "count": 4,
+        "repositories": [
+          {
+            "name": "MTEP",
+            "url": "https://terra-vocabulary.org/",
+            "base_url": "https://terra-vocabulary.org/api/prez/sparql",
+            "records": 146,
+            "found_by": [
+              {
+                "catalogue": "Data Terra research products",
+                "node_name": "Data Terra",
+                "source": "source label of the records, OAI-PMH provenance"
+              }
+            ]
+          },
+          {
+            "name": "NFDI4Earth",
+            "url": "https://onestop4all.nfdi4earth.de/",
+            "base_url": "https://resources.earth-data.eu/oai",
+            "records": 134,
+            "found_by": [
+              {
+                "catalogue": "Data Terra research products",
+                "node_name": "Data Terra",
+                "source": "source label of the records"
+              }
+            ]
+          },
+          {
+            "name": "HAL",
+            "url": "https://hal.science/",
+            "base_url": "https://api.archives-ouvertes.fr/search/",
+            "records": 86,
+            "found_by": [
+              {
+                "catalogue": "Data Terra research products",
+                "node_name": "Data Terra",
+                "source": "source label of the records, OAI-PMH provenance"
+              }
+            ]
+          },
+          {
+            "name": "Data Terra Service Database",
+            "url": "https://services.earth-data.eu/",
+            "base_url": "https://resources.earth-data.eu/oai",
+            "records": 21,
+            "found_by": [
+              {
+                "catalogue": "Data Terra research products",
+                "node_name": "Data Terra",
+                "source": "source label of the records"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "node": "eosc-cz",
+        "node_name": "EOSC Node Czechia",
+        "catalogues": [
+          "National Metadata Directory"
+        ],
+        "count": 3,
+        "repositories": [
+          {
+            "name": "LINDAT/CLARIAH-CZ digital library at the Institute of Formal and Applied Linguistics (ÚFAL)",
+            "url": "https://lindat.mff.cuni.cz/",
+            "base_url": "https://lindat.mff.cuni.cz/repository/server/oai/request",
+            "records": 1174,
+            "found_by": [
+              {
+                "catalogue": "National Metadata Directory",
+                "node_name": "EOSC Node Czechia",
+                "source": "OAI-PMH provenance"
+              }
+            ]
+          },
+          {
+            "name": "National Metadata Directory",
+            "url": "https://nma.du.cesnet.cz/",
+            "base_url": "https://nma.du.cesnet.cz/oai2d",
+            "records": 21,
+            "found_by": [
+              {
+                "catalogue": "National Metadata Directory",
+                "node_name": "EOSC Node Czechia",
+                "source": "the catalogue itself"
+              }
+            ]
+          },
+          {
+            "name": "zenodo.org",
+            "url": "https://zenodo.org/",
+            "base_url": "https://zenodo.org",
+            "records": 10,
+            "found_by": [
+              {
+                "catalogue": "National Metadata Directory",
+                "node_name": "EOSC Node Czechia",
+                "source": "OAI-PMH provenance, named by its host"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "node": "eosc-pl",
+        "node_name": "EOSC Node Poland",
+        "catalogues": [
+          "Most Wiedzy Open Research Data Catalog",
+          "RepOD Repository for Open Data",
+          "ROHub"
+        ],
+        "count": 3,
+        "repositories": [
+          {
+            "name": "MOST Wiedzy",
+            "url": "https://mostwiedzy.pl/",
+            "base_url": "https://mostwiedzy.pl/en/oai-pmh",
+            "records": null,
+            "found_by": [
+              {
+                "catalogue": "Most Wiedzy Open Research Data Catalog",
+                "node_name": "EOSC Node Poland",
+                "source": "the catalogue itself"
+              }
+            ]
+          },
+          {
+            "name": "RepOD Dataverse OAI Archive",
+            "url": "https://repod.icm.edu.pl/",
+            "base_url": "https://repod.icm.edu.pl/oai",
+            "records": null,
+            "found_by": [
+              {
+                "catalogue": "RepOD Repository for Open Data",
+                "node_name": "EOSC Node Poland",
+                "source": "the catalogue itself"
+              }
+            ]
+          },
+          {
+            "name": "rohub2020 repository",
+            "url": "https://reliance.rohub.org/",
+            "base_url": "https://api.rohub.org/api/oai2d/",
+            "records": null,
+            "found_by": [
+              {
+                "catalogue": "ROHub",
+                "node_name": "EOSC Node Poland",
+                "source": "the catalogue itself"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "node": "eosc-it",
+        "node_name": "EOSC Node Italy",
+        "catalogues": [
+          "CNR IRIS",
+          "IRIS AperTO (Università di Torino)"
+        ],
+        "count": 2,
+        "repositories": [
+          {
+            "name": "IRIS - CNR - prod",
+            "url": "https://iris.cnr.it/",
+            "base_url": "https://iris.cnr.it/oai/openaire4",
+            "records": null,
+            "found_by": [
+              {
+                "catalogue": "CNR IRIS",
+                "node_name": "EOSC Node Italy",
+                "source": "the catalogue itself"
+              }
+            ]
+          },
+          {
+            "name": "IRIS - UNITO - prod",
+            "url": "https://iris.unito.it/",
+            "base_url": "https://iris.unito.it/oai/openaire4",
+            "records": null,
+            "found_by": [
+              {
+                "catalogue": "IRIS AperTO (Università di Torino)",
+                "node_name": "EOSC Node Italy",
+                "source": "the catalogue itself"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "node": "bbmri-eric",
+        "node_name": "BBMRI-ERIC",
+        "catalogues": [
+          "EOSC Node BBMRI-ERIC Data Set Catalogue"
+        ],
+        "count": 1,
+        "repositories": [
+          {
+            "name": "BBMRI-ERIC EOSC Node Research Product Catalogue",
+            "url": "https://eosc-catalogue.bbmri-eric.eu/",
+            "base_url": "https://eosc-catalogue.bbmri-eric.eu/oai",
+            "records": null,
+            "found_by": [
+              {
+                "catalogue": "EOSC Node BBMRI-ERIC Data Set Catalogue",
+                "node_name": "BBMRI-ERIC",
+                "source": "the catalogue itself"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "node": "cern",
+        "node_name": "CERN",
+        "catalogues": [
+          "CERN Open Data Portal"
+        ],
+        "count": 1,
+        "repositories": [
+          {
+            "name": "CERN Open Data Portal",
+            "url": "https://opendata.cern/",
+            "base_url": "https://opendata.cern/oai2d",
+            "records": null,
+            "found_by": [
+              {
+                "catalogue": "CERN Open Data Portal",
+                "node_name": "CERN",
+                "source": "the catalogue itself"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "node": "eosc-dto",
+        "node_name": "EOSC DTO (D4Science)",
+        "catalogues": [
+          "EOSC Node | EU DTO Zenodo Community"
+        ],
+        "count": 1,
+        "repositories": [
+          {
+            "name": "Zenodo",
+            "url": "https://zenodo.org/",
+            "base_url": "https://zenodo.org/oai2d",
+            "records": null,
+            "found_by": [
+              {
+                "catalogue": "EOSC Node | EU DTO Zenodo Community",
+                "node_name": "EOSC DTO (D4Science)",
+                "source": "the catalogue itself"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "node": "eosc-lv",
+        "node_name": "EOSC Node Latvia",
+        "catalogues": [
+          "DataverseLV Dataverse OAI Archive"
+        ],
+        "count": 1,
+        "repositories": [
+          {
+            "name": "DataverseLV Dataverse OAI Archive",
+            "url": "https://dv.dataverse.lv/",
+            "base_url": "https://dv.dataverse.lv/oai",
+            "records": null,
+            "found_by": [
+              {
+                "catalogue": "DataverseLV Dataverse OAI Archive",
+                "node_name": "EOSC Node Latvia",
+                "source": "the catalogue itself"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "node": "panosc",
+        "node_name": "PaNOSC",
+        "catalogues": [
+          "RODARE (Rossendorf Data Repository)"
+        ],
+        "count": 1,
+        "repositories": [
+          {
+            "name": "RODARE",
+            "url": "https://rodare.hzdr.de/",
+            "base_url": "https://rodare.hzdr.de/oai2d",
+            "records": null,
+            "found_by": [
+              {
+                "catalogue": "RODARE (Rossendorf Data Repository)",
+                "node_name": "PaNOSC",
+                "source": "the catalogue itself"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "total": {
+      "nodes": 10,
+      "catalogues": 13,
+      "listed": 112,
+      "count": 110,
+      "repositories": [
+        {
+          "name": "PANGAEA",
+          "url": "https://www.pangaea.de/",
+          "base_url": null,
+          "records": 448166,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "DANS Data Station Archaeology",
+          "url": "https://dans.knaw.nl/en/archaeology/",
+          "base_url": null,
+          "records": 267138,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "Askeladden",
+          "url": "https://www.kulturminnesok.no/",
+          "base_url": null,
+          "records": 234955,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "SLKS",
+          "url": "https://slks.dk/",
+          "base_url": null,
+          "records": 127409,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "TextGrid",
+          "url": "https://textgrid.de/en/",
+          "base_url": null,
+          "records": 110481,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "Blue-Cloud",
+          "url": "https://blue-cloud.org/data-infrastructures",
+          "base_url": null,
+          "records": 47536,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "da|ra",
+          "url": "https://www.da-ra.de/search",
+          "base_url": null,
+          "records": 41729,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "CESSDA",
+          "url": "https://www.cessda.eu/",
+          "base_url": null,
+          "records": 36815,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "IVOA",
+          "url": "https://ivoa.net/",
+          "base_url": null,
+          "records": 32040,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "DANS Data Station Social Sciences and Humanities",
+          "url": "https://dans.knaw.nl/en/social-sciences-and-humanities/",
+          "base_url": null,
+          "records": 15494,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "ISIS Neutron and Muon Source",
+          "url": "https://www.isis.stfc.ac.uk/Pages/home.aspx",
+          "base_url": null,
+          "records": 11416,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "DataverseNL",
+          "url": "https://dataverse.nl/",
+          "base_url": null,
+          "records": 10109,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "LIFE+Respira",
+          "url": "https://www.liferespira.eu/",
+          "base_url": null,
+          "records": 9130,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "RADAR",
+          "url": "https://www.radar-service.eu/radar/de/home",
+          "base_url": null,
+          "records": 8342,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "ESRF",
+          "url": "https://www.esrf.fr",
+          "base_url": null,
+          "records": 7755,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "UHH-RDR",
+          "url": "https://b2find.eudat.eu/organization/uhh",
+          "base_url": null,
+          "records": 5705,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider (no link given; its page on the aggregator)"
+            }
+          ]
+        },
+        {
+          "name": "CLARIN",
+          "url": "https://www.clarin.eu/",
+          "base_url": null,
+          "records": 5332,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "DARIAH-DE",
+          "url": "https://repository.de.dariah.eu/search/?lang=en",
+          "base_url": null,
+          "records": 4531,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "CORA.RDR",
+          "url": "https://dataverse.csuc.cat/",
+          "base_url": null,
+          "records": 4330,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "INRAE",
+          "url": "https://www.inrae.fr/en",
+          "base_url": null,
+          "records": 4221,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "ILL",
+          "url": "https://www.ill.eu/",
+          "base_url": null,
+          "records": 4123,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "DaRUS",
+          "url": "https://b2find.eudat.eu/organization/darus",
+          "base_url": null,
+          "records": 4028,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider (no link given; its page on the aggregator)"
+            }
+          ]
+        },
+        {
+          "name": "Sextant",
+          "url": "https://sextant.ifremer.fr/",
+          "base_url": null,
+          "records": 3488,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "WDCC",
+          "url": "https://www.wdc-climate.de/ui/",
+          "base_url": null,
+          "records": 2222,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "DataverseNO",
+          "url": "https://dataverse.no/",
+          "base_url": null,
+          "records": 2125,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "EDMOND",
+          "url": "https://edmond.mpg.de/",
+          "base_url": null,
+          "records": 2110,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "DANS Data Station Life Sciences",
+          "url": "https://dans.knaw.nl/en/life-sciences/",
+          "base_url": null,
+          "records": 2006,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "SEANOE",
+          "url": "https://www.seanoe.org/",
+          "base_url": null,
+          "records": 1720,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "DANS Data Station Physical and Technical Sciences",
+          "url": "https://dans.knaw.nl/en/physical-and-technical-sciences/",
+          "base_url": null,
+          "records": 1695,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "SURF Data Repository",
+          "url": "https://repository.surfsara.nl/",
+          "base_url": null,
+          "records": 1544,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "LTER",
+          "url": "https://b2find.eudat.eu/organization/lter",
+          "base_url": null,
+          "records": 1543,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider (no link given; its page on the aggregator)"
+            }
+          ]
+        },
+        {
+          "name": "Materials Cloud",
+          "url": "https://www.materialscloud.org/home",
+          "base_url": null,
+          "records": 1536,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "RODARE",
+          "url": "https://rodare.hzdr.de/",
+          "base_url": "https://rodare.hzdr.de/oai2d",
+          "records": 1523,
+          "found_by": [
+            {
+              "catalogue": "RODARE (Rossendorf Data Repository)",
+              "node_name": "PaNOSC",
+              "source": "the catalogue itself"
+            },
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "UCL",
+          "url": "https://www.ucl.ac.uk/",
+          "base_url": null,
+          "records": 1479,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "heiDATA",
+          "url": "https://heidata.uni-heidelberg.de/",
+          "base_url": null,
+          "records": 1409,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "DEIMS",
+          "url": "https://deims.org/",
+          "base_url": null,
+          "records": 1378,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "EUDAT",
+          "url": "https://www.eudat.eu/eudat-cdi",
+          "base_url": null,
+          "records": 1363,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "TUdatalib",
+          "url": "https://tudatalib.ulb.tu-darmstadt.de/",
+          "base_url": null,
+          "records": 1332,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "LINDAT/CLARIAH-CZ digital library at the Institute of Formal and Applied Linguistics (ÚFAL)",
+          "url": "https://lindat.mff.cuni.cz/",
+          "base_url": "https://lindat.mff.cuni.cz/repository/server/oai/request",
+          "records": 1174,
+          "found_by": [
+            {
+              "catalogue": "National Metadata Directory",
+              "node_name": "EOSC Node Czechia",
+              "source": "OAI-PMH provenance"
+            }
+          ]
+        },
+        {
+          "name": "ICOS",
+          "url": "https://www.icos-cp.eu/",
+          "base_url": null,
+          "records": 952,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "EnviDat",
+          "url": "https://www.envidat.ch",
+          "base_url": null,
+          "records": 885,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "TU Wien",
+          "url": "https://researchdata.tuwien.ac.at/",
+          "base_url": null,
+          "records": 854,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "GFZ Data Services",
+          "url": "https://bib.telegrafenberg.de/dataservices",
+          "base_url": null,
+          "records": 744,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "NIRD",
+          "url": "https://archive.norstore.no/",
+          "base_url": null,
+          "records": 677,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "ESS",
+          "url": "https://europeanspallationsource.se/about/",
+          "base_url": null,
+          "records": 457,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "DataDOI",
+          "url": "https://datadoi.ee/",
+          "base_url": null,
+          "records": 440,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "LAGO",
+          "url": "http://lagoproject.net/",
+          "base_url": null,
+          "records": 428,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "SDDB - Scientific Drilling Database",
+          "url": "http://www.scientificdrilling.org",
+          "base_url": null,
+          "records": 356,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "FMI",
+          "url": "https://en.ilmatieteenlaitos.fi/",
+          "base_url": null,
+          "records": 208,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "IST",
+          "url": "https://ist.ac.at/home",
+          "base_url": null,
+          "records": 205,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "PSI",
+          "url": "https://www.psi.ch/en",
+          "base_url": null,
+          "records": 200,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "HZB",
+          "url": "https://www.helmholtz-berlin.de/index_en.html",
+          "base_url": null,
+          "records": 181,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "FID GEO",
+          "url": "https://www.fidgeo.de/en/",
+          "base_url": null,
+          "records": 175,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "GEOFON",
+          "url": "https://geofon.gfz-potsdam.de/",
+          "base_url": null,
+          "records": 154,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "MTEP",
+          "url": "https://terra-vocabulary.org/",
+          "base_url": "https://terra-vocabulary.org/api/prez/sparql",
+          "records": 146,
+          "found_by": [
+            {
+              "catalogue": "Data Terra research products",
+              "node_name": "Data Terra",
+              "source": "source label of the records, OAI-PMH provenance"
+            }
+          ]
+        },
+        {
+          "name": "TERENO",
+          "url": "http://teodoor.icg.kfa-juelich.de/",
+          "base_url": null,
+          "records": 135,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "NFDI4Earth",
+          "url": "https://onestop4all.nfdi4earth.de/",
+          "base_url": "https://resources.earth-data.eu/oai",
+          "records": 134,
+          "found_by": [
+            {
+              "catalogue": "Data Terra research products",
+              "node_name": "Data Terra",
+              "source": "source label of the records"
+            }
+          ]
+        },
+        {
+          "name": "Acta Chimica Slovenica",
+          "url": "https://acta.chem-soc.si/",
+          "base_url": null,
+          "records": 132,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "MIDAS",
+          "url": "https://midas.lt/public-app.html#/midas?lang=en",
+          "base_url": null,
+          "records": 127,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "InGRID",
+          "url": "https://www.ingridportal.eu/en",
+          "base_url": null,
+          "records": 126,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "Université de Lille",
+          "url": "https://b2find.eudat.eu/organization/ulille",
+          "base_url": null,
+          "records": 113,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider (no link given; its page on the aggregator)"
+            }
+          ]
+        },
+        {
+          "name": "DATICE",
+          "url": "https://ssri.is/",
+          "base_url": null,
+          "records": 90,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "ISG - International Service for the Geoid",
+          "url": "http://www.isgeoid.polimi.it/",
+          "base_url": null,
+          "records": 88,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "HAL",
+          "url": "https://hal.science/",
+          "base_url": "https://api.archives-ouvertes.fr/search/",
+          "records": 86,
+          "found_by": [
+            {
+              "catalogue": "Data Terra research products",
+              "node_name": "Data Terra",
+              "source": "source label of the records, OAI-PMH provenance"
+            }
+          ]
+        },
+        {
+          "name": "CRC 1211 Database",
+          "url": "https://www.crc1211db.uni-koeln.de/",
+          "base_url": null,
+          "records": 84,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "PIK - Potsdam Institute for Climate Impact Research",
+          "url": "https://www.pik-potsdam.de/en",
+          "base_url": null,
+          "records": 71,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "OpenEBench",
+          "url": "https://openebench.bsc.es",
+          "base_url": null,
+          "records": 62,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "HPC-Europa3",
+          "url": "http://www.hpc-europa.eu/",
+          "base_url": null,
+          "records": 55,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "Data Repository Grenoble Alpes",
+          "url": "https://entrepot.recherche.data.gouv.fr/dataverse/univ-grenoble-alpes",
+          "base_url": null,
+          "records": 54,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "AquaINFRA",
+          "url": "https://aquainfra.eu/",
+          "base_url": null,
+          "records": 51,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "ICGEM - International Centre for Global Earth Models",
+          "url": "http://icgem.gfz-potsdam.de/home",
+          "base_url": null,
+          "records": 47,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "Data Univ. Gustave Eiffel",
+          "url": "https://entrepot.recherche.data.gouv.fr/dataverse/univ-gustave-eiffel",
+          "base_url": null,
+          "records": 44,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "GIPP - Geophysical Instrument Pool Potsdam ",
+          "url": "https://www.gfz-potsdam.de/en/section/geophysical-imaging/infrastructure/geophysical-instrument-pool-potsdam-gipp",
+          "base_url": null,
+          "records": 41,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "RDA",
+          "url": "https://www.rd-alliance.org/",
+          "base_url": null,
+          "records": 39,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "Université de Strasbourg",
+          "url": "https://b2find.eudat.eu/organization/unistra",
+          "base_url": null,
+          "records": 35,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider (no link given; its page on the aggregator)"
+            }
+          ]
+        },
+        {
+          "name": "Inria",
+          "url": "https://entrepot.recherche.data.gouv.fr/dataverse/inria",
+          "base_url": null,
+          "records": 33,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "TOAR",
+          "url": "http://www.igacproject.org/activities/TOAR",
+          "base_url": null,
+          "records": 33,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "WSM - World Stress Map",
+          "url": "http://www.world-stress-map.org/",
+          "base_url": null,
+          "records": 30,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "Université de Lorraine",
+          "url": "https://dorel.univ-lorraine.fr/dataverse/univ-lorraine",
+          "base_url": null,
+          "records": 28,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "FID move",
+          "url": "https://data.fid-move.de/en/",
+          "base_url": null,
+          "records": 27,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "Sorbonne Université",
+          "url": "https://entrepot.recherche.data.gouv.fr/dataverse/sorbonne-univ",
+          "base_url": null,
+          "records": 27,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "IGETS - International Geodynamics and Earth Tide Service",
+          "url": "http://isdc.gfz-potsdam.de/igets-data-base/",
+          "base_url": null,
+          "records": 26,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "KiCoS",
+          "url": "https://b2find.eudat.eu/organization/kicos",
+          "base_url": null,
+          "records": 25,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider (no link given; its page on the aggregator)"
+            }
+          ]
+        },
+        {
+          "name": "EnMAP",
+          "url": "http://www.enmap.org/",
+          "base_url": null,
+          "records": 24,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "BBMRI",
+          "url": "https://www.bbmri-eric.eu/",
+          "base_url": null,
+          "records": 21,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "Data Terra Service Database",
+          "url": "https://services.earth-data.eu/",
+          "base_url": "https://resources.earth-data.eu/oai",
+          "records": 21,
+          "found_by": [
+            {
+              "catalogue": "Data Terra research products",
+              "node_name": "Data Terra",
+              "source": "source label of the records"
+            }
+          ]
+        },
+        {
+          "name": "National Metadata Directory",
+          "url": "https://nma.du.cesnet.cz/",
+          "base_url": "https://nma.du.cesnet.cz/oai2d",
+          "records": 21,
+          "found_by": [
+            {
+              "catalogue": "National Metadata Directory",
+              "node_name": "EOSC Node Czechia",
+              "source": "the catalogue itself"
+            }
+          ]
+        },
+        {
+          "name": "Helmholtz",
+          "url": "https://b2find.eudat.eu/organization/helmholtz",
+          "base_url": null,
+          "records": 19,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider (no link given; its page on the aggregator)"
+            }
+          ]
+        },
+        {
+          "name": "École des Ponts ParisTech",
+          "url": "https://b2find.eudat.eu/organization/edpp",
+          "base_url": null,
+          "records": 19,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider (no link given; its page on the aggregator)"
+            }
+          ]
+        },
+        {
+          "name": "Data_UMontpellier",
+          "url": "https://entrepot.recherche.data.gouv.fr/dataverse/umontpellier",
+          "base_url": null,
+          "records": 14,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "EUON",
+          "url": "https://eudat.eu/about-euon",
+          "base_url": null,
+          "records": 14,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "Arts et Métiers Institute of Technology",
+          "url": "https://entrepot.recherche.data.gouv.fr/dataverse/artsetmetiers",
+          "base_url": null,
+          "records": 13,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "CompBioMed",
+          "url": "https://www.compbiomed.eu/",
+          "base_url": null,
+          "records": 11,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "Zenodo",
+          "url": "https://zenodo.org/",
+          "base_url": "https://zenodo.org/oai2d",
+          "records": 10,
+          "found_by": [
+            {
+              "catalogue": "EOSC Node | EU DTO Zenodo Community",
+              "node_name": "EOSC DTO (D4Science)",
+              "source": "the catalogue itself"
+            },
+            {
+              "catalogue": "National Metadata Directory",
+              "node_name": "EOSC Node Czechia",
+              "source": "OAI-PMH provenance, named by its host"
+            }
+          ]
+        },
+        {
+          "name": "INTERMAGNET",
+          "url": "https://intermagnet.github.io/",
+          "base_url": null,
+          "records": 9,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "Institut Pasteur",
+          "url": "https://entrepot.recherche.data.gouv.fr/dataverse/pasteur",
+          "base_url": null,
+          "records": 8,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "CERIC",
+          "url": "https://www.ceric-eric.eu/",
+          "base_url": null,
+          "records": 7,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "EGI DataHub",
+          "url": "https://b2find.eudat.eu/organization/egidatahub",
+          "base_url": null,
+          "records": 7,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider (no link given; its page on the aggregator)"
+            }
+          ]
+        },
+        {
+          "name": "DRIHM",
+          "url": "http://www.drihm.eu/",
+          "base_url": null,
+          "records": 6,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "EURO-CORDEX",
+          "url": "https://www.euro-cordex.net/",
+          "base_url": null,
+          "records": 4,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "Naturhistoriska Riksmuseet",
+          "url": "https://herbarium.nrm.se/",
+          "base_url": null,
+          "records": 2,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "STARS4ALL",
+          "url": "https://stars4all.eu/",
+          "base_url": null,
+          "records": 2,
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider"
+            }
+          ]
+        },
+        {
+          "name": "BBMRI-ERIC EOSC Node Research Product Catalogue",
+          "url": "https://eosc-catalogue.bbmri-eric.eu/",
+          "base_url": "https://eosc-catalogue.bbmri-eric.eu/oai",
+          "records": null,
+          "found_by": [
+            {
+              "catalogue": "EOSC Node BBMRI-ERIC Data Set Catalogue",
+              "node_name": "BBMRI-ERIC",
+              "source": "the catalogue itself"
+            }
+          ]
+        },
+        {
+          "name": "CERN Open Data Portal",
+          "url": "https://opendata.cern/",
+          "base_url": "https://opendata.cern/oai2d",
+          "records": null,
+          "found_by": [
+            {
+              "catalogue": "CERN Open Data Portal",
+              "node_name": "CERN",
+              "source": "the catalogue itself"
+            }
+          ]
+        },
+        {
+          "name": "DataverseLV Dataverse OAI Archive",
+          "url": "https://dv.dataverse.lv/",
+          "base_url": "https://dv.dataverse.lv/oai",
+          "records": null,
+          "found_by": [
+            {
+              "catalogue": "DataverseLV Dataverse OAI Archive",
+              "node_name": "EOSC Node Latvia",
+              "source": "the catalogue itself"
+            }
+          ]
+        },
+        {
+          "name": "IRIS - CNR - prod",
+          "url": "https://iris.cnr.it/",
+          "base_url": "https://iris.cnr.it/oai/openaire4",
+          "records": null,
+          "found_by": [
+            {
+              "catalogue": "CNR IRIS",
+              "node_name": "EOSC Node Italy",
+              "source": "the catalogue itself"
+            }
+          ]
+        },
+        {
+          "name": "IRIS - UNITO - prod",
+          "url": "https://iris.unito.it/",
+          "base_url": "https://iris.unito.it/oai/openaire4",
+          "records": null,
+          "found_by": [
+            {
+              "catalogue": "IRIS AperTO (Università di Torino)",
+              "node_name": "EOSC Node Italy",
+              "source": "the catalogue itself"
+            }
+          ]
+        },
+        {
+          "name": "MOST Wiedzy",
+          "url": "https://mostwiedzy.pl/",
+          "base_url": "https://mostwiedzy.pl/en/oai-pmh",
+          "records": null,
+          "found_by": [
+            {
+              "catalogue": "Most Wiedzy Open Research Data Catalog",
+              "node_name": "EOSC Node Poland",
+              "source": "the catalogue itself"
+            }
+          ]
+        },
+        {
+          "name": "RepOD Dataverse OAI Archive",
+          "url": "https://repod.icm.edu.pl/",
+          "base_url": "https://repod.icm.edu.pl/oai",
+          "records": null,
+          "found_by": [
+            {
+              "catalogue": "RepOD Repository for Open Data",
+              "node_name": "EOSC Node Poland",
+              "source": "the catalogue itself"
+            }
+          ]
+        },
+        {
+          "name": "rohub2020 repository",
+          "url": "https://reliance.rohub.org/",
+          "base_url": "https://api.rohub.org/api/oai2d/",
+          "records": null,
+          "found_by": [
+            {
+              "catalogue": "ROHub",
+              "node_name": "EOSC Node Poland",
+              "source": "the catalogue itself"
+            }
+          ]
+        }
+      ],
+      "complete": true
+    }
+  }
 }
