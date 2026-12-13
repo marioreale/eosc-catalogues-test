@@ -13,40 +13,278 @@ The same results as the [results page](https://marioreale.github.io/eosc-catalog
 - `results.json`: the data of the run.
 - `README.md`: this summary.
 
-Generated 2026-12-13T15:26:03Z from commit `11c881d` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/49127593878)).
+Generated 2026-12-13T15:39:16Z from commit `2c31635` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/49128922424)).
 
 - Catalogues: 25 from 16 nodes
 - Configuration checks passed: 138 of 138
-- Endpoints that answered the probe: 25 of 25
-- Tests: 19 passed, 0 failed, 0 skipped, of 19
+- Endpoints that answered the probe: 24 of 25
+- Tests: 23 passed, 0 failed, 0 skipped, of 23
+- Services listed: 134 from 12 Service Catalogues
 
-| Node | Catalogue | Type | Checks | Probe | Notes |
-|---|---|---|---|---|---|
-| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Service Catalogue](https://eosc-catalogue.bbmri-eric.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.66 s) |  |
-| EOSC Finland | [EOSC-FI Service Catalogue](https://data.eosc.fi/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.94 s) |  |
-| EOSC DTO (D4Science) | [European DTO Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services) | Service | 5/5 | Up (HTTP 200 · 2.24 s) |  |
-| EOSC Node Slovakia | [EOSC Slovakia - Service Catalogue](https://sc.eosc.sk/api/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.45 s) |  |
-| Data Terra | [Data Terra EOSC Node Service Catalogue](https://services.earth-data.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.4 s) |  |
-| EUDAT | [EUDAT Node Service Catalogue](https://portal.eudat.eu/api/services) | Service | 5/5 | Up (HTTP 200 · 0.4 s) |  |
-| GÉANT | [GEANT Service Catalogue](https://geant-node-catalogue.geant.org/services) | Service | 5/5 | Up (HTTP 200 · 0.88 s) |  |
-| EGI | [EGI Service Catalogue](https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services) | Service | 5/5 | Up (HTTP 200 · 1.17 s) |  |
-| EOSC Node Italy | [EOSC Node \| Italy Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services) | Service | 5/5 | Up (HTTP 200 · 0.72 s) |  |
-| PaNOSC | [PaNOSC Service Catalogue](https://pan-training.eu/service-catalogue/api/v3/services) | Service | 5/5 | Up (HTTP 200 · 0.34 s) |  |
-| EOSC Node Scholarly Commons | [EOSC Node \| Scholarly Commons Service Catalogue](https://eosc.scholarlycommons.eu/api/eosc/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.42 s) |  |
-| Life Sciences Connect | [EOSC Node \| Life Sciences Connect Service Catalogue](https://node.eosc-lifesciences-connect.eu/catalogue/services) | Service | 5/5 | Up (HTTP 200 · 0.61 s) |  |
-| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Data Set Catalogue](https://eosc-catalogue.bbmri-eric.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.43 s) |  |
-| CERN | [CERN Open Data Portal](https://opendata.cern/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.67 s) |  |
-| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.54 s) |  |
-| EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.65 s) |  |
-| Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.39 s) |  |
-| PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.54 s) |  |
-| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Up · note (HTTP 200 · 1.44 s) | Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried |
-| EOSC DTO (D4Science) | [EOSC Node \| EU DTO Zenodo Community](https://zenodo.org/oai2d) | Research product | 6/6 | Up (HTTP 200 · 2.83 s) |  |
-| EOSC Node Czechia | [National Metadata Directory](https://nma.du.cesnet.cz/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.26 s) |  |
-| EOSC Node Poland | [Most Wiedzy Open Research Data Catalog](https://mostwiedzy.pl/en/oai-pmh) | Research product | 6/6 | Up · note (HTTP 200 · 0.89 s) | Identify declares baseURL https://mostwiedzy.pl/en/oai-pmh/, not the endpoint queried |
-| EOSC Node Poland | [RepOD Repository for Open Data](https://repod.icm.edu.pl/oai) | Research product | 6/6 | Up (HTTP 200 · 0.77 s) |  |
-| EOSC Node Poland | [ROHub](https://api.rohub.org/api/oai2d/) | Research product | 6/6 | Up · note (HTTP 200 · 1.09 s) | Identify declares baseURL https://&lt;arguments.base.Str object at 0x7ff922721bd0&gt;/api/oai2d/, not the endpoint queried |
-| EOSC Node Latvia | [DataverseLV Dataverse OAI Archive](https://dv.dataverse.lv/oai) | Research product | 6/6 | Up (HTTP 200 · 0.59 s) |  |
+| Node | Catalogue | Type | Checks | Probe | Services | Notes |
+|---|---|---|---|---|---|---|
+| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Service Catalogue](https://eosc-catalogue.bbmri-eric.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.66 s) | 6 listed |  |
+| EOSC Finland | [EOSC-FI Service Catalogue](https://data.eosc.fi/v1/services) | Service | 5/5 | Up (HTTP 200 · 1.67 s) | 8 listed |  |
+| EOSC DTO (D4Science) | [European DTO Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services) | Service | 5/5 | Up (HTTP 200 · 2.92 s) | 34 listed |  |
+| EOSC Node Slovakia | [EOSC Slovakia - Service Catalogue](https://sc.eosc.sk/api/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.71 s) | 3 listed |  |
+| Data Terra | [Data Terra EOSC Node Service Catalogue](https://services.earth-data.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.76 s) | 21 listed |  |
+| EUDAT | [EUDAT Node Service Catalogue](https://portal.eudat.eu/api/services) | Service | 5/5 | Up (HTTP 200 · 0.64 s) | 7 listed |  |
+| GÉANT | [GEANT Service Catalogue](https://geant-node-catalogue.geant.org/services) | Service | 5/5 | Up (HTTP 200 · 0.63 s) | 4 listed |  |
+| EGI | [EGI Service Catalogue](https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services) | Service | 5/5 | Up (HTTP 200 · 2.0 s) | 16 listed |  |
+| EOSC Node Italy | [EOSC Node \| Italy Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services) | Service | 5/5 | Up (HTTP 200 · 1.35 s) | 6 listed |  |
+| PaNOSC | [PaNOSC Service Catalogue](https://pan-training.eu/service-catalogue/api/v3/services) | Service | 5/5 | Up (HTTP 200 · 0.55 s) | 19 listed |  |
+| EOSC Node Scholarly Commons | [EOSC Node \| Scholarly Commons Service Catalogue](https://eosc.scholarlycommons.eu/api/eosc/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.63 s) | 9 listed |  |
+| Life Sciences Connect | [EOSC Node \| Life Sciences Connect Service Catalogue](https://node.eosc-lifesciences-connect.eu/catalogue/services) | Service | 5/5 | Up (HTTP 200 · 0.83 s) | 1 listed |  |
+| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Data Set Catalogue](https://eosc-catalogue.bbmri-eric.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.66 s) |  |  |
+| CERN | [CERN Open Data Portal](https://opendata.cern/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.06 s) |  |  |
+| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.69 s) |  |  |
+| EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.76 s) |  |  |
+| Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.61 s) |  |  |
+| PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.74 s) |  |  |
+| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Up · note (HTTP 200 · 1.56 s) |  | Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried |
+| EOSC DTO (D4Science) | [EOSC Node \| EU DTO Zenodo Community](https://zenodo.org/oai2d) | Research product | 6/6 | Timeout (20.5 s) |  |  |
+| EOSC Node Czechia | [National Metadata Directory](https://nma.du.cesnet.cz/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.17 s) |  |  |
+| EOSC Node Poland | [Most Wiedzy Open Research Data Catalog](https://mostwiedzy.pl/en/oai-pmh) | Research product | 6/6 | Up · note (HTTP 200 · 1.37 s) |  | Identify declares baseURL https://mostwiedzy.pl/en/oai-pmh/, not the endpoint queried |
+| EOSC Node Poland | [RepOD Repository for Open Data](https://repod.icm.edu.pl/oai) | Research product | 6/6 | Up (HTTP 200 · 2.18 s) |  |  |
+| EOSC Node Poland | [ROHub](https://api.rohub.org/api/oai2d/) | Research product | 6/6 | Up · note (HTTP 200 · 1.3 s) |  | Identify declares baseURL https://&lt;arguments.base.Str object at 0x7f2cb8359b90&gt;/api/oai2d/, not the endpoint queried |
+| EOSC Node Latvia | [DataverseLV Dataverse OAI Archive](https://dv.dataverse.lv/oai) | Research product | 6/6 | Up (HTTP 200 · 0.87 s) |  |  |
+
+## Services listed by each Service Catalogue
+
+Read from each catalogue's services API in this run, sorted by name.
+
+<details>
+<summary>BBMRI-ERIC · EOSC Node BBMRI-ERIC Service Catalogue: 6 listed</summary>
+
+| # | Service | Id | Scientific domains |
+|---|---|---|---|
+| 1 | [BBMRI-ERIC Directory](https://directory.bbmri-eric.eu/ERIC/directory/#/catalogue) | `bbmri-eric:serviceID:EU_Directory` | Medical and health sciences |
+| 2 | [BBMRI-ERIC Finder](https://finder-dev.bbmri-eric.eu/) | `bbmri-eric:serviceID:EU_Finder` | Medical and health sciences |
+| 3 | [BBMRI-ERIC Helpdesk](https://helpdesk.bbmri-eric.eu/RT) | `bbmri-eric:serviceID:EU_Helpdesk` | Medical and health sciences |
+| 4 | [BBMRI-ERIC Locator](https://locator.bbmri-eric.eu/) | `bbmri-eric:serviceID:EU_Locator` | Medical and health sciences |
+| 5 | [BBMRI-ERIC Monitoring](https://status.bbmri-eric.eu/) | `bbmri-eric:serviceID:EU_Monitoring` | Medical and health sciences |
+| 6 | [BBMRI-ERIC Negotiator](https://negotiator.bbmri-eric.eu/) | `bbmri-eric:serviceID:EU_Negotiator` | Medical and health sciences |
+
+</details>
+
+<details>
+<summary>EOSC Finland · EOSC-FI Service Catalogue: 8 listed</summary>
+
+| # | Service | Id | Scientific domains |
+|---|---|---|---|
+| 1 | [AquaINFRA Data Discovery and Access Service](https://www.geoportti.fi/aquainfra) | `urn:nbn:fi:csc-202606000320003` | Generic |
+| 2 | [Fairdata Services](https://www.fairdata.fi) | `urn:nbn:fi:csc-202411000283708` | Generic |
+| 3 | [File format validation service](https://validation.digitalpreservation.fi/) | `urn:nbn:fi:csc-202602000317128` | Generic |
+| 4 | [Finto - Finnish Ontology and Vocabulary Service](https://finto.fi/en) | `urn:nbn:fi:csc-202603000318377` | Generic |
+| 5 | [NOMAD Central Platform](https://about.nomad-lab.eu/) | `doi.org/10.17616/R32K89` | Generic |
+| 6 | [Paituli](https://paituli.csc.fi) | `urn:nbn:fi:csc-202402000273195` | Generic |
+| 7 | [Research.fi](https://research.fi/en/) | `urn:nbn:fi:csc-202510000316004` | Generic |
+| 8 | [The Language Bank of Finland](https://www.kielipankki.fi/language-bank/) | `urn:nbn:fi:csc-202510000315997` | Generic |
+
+</details>
+
+<details>
+<summary>EOSC DTO (D4Science) · European DTO Service Catalogue: 34 listed</summary>
+
+- The server ignored the from parameter; the listing relied on quantity
+
+| # | Service | Id | Scientific domains |
+|---|---|---|---|
+| 1 | [Beacon - Argo](https://beacon-argo.d4science.org/swagger/) | `EOSC-Node-DTO:beacon_-_argo` | Engineering and technology |
+| 2 | [Beacon - CMEMS BGC](https://beacon-bgc.d4science.org/swagger/) | `EOSC-Node-DTO:beacon_-_cmems_bgc` | Engineering and technology |
+| 3 | [Beacon - CORA-PR (Profiles only)](https://beacon-cora-pr.d4science.org/swagger/) | `EOSC-Node-DTO:beacon_cora-pr` | Engineering and technology |
+| 4 | [Beacon - CORA-TS (Timeseries only)](https://beacon-cora-ts.d4science.org/swagger/) | `EOSC-Node-DTO:beacon_cora-ts` | Engineering and technology |
+| 5 | [Beacon - EMODnet Chemistry](https://beacon-emodnet-chemistry.d4science.org/swagger/) | `EOSC-Node-DTO:beacon_-_emodnet_chemistry` | Engineering and technology |
+| 6 | [Beacon - Merged Eutrophicaton](https://beacon-wb2-eutrophication.d4science.org/swagger/) | `EOSC-Node-DTO:beacon_-_merged_eutrophicaton` | Engineering and technology |
+| 7 | [Beacon - Merged Temperature and Salinity](https://beacon-wb1-ts.d4science.org/swagger/) | `EOSC-Node-DTO:beacon_-_merged_t_s` | Engineering and technology |
+| 8 | [Beacon - SeaDataNet CDI](https://beacon-seadatanet.d4science.org/swagger/) | `EOSC-Node-DTO:beacon_-_seadatanet_cdi` | Engineering and technology |
+| 9 | [Beacon - World Ocean Database](https://beacon-wod.d4science.org/swagger/) | `EOSC-Node-DTO:beacon_-_world_ocean_database` | Engineering and technology |
+| 10 | [Carbon Data notebooks](https://eosc-dto.d4science.org/web/marineenvironmentalindicators) | `EOSC-Node-DTO:carbon_data_notebooks` | Natural sciences |
+| 11 | [Carbon-Plankton Dynamics VLab](https://eosc-dto.d4science.org/web/carbonplanktondynamics) | `EOSC-Node-DTO:carbon-plankton_dynamics_vlab` | Natural sciences |
+| 12 | [Coastal Currents from Observations VLab](https://eosc-dto.d4science.org/web/coastalcurrentsfromobservations) | `EOSC-Node-DTO:coastal_currents_from_observations_vlab` | Natural sciences |
+| 13 | [cw Duplicate detection tool deployed on Eutrophication Workbench](https://eosc-dto.d4science.org/web/eutrophication-workbench) | `EOSC-Node-DTO:cw_duplicates_tool` | Other |
+| 14 | [cw Duplicate detection tool deployed on Physics Workbench](https://eosc-dto.d4science.org/web/physics-workbench) | `EOSC-Node-DTO:cw_duplicate_detection_tool_deployed_on_physical_workbench` | Other |
+| 15 | [D4Science Cloud Computing Platform (CCP)](https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/cloud-computing-platform) | `EOSC-Node-DTO:d4science_cloud_computing_platform_ccp_` | Agricultural sciences, Engineering and technology, Natural sciences |
+| 16 | [D4Science Galaxy](https://eosc-dto.d4science.org/web/eoscnodeeudto-lab) | `EOSC-Node-DTO:d4science_galaxy` | Agricultural sciences, Engineering and technology, Natural sciences |
+| 17 | [D4Science JupyterLab](https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/jupyterlab) | `EOSC-Node-DTO:d4science_jupyterlab` | Agricultural sciences, Engineering and technology, Natural sciences |
+| 18 | [D4Science RStudio](https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/rstudio) | `EOSC-Node-DTO:d4science_rstudio` | Natural sciences, Agricultural sciences, Engineering and technology |
+| 19 | [D4Science Workspace](https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/workspace) | `EOSC-Node-DTO:workspace` | Engineering and technology |
+| 20 | [Ecosystem Workbench Vlab](https://eosc-dto.d4science.org/web/ecosystem-workbench) | `EOSC-Node-DTO:ecosystem_workbench_vlab_description` | Natural sciences |
+| 21 | [Eutrophication Workbench VLab](https://eosc-dto.d4science.org/web/eutrophication-workbench) | `EOSC-Node-DTO:eutrophication_workbench_vlab` | Natural sciences |
+| 22 | [FileForge in Eutrophication Workbench CCP](https://eosc-dto.d4science.org/web/eutrophication-workbench) | `EOSC-Node-DTO:fileforge_in_eutrophication_workbench_ccp` | Other |
+| 23 | [FileForge in Physics Workbench CCP](https://eosc-dto.d4science.org/web/physics-workbench) | `EOSC-Node-DTO:fileforge_on_physics_workbench_ccp` | Other |
+| 24 | [Global Fisheries Atlas VLab](https://eosc-dto.d4science.org/web/globalfisheriesatlas) | `EOSC-Node-DTO:global_fisheries_atlas_vlab` | Natural sciences |
+| 25 | [Integration of Coastal Oceans Observations along Europe VLab](https://eosc-dto.d4science.org/web/icooe) | `EOSC-Node-DTO:integration_of_coastal_oceans_observations_along_europe_vlab` | Natural sciences |
+| 26 | [Marine Environmental Indicators (MEI) VLab](https://eosc-dto.d4science.org/web/marineenvironmentalindicators) | `EOSC-Node-DTO:marine_environmental_indicators_mei_vlab` | Natural sciences |
+| 27 | [MEI Generator](https://eosc-dto.d4science.org/web/marineenvironmentalindicators) | `EOSC-Node-DTO:mei_generator` | Natural sciences |
+| 28 | [MinMax Alerts Tool Deployed on Physics Workbench](https://eosc-dto.d4science.org/web/physics-workbench) | `EOSC-Node-DTO:minmax_alerts_tool_deployed_on_physical_workbench` | Other |
+| 29 | [OceanPatterns notebooks](https://eosc-dto.d4science.org/web/marineenvironmentalindicators/) | `EOSC-Node-DTO:oceanpatterns` | Natural sciences |
+| 30 | [OceanRegimes notebooks](https://eosc-dto.d4science.org/web/marineenvironmentalindicators/) | `EOSC-Node-DTO:oceanregimes_notebooks` | Natural sciences |
+| 31 | [Physics Workbench Lab](https://eosc-dto.d4science.org/web/physics-workbench) | `EOSC-Node-DTO:physics_workbench_lab` | Other |
+| 32 | [Storm Severity Index (SSI) notebook](https://eosc-dto.d4science.org/web/marineenvironmentalindicators) | `EOSC-Node-DTO:storm_severity_index_ssi_notebook_` | Natural sciences |
+| 33 | [webODV in Eutrophication-Workbench](https://eosc-dto.d4science.org/web/eutrophication-workbench) | `EOSC-Node-DTO:webodv_in_eutrophication-workbench` | Natural sciences |
+| 34 | [webODV in Physics-Workbench](https://eosc-dto.d4science.org/web/physics-workbench/) | `EOSC-Node-DTO:webodv_in_physics-workbench` | Natural sciences |
+
+</details>
+
+<details>
+<summary>EOSC Node Slovakia · EOSC Slovakia - Service Catalogue: 3 listed</summary>
+
+| # | Service | Id | Scientific domains |
+|---|---|---|---|
+| 1 | [Genome of Slovakia](https://gos.cusp.uniba.sk/) | `urn:uuid:d06a5b18-9860-475c-9579-ce3c3eb68de9` | Medical and health sciences, Natural sciences |
+| 2 | [RETROCHANGE Use Cases and Open Services](https://eosc.sk/servicegate/retrochange/) | `urn:uuid:abe193c2-2f86-4fe6-bc08-d6305bfe0f90` | Agricultural sciences, Natural sciences |
+| 3 | [SK CRIS - Information system for science and research](https://www.skcris.sk/en) | `urn:uuid:a027264f-8525-4130-9f45-e0729fbaf89f` | Generic |
+
+</details>
+
+<details>
+<summary>Data Terra · Data Terra EOSC Node Service Catalogue: 21 listed</summary>
+
+| # | Service | Id | Scientific domains |
+|---|---|---|---|
+| 1 | [AAI & SSO Earth-Data](https://sso.earth-data.fr) | `d14b71d1-c2c6-4115-ba94-1259cc71d828` | Generic |
+| 2 | [ACMCC Network Visualisation Tool](https://dataviz.icare.univ-lille.fr/acsm_dataviz) | `f990057f-d665-4611-ba68-f715229a8b19` | Natural sciences |
+| 3 | [ACTRIS-FR Lidar Panel](https://dataviz.icare.univ-lille.fr/lidar_panel/) | `4f41b6e4-c4c2-45f3-9652-65bd509e4678` | Natural sciences |
+| 4 | [AERIS/ICARE Co-location and extraction tool](https://dataviz.icare.univ-lille.fr/colocation/) | `8b3bb343-b5e2-4555-92ea-0b04c23d3328` | Natural sciences |
+| 5 | [AERIS/ICARE Stations Hub](https://dataviz.icare.univ-lille.fr/stations-hub) | `596ee687-3464-4d72-b4a6-f46a523b42ba` | Natural sciences |
+| 6 | [Catalogue AERIS](https://www.aeris-data.fr/catalogue/) | `1e7dbaad-0ba2-4305-9edc-f73b89f7624e` | Natural sciences |
+| 7 | [Catalogue THEIA](https://catalogue.theia.data-terra.org/) | `f2bbdb9c-59ea-441a-a90f-0dc03b2c546b` | Natural sciences |
+| 8 | [DAALIA](https://ap.icare.univ-lille.fr/daalia/) | `406c61a9-99d8-493b-9b45-59c0c02617b7` | Natural sciences |
+| 9 | [Digital Surface Models from Optical stereoscopic very-high resolution imagery](https://en.poleterresolide.fr/on-demand-processing/#/mns) | `9d8f7fcc-1244-441e-ac75-b0684f923762` | Natural sciences |
+| 10 | [Emissions of atmospheric Compounds and Compilation of Ancillary Data](https://eccad.sedoo.fr/#/catalogue) | `7d8d4912-270d-4902-89ce-1aea90ad3d6d` | Natural sciences |
+| 11 | [Galaxy Ecology](https://ecology.usegalaxy.eu/) | `058f8a6a-fd57-42d4-b0fc-7c8296af5153` | Natural sciences |
+| 12 | [Galaxy for Earth System Sciences](https://earth-system.usegalaxy.eu/) | `baf92fec-79b2-42d6-be4f-3a524bc074f1` | Natural sciences |
+| 13 | [GEODES](https://geodes-portal.cnes.fr) | `f262cf89-ea79-408c-8ced-cfa63f85c4de` | Generic, Natural sciences |
+| 14 | [Geodesy Plotter](https://www.poleterresolide.fr/geodesy-plotter) | `0f38021c-32c7-446c-abfb-5c090f21affb` | Natural sciences |
+| 15 | [IAGOS Footprint Viewer](http://iagos.aeris-data.fr/atmo-access-iagos-footprints-service-user-guide/) | `6edfc640-70e4-4937-a6a6-b9f2958a8653` | Natural sciences |
+| 16 | [ODATIS Data Catalogue](https://www.odatis-ocean.fr/en/data-and-services/data-access/direct-access-to-the-data-catalogue#/search?from=1&to=30) | `319e4e87-4346-4d35-9e85-692caa78ffbe` | Natural sciences |
+| 17 | [ODATIS Resource Catalog](https://www.odatis-ocean.fr/en/donnees-et-services/acces-aux-donnees/catalogue-de-ressources#/search?from=1&to=30) | `53356f1e-ddc5-4a43-ae98-fb23cf6479ca` | Natural sciences |
+| 18 | [SEANOE Images: Open Repository of Marine Science Images and Videos](https://images.seanoe.org/) | `c7547ed9-2844-4dc1-9412-3924072fa5a1` | Natural sciences |
+| 19 | [SEANOE: Sea scientific open data publication](https://www.seanoe.org/) | `bd1d748f-4f23-4fb2-9db7-9f0ba2a1e1db` | Natural sciences |
+| 20 | [Volcano Space Observatory](https://vso.icare.univ-lille.fr/) | `bd3d9830-0688-4fe2-9581-61e885e82307` | Natural sciences |
+| 21 | [VolcPlume Portal](https://volcplume.aeris-data.fr) | `e157f34b-bbf8-4780-adcd-f61ecb392035` | Natural sciences |
+
+</details>
+
+<details>
+<summary>EUDAT · EUDAT Node Service Catalogue: 7 listed</summary>
+
+| # | Service | Id | Scientific domains |
+|---|---|---|---|
+| 1 | [B2ACCESS](https://b2access.eudat.eu/) | `eudat-node:servicebundle:d0fabec6d4584f07b649eec9281510c9` | Generic |
+| 2 | [B2DROP](https://b2drop.eudat.eu/) | `eudat-node:servicebundle:968d4bb002fb48579bbb6467b4fc9c41` | Generic |
+| 3 | [B2FIND](https://b2find.eudat.eu/) | `eudat-node:servicebundle:57fc725ac1e74985a655172764edb39d` | Generic |
+| 4 | [B2HANDLE](https://www.eudat.eu/service-catalogue/b2handle) | `eudat-node:servicebundle:9477e075eb1848eea6b070d6b36c87a7` | Generic |
+| 5 | [B2SAFE](https://eudat.eu/service-catalogue/b2safe) | `eudat-node:servicebundle:bf22878f11b444efb9b30e64f18bccf1` | Generic |
+| 6 | [B2SHARE](https://b2share.eudat.eu/) | `eudat-node:servicebundle:64a2e17802384b46857af14829a41f76` | Generic |
+| 7 | [DataCite](https://eudat.eu/service-catalogue/datacite) | `eudat-node:servicebundle:12c9bfa73ef74b738b3bbe31260caf5d` | Generic |
+
+</details>
+
+<details>
+<summary>GÉANT · GEANT Service Catalogue: 4 listed</summary>
+
+| # | Service | Id | Scientific domains |
+|---|---|---|---|
+| 1 | [eduVPN](https://www.eduvpn.org/) | `geantnode:service:3` | Generic |
+| 2 | [GÉANT Data Transfer Node (DTN) Testing Facility](https://network.geant.org/dtn/) | `geantnode:service:1` | Generic |
+| 3 | [GÉANT security training](https://security.geant.org/training/) | `geantnode:service:4` | Generic |
+| 4 | [perfSONAR](https://network.geant.org/perfsonar/) | `geantnode:service:2` | Generic |
+
+</details>
+
+<details>
+<summary>EGI · EGI Service Catalogue: 16 listed</summary>
+
+| # | Service | Id | Scientific domains |
+|---|---|---|---|
+| 1 | [Check-in](https://www.egi.eu/service/check-in/) | `egi-node:external:check-in` | Generic |
+| 2 | [Cloud Compute](https://www.egi.eu/service/cloud-compute/) | `egi-node:external:cloud-compute` | Generic |
+| 3 | [Cloud Container Compute](https://www.egi.eu/service/cloud-container-compute/) | `egi-node:external:cloud-container-compute` | Generic |
+| 4 | [Data Transfer](https://www.egi.eu/service/data-transfer/) | `egi-node:external:data-transfer` | Generic |
+| 5 | [DataHub](https://www.egi.eu/service/datahub/) | `egi-node:external:datahub` | Generic |
+| 6 | [FitSM Training](https://www.egi.eu/service/fitsm-training/) | `egi-node:external:fitsm-training` | Generic |
+| 7 | [High-Throughput Compute](https://www.egi.eu/service/high-throughput-compute/) | `egi-node:external:high-throughput-compute` | Generic |
+| 8 | [Infrastructure Manager](https://www.egi.eu/service/infrastructure-manager/) | `egi-node:external:infrastructure-manager` | Generic |
+| 9 | [ISO 27001 Training](https://www.egi.eu/service/iso-27001-training/) | `egi-node:external:iso-27001-training` | Generic |
+| 10 | [Notebooks](https://www.egi.eu/service/notebooks/) | `egi-node:external:notebooks` | Generic |
+| 11 | [Online Storage](https://www.egi.eu/service/online-storage/) | `egi-node:external:online-storage` | Generic |
+| 12 | [Replay](https://www.egi.eu/service/replay) | `egi-node:external:replay` | Generic |
+| 13 | [Secret Store](https://www.egi.eu/service/secrets-store/) | `egi-node:external:secret-store` | Generic |
+| 14 | [Software Distribution](https://www.egi.eu/service/software-distribution/) | `egi-node:external:software-distribution` | Generic |
+| 15 | [Training Infrastructure](https://www.egi.eu/service/training-infrastructure/) | `egi-node:external:training-infrastructure` | Generic |
+| 16 | [Workload Manager](https://www.egi.eu/service/workload-manager/) | `egi-node:external:workload-manager` | Generic |
+
+</details>
+
+<details>
+<summary>EOSC Node Italy · EOSC Node \| Italy Service Catalogue: 6 listed</summary>
+
+| # | Service | Id | Scientific domains |
+|---|---|---|---|
+| 1 | [D4Science Cloud Computing Platform](https://eosc.it/web/eosc-it_lab/cloud-computing-platform) | `EOSC-IT_Node:cloud_computing_platform` | Natural sciences, Engineering and technology, Agricultural sciences, Generic |
+| 2 | [D4Science JupyterLab](https://eosc.it/web/eosc-it_lab/jupyterlab) | `EOSC-IT_Node:d4science_jupyterlab` | Natural sciences, Engineering and technology, Agricultural sciences |
+| 3 | [D4Science RStudio](https://eosc.it/web/eosc-it_lab/rstudio) | `EOSC-IT_Node:d4science_rstudio` | Engineering and technology, Agricultural sciences, Natural sciences |
+| 4 | [D4Science Workspace](https://eosc.it/web/eosc-it_lab/workspace) | `EOSC-IT_Node:d4science_file_sync_share` | Generic |
+| 5 | [IRIS AperTO](https://iris.unito.it/) | `EOSC-IT_Node:iris_aperto` | Generic |
+| 6 | [IRIS CNR](https://iris.cnr.it/) | `EOSC-IT_Node:iris_cnr` | Generic |
+
+</details>
+
+<details>
+<summary>PaNOSC · PaNOSC Service Catalogue: 19 listed</summary>
+
+| # | Service | Id | Scientific domains |
+|---|---|---|---|
+| 1 | [ALBA synchrotron Data Portal](https://data.cells.es/) | `panosc-node:services:alba-synchrotron-data-portal` | Natural sciences |
+| 2 | [DAPHNE Public Data Portal](https://public-data.desy.de/) | `panosc-node:services:daphne-public-data-portal` | Natural sciences |
+| 3 | [DESY Public Data Repository](https://public-doi.desy.de/) | `panosc-node:services:desy-public-data-repository` | Natural sciences |
+| 4 | [ESRF data repository](https://data.esrf.fr) | `panosc-node:services:esrf-data-repository` | Natural sciences |
+| 5 | [ESRF VISA Service](https://visa.esrf.fr) | `panosc-node:services:esrf-visa-service` | Natural sciences |
+| 6 | [Human Organ Atlas](https://human-organ-atlas.esrf.fr/) | `panosc-node:services:human-organ-atlas` | Natural sciences, Medical and health sciences |
+| 7 | [HZDR Data Repository RODARE](https://rodare.hzdr.de) | `panosc-node:services:hzdr-data-repository-rodare` | Natural sciences |
+| 8 | [HZDR Metadata Catalogue SciCat](https://scicat.hzdr.de) | `panosc-node:services:hzdr-metadata-catalogue-scicat` | Natural sciences |
+| 9 | [Materials Cloud Archive](https://archive.materialscloud.org/) | `panosc-node:services:materials-cloud-archive` | Natural sciences |
+| 10 | [MAX IV Metadata Catalogue SciCat](https://scicat.maxiv.lu.se) | `panosc-node:services:max-iv-metadata-catalogue-scicat` | Natural sciences |
+| 11 | [MAX IV Open Data Repository](https://doi.maxiv.lu.se) | `panosc-node:services:max-iv-open-data-repository` | Natural sciences |
+| 12 | [Paleontology data portal](https://paleo.esrf.fr) | `panosc-node:services:paleontology-data-portal` | Natural sciences, Medical and health sciences |
+| 13 | [PaN-Finder](https://pan-finder.panosc.ess.eu) | `panosc-node:services:pan-finder` | Natural sciences |
+| 14 | [PaN-Space](https://pan-space.hzdr.de) | `panosc-node:services:pan-space` | Natural sciences |
+| 15 | [PaN-Training](https://pan-training.eu) | `panosc-node:services:pan-training` | Natural sciences |
+| 16 | [PaNOSC Data Portal](https://data.panosc.eu) | `panosc-node:services:panosc-data-portal` | Natural sciences |
+| 17 | [PETRA III Public Data Repository](https://doi.desy.de/) | `panosc-node:services:petra-iii-public-data-repository` | Natural sciences |
+| 18 | [PSI Data Portal](https://doi.psi.ch) | `panosc-node:services:psi-data-portal` | Natural sciences |
+| 19 | [TeSSHub4EOSC](https://tesshub4eosc.hzdr.de/) | `panosc-node:services:tesshub4eosc` | Natural sciences |
+
+</details>
+
+<details>
+<summary>EOSC Node Scholarly Commons · EOSC Node \| Scholarly Commons Service Catalogue: 9 listed</summary>
+
+| # | Service | Id | Scientific domains |
+|---|---|---|---|
+| 1 | [Argos](https://argos.openaire.eu/portal/) | `openaire.argos` | Generic |
+| 2 | [GoTriple](https://www.gotriple.eu/) | `operas.gotriple` | Social sciences, Humanities |
+| 3 | [Hypotheses](https://hypotheses.org/) | `operas.hypotheses` | Social sciences, Humanities |
+| 4 | [OpenAIRE CONNECT](https://connect.openaire.eu/) | `openaire.connect` | Generic |
+| 5 | [OpenAIRE Graph](https://graph.openaire.eu) | `openaire.graph` | Generic |
+| 6 | [OpenAIRE MONITOR](https://monitor.openaire.eu/) | `openaire.monitor` | Generic |
+| 7 | [OpenAIRE PROVIDE](https://provide.openaire.eu) | `openaire.provide` | Generic |
+| 8 | [OpenAIRE UsageCounts](https://usagecounts.openaire.eu/) | `openaire.usagecounts` | Generic |
+| 9 | [OpenPlato](https://openplato.eu/) | `openaire.openplato` | Generic |
+
+</details>
+
+<details>
+<summary>Life Sciences Connect · EOSC Node \| Life Sciences Connect Service Catalogue: 1 listed</summary>
+
+| # | Service | Id | Scientific domains |
+|---|---|---|---|
+| 1 | [Galaxy Europe](https://catalogue.eosc-lifesciences-connect.eu/platform/galaxy-europe) | `eosc-life-sciences-connect:servicebundle:16412` | Generic |
+
+</details>
+
 
 A green probe only means the endpoint is up and speaks the expected format;
 none of this is a compliance verdict.
