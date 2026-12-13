@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T17:58:19Z",
+  "generated": "2026-12-13T18:03:10Z",
   "version": "0.1.0",
   "tests": {
     "total": 34,
@@ -179,8 +179,8 @@
       }
     ]
   },
-  "commit": "010246c61645257e9aacfcd6830f93ff5b0d1696",
-  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/49143617242",
+  "commit": "b25a34abb35c7ade9a03a04ce7a3b3beb75cea08",
+  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/49144120488",
   "catalogues": [
     {
       "id": "bbmri-eric-services",
@@ -231,7 +231,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/services",
         "http_status": 200,
-        "seconds": 0.45,
+        "seconds": 0.47,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -246,7 +246,7 @@
         "listed": 6,
         "complete": true,
         "requests": 1,
-        "seconds": 0.11,
+        "seconds": 0.12,
         "notes": [],
         "services": [
           {
@@ -401,7 +401,7 @@
       "probe": {
         "url": "https://data.eosc.fi/v1/services",
         "http_status": 200,
-        "seconds": 0.93,
+        "seconds": 0.95,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -416,7 +416,7 @@
         "listed": 8,
         "complete": true,
         "requests": 1,
-        "seconds": 0.12,
+        "seconds": 0.16,
         "notes": [],
         "services": [
           {
@@ -627,7 +627,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services",
         "http_status": 200,
-        "seconds": 2.12,
+        "seconds": 1.2,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -642,7 +642,7 @@
         "listed": 34,
         "complete": true,
         "requests": 2,
-        "seconds": 1.62,
+        "seconds": 1.0,
         "notes": [
           "The server ignored the from parameter; the listing relied on quantity"
         ],
@@ -1295,7 +1295,7 @@
       "probe": {
         "url": "https://sc.eosc.sk/api/v1/services",
         "http_status": 200,
-        "seconds": 0.45,
+        "seconds": 0.54,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1310,7 +1310,7 @@
         "listed": 3,
         "complete": true,
         "requests": 1,
-        "seconds": 0.11,
+        "seconds": 0.14,
         "notes": [],
         "services": [
           {
@@ -1813,7 +1813,7 @@
       "probe": {
         "url": "https://portal.eudat.eu/api/services",
         "http_status": 200,
-        "seconds": 0.67,
+        "seconds": 0.64,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1828,7 +1828,7 @@
         "listed": 7,
         "complete": true,
         "requests": 1,
-        "seconds": 0.1,
+        "seconds": 0.09,
         "notes": [],
         "services": [
           {
@@ -2016,7 +2016,7 @@
       "probe": {
         "url": "https://geant-node-catalogue.geant.org/services",
         "http_status": 200,
-        "seconds": 0.66,
+        "seconds": 0.57,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2031,7 +2031,7 @@
         "listed": 4,
         "complete": true,
         "requests": 1,
-        "seconds": 0.1,
+        "seconds": 0.11,
         "notes": [],
         "services": [
           {
@@ -2164,7 +2164,7 @@
       "probe": {
         "url": "https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services",
         "http_status": 200,
-        "seconds": 1.14,
+        "seconds": 0.66,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2471,7 +2471,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services",
         "http_status": 200,
-        "seconds": 0.72,
+        "seconds": 3.01,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2486,7 +2486,7 @@
         "listed": 6,
         "complete": true,
         "requests": 1,
-        "seconds": 0.64,
+        "seconds": 0.35,
         "notes": [],
         "services": [
           {
@@ -2660,7 +2660,7 @@
       "probe": {
         "url": "https://pan-training.eu/service-catalogue/api/v3/services",
         "http_status": 200,
-        "seconds": 0.36,
+        "seconds": 0.58,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2675,7 +2675,7 @@
         "listed": 19,
         "complete": true,
         "requests": 2,
-        "seconds": 0.22,
+        "seconds": 0.23,
         "notes": [],
         "services": [
           {
@@ -3085,7 +3085,7 @@
       "probe": {
         "url": "https://eosc.scholarlycommons.eu/api/eosc/v1/services",
         "http_status": 200,
-        "seconds": 0.48,
+        "seconds": 0.41,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -3100,7 +3100,7 @@
         "listed": 9,
         "complete": true,
         "requests": 1,
-        "seconds": 0.18,
+        "seconds": 0.16,
         "notes": [],
         "services": [
           {
@@ -3441,7 +3441,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.41,
+        "seconds": 0.34,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3538,7 +3538,7 @@
       "probe": {
         "url": "https://opendata.cern/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.86,
+        "seconds": 0.57,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3635,7 +3635,7 @@
       "probe": {
         "url": "https://iris.cnr.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 0.73,
+        "seconds": 0.63,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3732,7 +3732,7 @@
       "probe": {
         "url": "https://iris.unito.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 0.71,
+        "seconds": 0.43,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3807,7 +3807,7 @@
         "records_read": 387,
         "records_declared": 390,
         "requests": 2,
-        "seconds": 4.7,
+        "seconds": 5.3,
         "notes": []
       },
       "node_name": "Data Terra",
@@ -3852,7 +3852,7 @@
       "probe": {
         "url": "https://resources.earth-data.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.39,
+        "seconds": 0.5,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3949,7 +3949,7 @@
       "probe": {
         "url": "https://rodare.hzdr.de/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.66,
+        "seconds": 0.61,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4661,7 +4661,7 @@
         "records_read": 1477977,
         "records_declared": null,
         "requests": 5,
-        "seconds": 2.2,
+        "seconds": 1.8,
         "notes": [
           "1 data provider(s) without records left out."
         ]
@@ -4708,7 +4708,7 @@
       "probe": {
         "url": "https://b2find.eudat.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 1.64,
+        "seconds": 1.79,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4807,7 +4807,7 @@
       "probe": {
         "url": "https://zenodo.org/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 10.78,
+        "seconds": 10.96,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4875,7 +4875,7 @@
         "records_read": 1205,
         "records_declared": 1205,
         "requests": 123,
-        "seconds": 46.2,
+        "seconds": 53.3,
         "notes": []
       },
       "node_name": "EOSC Node Czechia",
@@ -4920,7 +4920,7 @@
       "probe": {
         "url": "https://test1.nma.du.cesnet.cz/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 1.13,
+        "seconds": 0.86,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5017,7 +5017,7 @@
       "probe": {
         "url": "https://mostwiedzy.pl/en/oai-pmh?verb=Identify",
         "http_status": 200,
-        "seconds": 1.07,
+        "seconds": 0.49,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5116,7 +5116,7 @@
       "probe": {
         "url": "https://repod.icm.edu.pl/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 5.96,
+        "seconds": 0.55,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5213,7 +5213,7 @@
       "probe": {
         "url": "https://api.rohub.org/api/oai2d/?verb=Identify",
         "http_status": 200,
-        "seconds": 0.93,
+        "seconds": 0.74,
         "content_type": "application/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5312,7 +5312,7 @@
       "probe": {
         "url": "https://dv.dataverse.lv/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.99,
+        "seconds": 0.42,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
