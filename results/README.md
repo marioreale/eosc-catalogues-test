@@ -13,46 +13,48 @@ The same results as the [results page](https://marioreale.github.io/eosc-catalog
 - `results.json`: the data of the run.
 - `README.md`: this summary.
 
-Generated 2026-12-13T16:27:00Z from commit `17118aa` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/49134025748)).
+Generated 2026-12-13T16:36:32Z from commit `cf6f75b` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/49135024748)).
 
 - Catalogues: 25 from 16 nodes
 - Configuration checks passed: 138 of 138
 - Endpoints that answered the probe: 25 of 25
-- Tests: 24 passed, 0 failed, 0 skipped, of 24
+- Tests: 25 passed, 0 failed, 0 skipped, of 25
 - Services listed: 134 from 12 Service Catalogues
 
 | Node | Catalogue | Type | Checks | Probe | Services | Notes |
 |---|---|---|---|---|---|---|
-| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Service Catalogue](https://eosc-catalogue.bbmri-eric.eu/services) | Service | 5/5 | Up (HTTP 200 · 1.35 s) | 6 listed |  |
-| EOSC Finland | [EOSC-FI Service Catalogue](https://data.eosc.fi/v1/services) | Service | 5/5 | Up (HTTP 200 · 1.25 s) | 8 listed |  |
-| EOSC DTO (D4Science) | [European DTO Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services) | Service | 5/5 | Up (HTTP 200 · 1.85 s) | 34 listed |  |
-| EOSC Node Slovakia | [EOSC Slovakia - Service Catalogue](https://sc.eosc.sk/api/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.72 s) | 3 listed |  |
-| Data Terra | [Data Terra EOSC Node Service Catalogue](https://services.earth-data.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.63 s) | 21 listed |  |
-| EUDAT | [EUDAT Node Service Catalogue](https://portal.eudat.eu/api/services) | Service | 5/5 | Up (HTTP 200 · 0.63 s) | 7 listed |  |
-| GÉANT | [GEANT Service Catalogue](https://geant-node-catalogue.geant.org/services) | Service | 5/5 | Up (HTTP 200 · 0.76 s) | 4 listed |  |
-| EGI | [EGI Service Catalogue](https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services) | Service | 5/5 | Up (HTTP 200 · 1.68 s) | 16 listed |  |
-| EOSC Node Italy | [EOSC Node \| Italy Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services) | Service | 5/5 | Up (HTTP 200 · 1.3 s) | 6 listed |  |
-| PaNOSC | [PaNOSC Service Catalogue](https://pan-training.eu/service-catalogue/api/v3/services) | Service | 5/5 | Up (HTTP 200 · 1.01 s) | 19 listed |  |
-| EOSC Node Scholarly Commons | [EOSC Node \| Scholarly Commons Service Catalogue](https://eosc.scholarlycommons.eu/api/eosc/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.65 s) | 9 listed |  |
-| Life Sciences Connect | [EOSC Node \| Life Sciences Connect Service Catalogue](https://node.eosc-lifesciences-connect.eu/catalogue/services) | Service | 5/5 | Up (HTTP 200 · 0.82 s) | 1 listed |  |
-| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Data Set Catalogue](https://eosc-catalogue.bbmri-eric.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.68 s) |  |  |
-| CERN | [CERN Open Data Portal](https://opendata.cern/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.98 s) |  |  |
-| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.75 s) |  |  |
-| EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.72 s) |  |  |
-| Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.63 s) |  |  |
-| PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.79 s) |  |  |
-| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Up · note (HTTP 200 · 1.62 s) |  | Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried |
-| EOSC DTO (D4Science) | [EOSC Node \| EU DTO Zenodo Community](https://zenodo.org/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.53 s) |  |  |
-| EOSC Node Czechia | [National Metadata Directory](https://nma.du.cesnet.cz/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.89 s) |  |  |
-| EOSC Node Poland | [Most Wiedzy Open Research Data Catalog](https://mostwiedzy.pl/en/oai-pmh) | Research product | 6/6 | Up · note (HTTP 200 · 1.17 s) |  | Identify declares baseURL https://mostwiedzy.pl/en/oai-pmh/, not the endpoint queried |
-| EOSC Node Poland | [RepOD Repository for Open Data](https://repod.icm.edu.pl/oai) | Research product | 6/6 | Up (HTTP 200 · 1.33 s) |  |  |
-| EOSC Node Poland | [ROHub](https://api.rohub.org/api/oai2d/) | Research product | 6/6 | Up · note (HTTP 200 · 1.17 s) |  | Identify declares baseURL https://&lt;arguments.base.Str object at 0x7ff922721bd0&gt;/api/oai2d/, not the endpoint queried |
-| EOSC Node Latvia | [DataverseLV Dataverse OAI Archive](https://dv.dataverse.lv/oai) | Research product | 6/6 | Up (HTTP 200 · 0.84 s) |  |  |
+| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Service Catalogue](https://eosc-catalogue.bbmri-eric.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.71 s) | 6 listed |  |
+| EOSC Finland | [EOSC-FI Service Catalogue](https://data.eosc.fi/v1/services) | Service | 5/5 | Up (HTTP 200 · 1.35 s) | 8 listed |  |
+| EOSC DTO (D4Science) | [European DTO Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services) | Service | 5/5 | Up (HTTP 200 · 1.7 s) | 34 listed |  |
+| EOSC Node Slovakia | [EOSC Slovakia - Service Catalogue](https://sc.eosc.sk/api/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.8 s) | 3 listed |  |
+| Data Terra | [Data Terra EOSC Node Service Catalogue](https://services.earth-data.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.86 s) | 21 listed |  |
+| EUDAT | [EUDAT Node Service Catalogue](https://portal.eudat.eu/api/services) | Service | 5/5 | Up (HTTP 200 · 0.64 s) | 7 listed |  |
+| GÉANT | [GEANT Service Catalogue](https://geant-node-catalogue.geant.org/services) | Service | 5/5 | Up (HTTP 200 · 0.93 s) | 4 listed |  |
+| EGI | [EGI Service Catalogue](https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services) | Service | 5/5 | Up (HTTP 200 · 1.67 s) | 16 listed |  |
+| EOSC Node Italy | [EOSC Node \| Italy Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services) | Service | 5/5 | Up (HTTP 200 · 0.89 s) | 6 listed |  |
+| PaNOSC | [PaNOSC Service Catalogue](https://pan-training.eu/service-catalogue/api/v3/services) | Service | 5/5 | Up (HTTP 200 · 0.64 s) | 19 listed |  |
+| EOSC Node Scholarly Commons | [EOSC Node \| Scholarly Commons Service Catalogue](https://eosc.scholarlycommons.eu/api/eosc/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.64 s) | 9 listed |  |
+| Life Sciences Connect | [EOSC Node \| Life Sciences Connect Service Catalogue](https://node.eosc-lifesciences-connect.eu/catalogue/services) | Service | 5/5 | Up (HTTP 200 · 0.79 s) | 1 listed |  |
+| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Data Set Catalogue](https://eosc-catalogue.bbmri-eric.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.51 s) |  |  |
+| CERN | [CERN Open Data Portal](https://opendata.cern/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.8 s) |  |  |
+| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 1.11 s) |  |  |
+| EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.82 s) |  |  |
+| Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.84 s) |  |  |
+| PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.82 s) |  |  |
+| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Up · note (HTTP 200 · 1.65 s) |  | Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried |
+| EOSC DTO (D4Science) | [EOSC Node \| EU DTO Zenodo Community](https://zenodo.org/oai2d) | Research product | 6/6 | Up (HTTP 200 · 14.16 s) |  |  |
+| EOSC Node Czechia | [National Metadata Directory](https://nma.du.cesnet.cz/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.33 s) |  |  |
+| EOSC Node Poland | [Most Wiedzy Open Research Data Catalog](https://mostwiedzy.pl/en/oai-pmh) | Research product | 6/6 | Up · note (HTTP 200 · 0.9 s) |  | Identify declares baseURL https://mostwiedzy.pl/en/oai-pmh/, not the endpoint queried |
+| EOSC Node Poland | [RepOD Repository for Open Data](https://repod.icm.edu.pl/oai) | Research product | 6/6 | Up (HTTP 200 · 0.88 s) |  |  |
+| EOSC Node Poland | [ROHub](https://api.rohub.org/api/oai2d/) | Research product | 6/6 | Up · note (HTTP 200 · 0.96 s) |  | Identify declares baseURL https://&lt;arguments.base.Str object at 0x7ff922721bd0&gt;/api/oai2d/, not the endpoint queried |
+| EOSC Node Latvia | [DataverseLV Dataverse OAI Archive](https://dv.dataverse.lv/oai) | Research product | 6/6 | Up (HTTP 200 · 0.79 s) |  |  |
 
 ## Services by scientific domain
 
-A service with several domains is counted under each of them. The contact is
-the helpdesk page, else the helpdesk email, else the first public contact.
+A service with several domains is counted under each of them. The service URL
+is the webpage of the record. The helpdesk contact is the record's helpdesk
+page, else its helpdesk email, else its first public contact; when the record
+gives none, the node helpdesk found on the node landing page (NLP).
 
 | Domain | Services | Providing nodes |
 |---|---|---|
@@ -68,220 +70,220 @@ the helpdesk page, else the helpdesk email, else the first public contact.
 <details>
 <summary>Natural sciences: 62 services</summary>
 
-| # | Service | Node | Contact |
-|---|---|---|---|
-| 1 | ACMCC Network Visualisation Tool | Data Terra | none in the record |
-| 2 | ACTRIS-FR Lidar Panel | Data Terra | none in the record |
-| 3 | AERIS/ICARE Co-location and extraction tool | Data Terra | none in the record |
-| 4 | AERIS/ICARE Stations Hub | Data Terra | none in the record |
-| 5 | ALBA synchrotron Data Portal | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 6 | Carbon Data notebooks | EOSC DTO (D4Science) | [bcdc@uib.no](mailto:bcdc@uib.no) |
-| 7 | Carbon-Plankton Dynamics VLab | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 8 | Catalogue AERIS | Data Terra | none in the record |
-| 9 | Catalogue THEIA | Data Terra | none in the record |
-| 10 | Coastal Currents from Observations VLab | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 11 | D4Science Cloud Computing Platform | EOSC Node Italy | [support@d4science.org](mailto:support@d4science.org) |
-| 12 | D4Science Cloud Computing Platform (CCP) | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 13 | D4Science Galaxy | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 14 | D4Science JupyterLab | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 15 | D4Science JupyterLab | EOSC Node Italy | [support@d4science.org](mailto:support@d4science.org) |
-| 16 | D4Science RStudio | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 17 | D4Science RStudio | EOSC Node Italy | [support@d4science.org](mailto:support@d4science.org) |
-| 18 | DAALIA | Data Terra | none in the record |
-| 19 | DAPHNE Public Data Portal | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 20 | DESY Public Data Repository | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 21 | Digital Surface Models from Optical stereoscopic very-high resolution imagery | Data Terra | none in the record |
-| 22 | Ecosystem Workbench Vlab | EOSC DTO (D4Science) | [alexandre.schickele@usys.ethz.ch](mailto:alexandre.schickele@usys.ethz.ch) |
-| 23 | Emissions of atmospheric Compounds and Compilation of Ancillary Data | Data Terra | none in the record |
-| 24 | ESRF data repository | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 25 | ESRF VISA Service | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 26 | Eutrophication Workbench VLab | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 27 | Galaxy Ecology | Data Terra | none in the record |
-| 28 | Galaxy for Earth System Sciences | Data Terra | none in the record |
-| 29 | Genome of Slovakia | EOSC Node Slovakia | [gos@cusp.uniba.sk](mailto:gos@cusp.uniba.sk) |
-| 30 | GEODES | Data Terra | none in the record |
-| 31 | Geodesy Plotter | Data Terra | none in the record |
-| 32 | Global Fisheries Atlas VLab | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 33 | Human Organ Atlas | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 34 | HZDR Data Repository RODARE | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 35 | HZDR Metadata Catalogue SciCat | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 36 | IAGOS Footprint Viewer | Data Terra | none in the record |
-| 37 | Integration of Coastal Oceans Observations along Europe VLab | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 38 | Marine Environmental Indicators (MEI) VLab | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 39 | Materials Cloud Archive | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 40 | MAX IV Metadata Catalogue SciCat | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 41 | MAX IV Open Data Repository | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 42 | MEI Generator | EOSC DTO (D4Science) | [oclab@cmcc.it](mailto:oclab@cmcc.it) |
-| 43 | OceanPatterns notebooks | EOSC DTO (D4Science) | [kevin.balem@ifremer.fr](mailto:kevin.balem@ifremer.fr) |
-| 44 | OceanRegimes notebooks | EOSC DTO (D4Science) | [kevin.balem@ifremer.fr](mailto:kevin.balem@ifremer.fr) |
-| 45 | ODATIS Data Catalogue | Data Terra | none in the record |
-| 46 | ODATIS Resource Catalog | Data Terra | none in the record |
-| 47 | Paleontology data portal | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 48 | PaN-Finder | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 49 | PaN-Space | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 50 | PaN-Training | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 51 | PaNOSC Data Portal | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 52 | PETRA III Public Data Repository | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 53 | PSI Data Portal | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 54 | RETROCHANGE Use Cases and Open Services | EOSC Node Slovakia | [helpdesk.eosc@cvtisr.sk](mailto:helpdesk.eosc@cvtisr.sk) |
-| 55 | SEANOE Images: Open Repository of Marine Science Images and Videos | Data Terra | none in the record |
-| 56 | SEANOE: Sea scientific open data publication | Data Terra | none in the record |
-| 57 | Storm Severity Index (SSI) notebook | EOSC DTO (D4Science) | [janwillem.noteboom@knmi.nl](mailto:janwillem.noteboom@knmi.nl) |
-| 58 | TeSSHub4EOSC | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 59 | Volcano Space Observatory | Data Terra | none in the record |
-| 60 | VolcPlume Portal | Data Terra | none in the record |
-| 61 | webODV in Eutrophication-Workbench | EOSC DTO (D4Science) | [sebastian.mieruch@awi.de](mailto:sebastian.mieruch@awi.de) |
-| 62 | webODV in Physics-Workbench | EOSC DTO (D4Science) | [sebastian.mieruch@awi.de](mailto:sebastian.mieruch@awi.de) |
+| # | Service | Node | Service URL | Helpdesk contact |
+|---|---|---|---|---|
+| 1 | ACMCC Network Visualisation Tool | Data Terra | <https://dataviz.icare.univ-lille.fr/acsm_dataviz> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 2 | ACTRIS-FR Lidar Panel | Data Terra | <https://dataviz.icare.univ-lille.fr/lidar_panel/> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 3 | AERIS/ICARE Co-location and extraction tool | Data Terra | <https://dataviz.icare.univ-lille.fr/colocation/> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 4 | AERIS/ICARE Stations Hub | Data Terra | <https://dataviz.icare.univ-lille.fr/stations-hub> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 5 | ALBA synchrotron Data Portal | PaNOSC | <https://data.cells.es/> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 6 | Carbon Data notebooks | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/marineenvironmentalindicators> | [bcdc@uib.no](mailto:bcdc@uib.no) |
+| 7 | Carbon-Plankton Dynamics VLab | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/carbonplanktondynamics> | [support@d4science.org](mailto:support@d4science.org) |
+| 8 | Catalogue AERIS | Data Terra | <https://www.aeris-data.fr/catalogue/> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 9 | Catalogue THEIA | Data Terra | <https://catalogue.theia.data-terra.org/> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 10 | Coastal Currents from Observations VLab | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/coastalcurrentsfromobservations> | [support@d4science.org](mailto:support@d4science.org) |
+| 11 | D4Science Cloud Computing Platform | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/cloud-computing-platform> | [support@d4science.org](mailto:support@d4science.org) |
+| 12 | D4Science Cloud Computing Platform (CCP) | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/cloud-computing-platform> | [support@d4science.org](mailto:support@d4science.org) |
+| 13 | D4Science Galaxy | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eoscnodeeudto-lab> | [support@d4science.org](mailto:support@d4science.org) |
+| 14 | D4Science JupyterLab | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/jupyterlab> | [support@d4science.org](mailto:support@d4science.org) |
+| 15 | D4Science JupyterLab | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/jupyterlab> | [support@d4science.org](mailto:support@d4science.org) |
+| 16 | D4Science RStudio | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/rstudio> | [support@d4science.org](mailto:support@d4science.org) |
+| 17 | D4Science RStudio | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/rstudio> | [support@d4science.org](mailto:support@d4science.org) |
+| 18 | DAALIA | Data Terra | <https://ap.icare.univ-lille.fr/daalia/> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 19 | DAPHNE Public Data Portal | PaNOSC | <https://public-data.desy.de/> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 20 | DESY Public Data Repository | PaNOSC | <https://public-doi.desy.de/> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 21 | Digital Surface Models from Optical stereoscopic very-high resolution imagery | Data Terra | <https://en.poleterresolide.fr/on-demand-processing/#/mns> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 22 | Ecosystem Workbench Vlab | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/ecosystem-workbench> | [alexandre.schickele@usys.ethz.ch](mailto:alexandre.schickele@usys.ethz.ch) |
+| 23 | Emissions of atmospheric Compounds and Compilation of Ancillary Data | Data Terra | <https://eccad.sedoo.fr/#/catalogue> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 24 | ESRF data repository | PaNOSC | <https://data.esrf.fr> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 25 | ESRF VISA Service | PaNOSC | <https://visa.esrf.fr> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 26 | Eutrophication Workbench VLab | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eutrophication-workbench> | [support@d4science.org](mailto:support@d4science.org) |
+| 27 | Galaxy Ecology | Data Terra | <https://ecology.usegalaxy.eu/> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 28 | Galaxy for Earth System Sciences | Data Terra | <https://earth-system.usegalaxy.eu/> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 29 | Genome of Slovakia | EOSC Node Slovakia | <https://gos.cusp.uniba.sk/> | [gos@cusp.uniba.sk](mailto:gos@cusp.uniba.sk) |
+| 30 | GEODES | Data Terra | <https://geodes-portal.cnes.fr> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 31 | Geodesy Plotter | Data Terra | <https://www.poleterresolide.fr/geodesy-plotter> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 32 | Global Fisheries Atlas VLab | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/globalfisheriesatlas> | [support@d4science.org](mailto:support@d4science.org) |
+| 33 | Human Organ Atlas | PaNOSC | <https://human-organ-atlas.esrf.fr/> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 34 | HZDR Data Repository RODARE | PaNOSC | <https://rodare.hzdr.de> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 35 | HZDR Metadata Catalogue SciCat | PaNOSC | <https://scicat.hzdr.de> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 36 | IAGOS Footprint Viewer | Data Terra | <http://iagos.aeris-data.fr/atmo-access-iagos-footprints-service-user-guide/> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 37 | Integration of Coastal Oceans Observations along Europe VLab | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/icooe> | [support@d4science.org](mailto:support@d4science.org) |
+| 38 | Marine Environmental Indicators (MEI) VLab | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/marineenvironmentalindicators> | [support@d4science.org](mailto:support@d4science.org) |
+| 39 | Materials Cloud Archive | PaNOSC | <https://archive.materialscloud.org/> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 40 | MAX IV Metadata Catalogue SciCat | PaNOSC | <https://scicat.maxiv.lu.se> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 41 | MAX IV Open Data Repository | PaNOSC | <https://doi.maxiv.lu.se> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 42 | MEI Generator | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/marineenvironmentalindicators> | [oclab@cmcc.it](mailto:oclab@cmcc.it) |
+| 43 | OceanPatterns notebooks | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/marineenvironmentalindicators/> | [kevin.balem@ifremer.fr](mailto:kevin.balem@ifremer.fr) |
+| 44 | OceanRegimes notebooks | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/marineenvironmentalindicators/> | [kevin.balem@ifremer.fr](mailto:kevin.balem@ifremer.fr) |
+| 45 | ODATIS Data Catalogue | Data Terra | <https://www.odatis-ocean.fr/en/data-and-services/data-access/direct-access-to-the-data-catalogue#/search?from=1&to=30> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 46 | ODATIS Resource Catalog | Data Terra | <https://www.odatis-ocean.fr/en/donnees-et-services/acces-aux-donnees/catalogue-de-ressources#/search?from=1&to=30> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 47 | Paleontology data portal | PaNOSC | <https://paleo.esrf.fr> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 48 | PaN-Finder | PaNOSC | <https://pan-finder.panosc.ess.eu> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 49 | PaN-Space | PaNOSC | <https://pan-space.hzdr.de> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 50 | PaN-Training | PaNOSC | <https://pan-training.eu> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 51 | PaNOSC Data Portal | PaNOSC | <https://data.panosc.eu> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 52 | PETRA III Public Data Repository | PaNOSC | <https://doi.desy.de/> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 53 | PSI Data Portal | PaNOSC | <https://doi.psi.ch> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 54 | RETROCHANGE Use Cases and Open Services | EOSC Node Slovakia | <https://eosc.sk/servicegate/retrochange/> | [helpdesk.eosc@cvtisr.sk](mailto:helpdesk.eosc@cvtisr.sk) |
+| 55 | SEANOE Images: Open Repository of Marine Science Images and Videos | Data Terra | <https://images.seanoe.org/> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 56 | SEANOE: Sea scientific open data publication | Data Terra | <https://www.seanoe.org/> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 57 | Storm Severity Index (SSI) notebook | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/marineenvironmentalindicators> | [janwillem.noteboom@knmi.nl](mailto:janwillem.noteboom@knmi.nl) |
+| 58 | TeSSHub4EOSC | PaNOSC | <https://tesshub4eosc.hzdr.de/> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 59 | Volcano Space Observatory | Data Terra | <https://vso.icare.univ-lille.fr/> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 60 | VolcPlume Portal | Data Terra | <https://volcplume.aeris-data.fr> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 61 | webODV in Eutrophication-Workbench | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eutrophication-workbench> | [sebastian.mieruch@awi.de](mailto:sebastian.mieruch@awi.de) |
+| 62 | webODV in Physics-Workbench | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/physics-workbench/> | [sebastian.mieruch@awi.de](mailto:sebastian.mieruch@awi.de) |
 
 </details>
 
 <details>
 <summary>Generic: 50 services</summary>
 
-| # | Service | Node | Contact |
-|---|---|---|---|
-| 1 | AAI & SSO Earth-Data | Data Terra | none in the record |
-| 2 | AquaINFRA Data Discovery and Access Service | EOSC Finland | [info@geoportti.fi](mailto:info@geoportti.fi) |
-| 3 | Argos | EOSC Node Scholarly Commons | [https://argos.openaire.eu/portal/support.html](https://argos.openaire.eu/portal/support.html) |
-| 4 | B2ACCESS | EUDAT | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
-| 5 | B2DROP | EUDAT | [support@eudat.eu](mailto:support@eudat.eu) |
-| 6 | B2FIND | EUDAT | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
-| 7 | B2HANDLE | EUDAT | [support@eudat.eu](mailto:support@eudat.eu) |
-| 8 | B2SAFE | EUDAT | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
-| 9 | B2SHARE | EUDAT | [support@eudat.eu](mailto:support@eudat.eu) |
-| 10 | Check-in | EGI | none in the record |
-| 11 | Cloud Compute | EGI | [cloud-compute-support@mailman.egi.eu](mailto:cloud-compute-support@mailman.egi.eu) |
-| 12 | Cloud Container Compute | EGI | none in the record |
-| 13 | D4Science Cloud Computing Platform | EOSC Node Italy | [support@d4science.org](mailto:support@d4science.org) |
-| 14 | D4Science Workspace | EOSC Node Italy | [support@d4science.org](mailto:support@d4science.org) |
-| 15 | Data Transfer | EGI | none in the record |
-| 16 | DataCite | EUDAT | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
-| 17 | DataHub | EGI | none in the record |
-| 18 | eduVPN | GÉANT | [help@geant.org](mailto:help@geant.org) |
-| 19 | Fairdata Services | EOSC Finland | [servicedesk@csc.fi](mailto:servicedesk@csc.fi) |
-| 20 | File format validation service | EOSC Finland | [pas-support@csc.fi](mailto:pas-support@csc.fi) |
-| 21 | Finto - Finnish Ontology and Vocabulary Service | EOSC Finland | [finto-posti@helsinki.fi](mailto:finto-posti@helsinki.fi) |
-| 22 | FitSM Training | EGI | none in the record |
-| 23 | Galaxy Europe | Life Sciences Connect | none in the record |
-| 24 | GEODES | Data Terra | none in the record |
-| 25 | GÉANT Data Transfer Node (DTN) Testing Facility | GÉANT | [https://network.geant.org/contact-the-dtn-tf-team/](https://network.geant.org/contact-the-dtn-tf-team/) |
-| 26 | GÉANT security training | GÉANT | [https://geant.org/contact/](https://geant.org/contact/) |
-| 27 | High-Throughput Compute | EGI | none in the record |
-| 28 | Infrastructure Manager | EGI | none in the record |
-| 29 | IRIS AperTO | EOSC Node Italy | [catalogo-ricerca@unito.it](mailto:catalogo-ricerca@unito.it) |
-| 30 | IRIS CNR | EOSC Node Italy | [prodotti.ricerca@cnr.it](mailto:prodotti.ricerca@cnr.it) |
-| 31 | ISO 27001 Training | EGI | none in the record |
-| 32 | NOMAD Central Platform | EOSC Finland | [support@nomad-lab.eu](mailto:support@nomad-lab.eu) |
-| 33 | Notebooks | EGI | none in the record |
-| 34 | Online Storage | EGI | none in the record |
-| 35 | OpenAIRE CONNECT | EOSC Node Scholarly Commons | [https://connect.openaire.eu/support/helpdesk.html](https://connect.openaire.eu/support/helpdesk.html) |
-| 36 | OpenAIRE Graph | EOSC Node Scholarly Commons | [https://graph.openaire.eu/helpdesk](https://graph.openaire.eu/helpdesk) |
-| 37 | OpenAIRE MONITOR | EOSC Node Scholarly Commons | [https://www.openaire.eu/helpdesk](https://www.openaire.eu/helpdesk) |
-| 38 | OpenAIRE PROVIDE | EOSC Node Scholarly Commons | [https://www.openaire.eu/helpdesk](https://www.openaire.eu/helpdesk) |
-| 39 | OpenAIRE UsageCounts | EOSC Node Scholarly Commons | [https://usagecounts.openaire.eu/contact](https://usagecounts.openaire.eu/contact) |
-| 40 | OpenPlato | EOSC Node Scholarly Commons | [helpdesk@openaire.eu](mailto:helpdesk@openaire.eu) |
-| 41 | Paituli | EOSC Finland | [servicedesk@csc.fi](mailto:servicedesk@csc.fi) |
-| 42 | perfSONAR | GÉANT | [https://network.geant.org/contact-the-perfsonar-team/](https://network.geant.org/contact-the-perfsonar-team/) |
-| 43 | Replay | EGI | none in the record |
-| 44 | Research.fi | EOSC Finland | [tiedejatutkimus@csc.fi](mailto:tiedejatutkimus@csc.fi) |
-| 45 | Secret Store | EGI | none in the record |
-| 46 | SK CRIS - Information system for science and research | EOSC Node Slovakia | [skcris.admin@cvtisr.sk](mailto:skcris.admin@cvtisr.sk) |
-| 47 | Software Distribution | EGI | none in the record |
-| 48 | The Language Bank of Finland | EOSC Finland | [kielipankki@csc.fi](mailto:kielipankki@csc.fi) |
-| 49 | Training Infrastructure | EGI | none in the record |
-| 50 | Workload Manager | EGI | none in the record |
+| # | Service | Node | Service URL | Helpdesk contact |
+|---|---|---|---|---|
+| 1 | AAI & SSO Earth-Data | Data Terra | <https://sso.earth-data.fr> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 2 | AquaINFRA Data Discovery and Access Service | EOSC Finland | <https://www.geoportti.fi/aquainfra> | [info@geoportti.fi](mailto:info@geoportti.fi) |
+| 3 | Argos | EOSC Node Scholarly Commons | <https://argos.openaire.eu/portal/> | [https://argos.openaire.eu/portal/support.html](https://argos.openaire.eu/portal/support.html) |
+| 4 | B2ACCESS | EUDAT | <https://b2access.eudat.eu/> | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
+| 5 | B2DROP | EUDAT | <https://b2drop.eudat.eu/> | [support@eudat.eu](mailto:support@eudat.eu) |
+| 6 | B2FIND | EUDAT | <https://b2find.eudat.eu/> | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
+| 7 | B2HANDLE | EUDAT | <https://www.eudat.eu/service-catalogue/b2handle> | [support@eudat.eu](mailto:support@eudat.eu) |
+| 8 | B2SAFE | EUDAT | <https://eudat.eu/service-catalogue/b2safe> | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
+| 9 | B2SHARE | EUDAT | <https://b2share.eudat.eu/> | [support@eudat.eu](mailto:support@eudat.eu) |
+| 10 | Check-in | EGI | <https://www.egi.eu/service/check-in/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 11 | Cloud Compute | EGI | <https://www.egi.eu/service/cloud-compute/> | [cloud-compute-support@mailman.egi.eu](mailto:cloud-compute-support@mailman.egi.eu) |
+| 12 | Cloud Container Compute | EGI | <https://www.egi.eu/service/cloud-container-compute/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 13 | D4Science Cloud Computing Platform | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/cloud-computing-platform> | [support@d4science.org](mailto:support@d4science.org) |
+| 14 | D4Science Workspace | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/workspace> | [support@d4science.org](mailto:support@d4science.org) |
+| 15 | Data Transfer | EGI | <https://www.egi.eu/service/data-transfer/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 16 | DataCite | EUDAT | <https://eudat.eu/service-catalogue/datacite> | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
+| 17 | DataHub | EGI | <https://www.egi.eu/service/datahub/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 18 | eduVPN | GÉANT | <https://www.eduvpn.org/> | [help@geant.org](mailto:help@geant.org) |
+| 19 | Fairdata Services | EOSC Finland | <https://www.fairdata.fi> | [servicedesk@csc.fi](mailto:servicedesk@csc.fi) |
+| 20 | File format validation service | EOSC Finland | <https://validation.digitalpreservation.fi/> | [pas-support@csc.fi](mailto:pas-support@csc.fi) |
+| 21 | Finto - Finnish Ontology and Vocabulary Service | EOSC Finland | <https://finto.fi/en> | [finto-posti@helsinki.fi](mailto:finto-posti@helsinki.fi) |
+| 22 | FitSM Training | EGI | <https://www.egi.eu/service/fitsm-training/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 23 | Galaxy Europe | Life Sciences Connect | <https://catalogue.eosc-lifesciences-connect.eu/platform/galaxy-europe> | [https://eosc-lifesciences-connect.eu/contact-information](https://eosc-lifesciences-connect.eu/contact-information) (node helpdesk, NLP) |
+| 24 | GEODES | Data Terra | <https://geodes-portal.cnes.fr> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 25 | GÉANT Data Transfer Node (DTN) Testing Facility | GÉANT | <https://network.geant.org/dtn/> | [https://network.geant.org/contact-the-dtn-tf-team/](https://network.geant.org/contact-the-dtn-tf-team/) |
+| 26 | GÉANT security training | GÉANT | <https://security.geant.org/training/> | [https://geant.org/contact/](https://geant.org/contact/) |
+| 27 | High-Throughput Compute | EGI | <https://www.egi.eu/service/high-throughput-compute/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 28 | Infrastructure Manager | EGI | <https://www.egi.eu/service/infrastructure-manager/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 29 | IRIS AperTO | EOSC Node Italy | <https://iris.unito.it/> | [catalogo-ricerca@unito.it](mailto:catalogo-ricerca@unito.it) |
+| 30 | IRIS CNR | EOSC Node Italy | <https://iris.cnr.it/> | [prodotti.ricerca@cnr.it](mailto:prodotti.ricerca@cnr.it) |
+| 31 | ISO 27001 Training | EGI | <https://www.egi.eu/service/iso-27001-training/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 32 | NOMAD Central Platform | EOSC Finland | <https://about.nomad-lab.eu/> | [support@nomad-lab.eu](mailto:support@nomad-lab.eu) |
+| 33 | Notebooks | EGI | <https://www.egi.eu/service/notebooks/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 34 | Online Storage | EGI | <https://www.egi.eu/service/online-storage/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 35 | OpenAIRE CONNECT | EOSC Node Scholarly Commons | <https://connect.openaire.eu/> | [https://connect.openaire.eu/support/helpdesk.html](https://connect.openaire.eu/support/helpdesk.html) |
+| 36 | OpenAIRE Graph | EOSC Node Scholarly Commons | <https://graph.openaire.eu> | [https://graph.openaire.eu/helpdesk](https://graph.openaire.eu/helpdesk) |
+| 37 | OpenAIRE MONITOR | EOSC Node Scholarly Commons | <https://monitor.openaire.eu/> | [https://www.openaire.eu/helpdesk](https://www.openaire.eu/helpdesk) |
+| 38 | OpenAIRE PROVIDE | EOSC Node Scholarly Commons | <https://provide.openaire.eu> | [https://www.openaire.eu/helpdesk](https://www.openaire.eu/helpdesk) |
+| 39 | OpenAIRE UsageCounts | EOSC Node Scholarly Commons | <https://usagecounts.openaire.eu/> | [https://usagecounts.openaire.eu/contact](https://usagecounts.openaire.eu/contact) |
+| 40 | OpenPlato | EOSC Node Scholarly Commons | <https://openplato.eu/> | [helpdesk@openaire.eu](mailto:helpdesk@openaire.eu) |
+| 41 | Paituli | EOSC Finland | <https://paituli.csc.fi> | [servicedesk@csc.fi](mailto:servicedesk@csc.fi) |
+| 42 | perfSONAR | GÉANT | <https://network.geant.org/perfsonar/> | [https://network.geant.org/contact-the-perfsonar-team/](https://network.geant.org/contact-the-perfsonar-team/) |
+| 43 | Replay | EGI | <https://www.egi.eu/service/replay> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 44 | Research.fi | EOSC Finland | <https://research.fi/en/> | [tiedejatutkimus@csc.fi](mailto:tiedejatutkimus@csc.fi) |
+| 45 | Secret Store | EGI | <https://www.egi.eu/service/secrets-store/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 46 | SK CRIS - Information system for science and research | EOSC Node Slovakia | <https://www.skcris.sk/en> | [skcris.admin@cvtisr.sk](mailto:skcris.admin@cvtisr.sk) |
+| 47 | Software Distribution | EGI | <https://www.egi.eu/service/software-distribution/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 48 | The Language Bank of Finland | EOSC Finland | <https://www.kielipankki.fi/language-bank/> | [kielipankki@csc.fi](mailto:kielipankki@csc.fi) |
+| 49 | Training Infrastructure | EGI | <https://www.egi.eu/service/training-infrastructure/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 50 | Workload Manager | EGI | <https://www.egi.eu/service/workload-manager/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
 
 </details>
 
 <details>
 <summary>Engineering and technology: 17 services</summary>
 
-| # | Service | Node | Contact |
-|---|---|---|---|
-| 1 | Beacon - Argo | EOSC DTO (D4Science) | [info@maris.nl](mailto:info@maris.nl) |
-| 2 | Beacon - CMEMS BGC | EOSC DTO (D4Science) | [info@maris.nl](mailto:info@maris.nl) |
-| 3 | Beacon - CORA-PR (Profiles only) | EOSC DTO (D4Science) | [info@maris.nl](mailto:info@maris.nl) |
-| 4 | Beacon - CORA-TS (Timeseries only) | EOSC DTO (D4Science) | [info@maris.nl](mailto:info@maris.nl) |
-| 5 | Beacon - EMODnet Chemistry | EOSC DTO (D4Science) | [info@maris.nl](mailto:info@maris.nl) |
-| 6 | Beacon - Merged Eutrophicaton | EOSC DTO (D4Science) | [info@maris.nl](mailto:info@maris.nl) |
-| 7 | Beacon - Merged Temperature and Salinity | EOSC DTO (D4Science) | [info@maris.nl](mailto:info@maris.nl) |
-| 8 | Beacon - SeaDataNet CDI | EOSC DTO (D4Science) | [info@maris.nl](mailto:info@maris.nl) |
-| 9 | Beacon - World Ocean Database | EOSC DTO (D4Science) | [info@maris.nl](mailto:info@maris.nl) |
-| 10 | D4Science Cloud Computing Platform | EOSC Node Italy | [support@d4science.org](mailto:support@d4science.org) |
-| 11 | D4Science Cloud Computing Platform (CCP) | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 12 | D4Science Galaxy | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 13 | D4Science JupyterLab | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 14 | D4Science JupyterLab | EOSC Node Italy | [support@d4science.org](mailto:support@d4science.org) |
-| 15 | D4Science RStudio | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 16 | D4Science RStudio | EOSC Node Italy | [support@d4science.org](mailto:support@d4science.org) |
-| 17 | D4Science Workspace | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
+| # | Service | Node | Service URL | Helpdesk contact |
+|---|---|---|---|---|
+| 1 | Beacon - Argo | EOSC DTO (D4Science) | <https://beacon-argo.d4science.org/swagger/> | [info@maris.nl](mailto:info@maris.nl) |
+| 2 | Beacon - CMEMS BGC | EOSC DTO (D4Science) | <https://beacon-bgc.d4science.org/swagger/> | [info@maris.nl](mailto:info@maris.nl) |
+| 3 | Beacon - CORA-PR (Profiles only) | EOSC DTO (D4Science) | <https://beacon-cora-pr.d4science.org/swagger/> | [info@maris.nl](mailto:info@maris.nl) |
+| 4 | Beacon - CORA-TS (Timeseries only) | EOSC DTO (D4Science) | <https://beacon-cora-ts.d4science.org/swagger/> | [info@maris.nl](mailto:info@maris.nl) |
+| 5 | Beacon - EMODnet Chemistry | EOSC DTO (D4Science) | <https://beacon-emodnet-chemistry.d4science.org/swagger/> | [info@maris.nl](mailto:info@maris.nl) |
+| 6 | Beacon - Merged Eutrophicaton | EOSC DTO (D4Science) | <https://beacon-wb2-eutrophication.d4science.org/swagger/> | [info@maris.nl](mailto:info@maris.nl) |
+| 7 | Beacon - Merged Temperature and Salinity | EOSC DTO (D4Science) | <https://beacon-wb1-ts.d4science.org/swagger/> | [info@maris.nl](mailto:info@maris.nl) |
+| 8 | Beacon - SeaDataNet CDI | EOSC DTO (D4Science) | <https://beacon-seadatanet.d4science.org/swagger/> | [info@maris.nl](mailto:info@maris.nl) |
+| 9 | Beacon - World Ocean Database | EOSC DTO (D4Science) | <https://beacon-wod.d4science.org/swagger/> | [info@maris.nl](mailto:info@maris.nl) |
+| 10 | D4Science Cloud Computing Platform | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/cloud-computing-platform> | [support@d4science.org](mailto:support@d4science.org) |
+| 11 | D4Science Cloud Computing Platform (CCP) | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/cloud-computing-platform> | [support@d4science.org](mailto:support@d4science.org) |
+| 12 | D4Science Galaxy | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eoscnodeeudto-lab> | [support@d4science.org](mailto:support@d4science.org) |
+| 13 | D4Science JupyterLab | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/jupyterlab> | [support@d4science.org](mailto:support@d4science.org) |
+| 14 | D4Science JupyterLab | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/jupyterlab> | [support@d4science.org](mailto:support@d4science.org) |
+| 15 | D4Science RStudio | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/rstudio> | [support@d4science.org](mailto:support@d4science.org) |
+| 16 | D4Science RStudio | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/rstudio> | [support@d4science.org](mailto:support@d4science.org) |
+| 17 | D4Science Workspace | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/workspace> | [support@d4science.org](mailto:support@d4science.org) |
 
 </details>
 
 <details>
 <summary>Medical and health sciences: 9 services</summary>
 
-| # | Service | Node | Contact |
-|---|---|---|---|
-| 1 | BBMRI-ERIC Directory | BBMRI-ERIC | [directory@helpdesk.bbmri-eric.eu](mailto:directory@helpdesk.bbmri-eric.eu) |
-| 2 | BBMRI-ERIC Finder | BBMRI-ERIC | none in the record |
-| 3 | BBMRI-ERIC Helpdesk | BBMRI-ERIC | [info@helpdesk.bbmri-eric.eu](mailto:info@helpdesk.bbmri-eric.eu) |
-| 4 | BBMRI-ERIC Locator | BBMRI-ERIC | none in the record |
-| 5 | BBMRI-ERIC Monitoring | BBMRI-ERIC | none in the record |
-| 6 | BBMRI-ERIC Negotiator | BBMRI-ERIC | none in the record |
-| 7 | Genome of Slovakia | EOSC Node Slovakia | [gos@cusp.uniba.sk](mailto:gos@cusp.uniba.sk) |
-| 8 | Human Organ Atlas | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
-| 9 | Paleontology data portal | PaNOSC | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| # | Service | Node | Service URL | Helpdesk contact |
+|---|---|---|---|---|
+| 1 | BBMRI-ERIC Directory | BBMRI-ERIC | <https://directory.bbmri-eric.eu/ERIC/directory/#/catalogue> | [directory@helpdesk.bbmri-eric.eu](mailto:directory@helpdesk.bbmri-eric.eu) |
+| 2 | BBMRI-ERIC Finder | BBMRI-ERIC | <https://finder-dev.bbmri-eric.eu/> | [https://dev3.bbmri-eric.eu/bbmri-helpdesk/](https://dev3.bbmri-eric.eu/bbmri-helpdesk/) (node helpdesk, NLP) |
+| 3 | BBMRI-ERIC Helpdesk | BBMRI-ERIC | <https://helpdesk.bbmri-eric.eu/RT> | [info@helpdesk.bbmri-eric.eu](mailto:info@helpdesk.bbmri-eric.eu) |
+| 4 | BBMRI-ERIC Locator | BBMRI-ERIC | <https://locator.bbmri-eric.eu/> | [https://dev3.bbmri-eric.eu/bbmri-helpdesk/](https://dev3.bbmri-eric.eu/bbmri-helpdesk/) (node helpdesk, NLP) |
+| 5 | BBMRI-ERIC Monitoring | BBMRI-ERIC | <https://status.bbmri-eric.eu/> | [https://dev3.bbmri-eric.eu/bbmri-helpdesk/](https://dev3.bbmri-eric.eu/bbmri-helpdesk/) (node helpdesk, NLP) |
+| 6 | BBMRI-ERIC Negotiator | BBMRI-ERIC | <https://negotiator.bbmri-eric.eu/> | [https://dev3.bbmri-eric.eu/bbmri-helpdesk/](https://dev3.bbmri-eric.eu/bbmri-helpdesk/) (node helpdesk, NLP) |
+| 7 | Genome of Slovakia | EOSC Node Slovakia | <https://gos.cusp.uniba.sk/> | [gos@cusp.uniba.sk](mailto:gos@cusp.uniba.sk) |
+| 8 | Human Organ Atlas | PaNOSC | <https://human-organ-atlas.esrf.fr/> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
+| 9 | Paleontology data portal | PaNOSC | <https://paleo.esrf.fr> | [helpdesk@panosc.eu](mailto:helpdesk@panosc.eu) |
 
 </details>
 
 <details>
 <summary>Agricultural sciences: 8 services</summary>
 
-| # | Service | Node | Contact |
-|---|---|---|---|
-| 1 | D4Science Cloud Computing Platform | EOSC Node Italy | [support@d4science.org](mailto:support@d4science.org) |
-| 2 | D4Science Cloud Computing Platform (CCP) | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 3 | D4Science Galaxy | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 4 | D4Science JupyterLab | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 5 | D4Science JupyterLab | EOSC Node Italy | [support@d4science.org](mailto:support@d4science.org) |
-| 6 | D4Science RStudio | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
-| 7 | D4Science RStudio | EOSC Node Italy | [support@d4science.org](mailto:support@d4science.org) |
-| 8 | RETROCHANGE Use Cases and Open Services | EOSC Node Slovakia | [helpdesk.eosc@cvtisr.sk](mailto:helpdesk.eosc@cvtisr.sk) |
+| # | Service | Node | Service URL | Helpdesk contact |
+|---|---|---|---|---|
+| 1 | D4Science Cloud Computing Platform | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/cloud-computing-platform> | [support@d4science.org](mailto:support@d4science.org) |
+| 2 | D4Science Cloud Computing Platform (CCP) | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/cloud-computing-platform> | [support@d4science.org](mailto:support@d4science.org) |
+| 3 | D4Science Galaxy | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eoscnodeeudto-lab> | [support@d4science.org](mailto:support@d4science.org) |
+| 4 | D4Science JupyterLab | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/jupyterlab> | [support@d4science.org](mailto:support@d4science.org) |
+| 5 | D4Science JupyterLab | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/jupyterlab> | [support@d4science.org](mailto:support@d4science.org) |
+| 6 | D4Science RStudio | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eoscnodeeudto-lab/rstudio> | [support@d4science.org](mailto:support@d4science.org) |
+| 7 | D4Science RStudio | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/rstudio> | [support@d4science.org](mailto:support@d4science.org) |
+| 8 | RETROCHANGE Use Cases and Open Services | EOSC Node Slovakia | <https://eosc.sk/servicegate/retrochange/> | [helpdesk.eosc@cvtisr.sk](mailto:helpdesk.eosc@cvtisr.sk) |
 
 </details>
 
 <details>
 <summary>Humanities: 2 services</summary>
 
-| # | Service | Node | Contact |
-|---|---|---|---|
-| 1 | GoTriple | EOSC Node Scholarly Commons | [scholarlycommons@openaire.eu](mailto:scholarlycommons@openaire.eu) |
-| 2 | Hypotheses | EOSC Node Scholarly Commons | [scholarlycommons@openaire.eu](mailto:scholarlycommons@openaire.eu) |
+| # | Service | Node | Service URL | Helpdesk contact |
+|---|---|---|---|---|
+| 1 | GoTriple | EOSC Node Scholarly Commons | <https://www.gotriple.eu/> | [scholarlycommons@openaire.eu](mailto:scholarlycommons@openaire.eu) |
+| 2 | Hypotheses | EOSC Node Scholarly Commons | <https://hypotheses.org/> | [scholarlycommons@openaire.eu](mailto:scholarlycommons@openaire.eu) |
 
 </details>
 
 <details>
 <summary>Social sciences: 2 services</summary>
 
-| # | Service | Node | Contact |
-|---|---|---|---|
-| 1 | GoTriple | EOSC Node Scholarly Commons | [scholarlycommons@openaire.eu](mailto:scholarlycommons@openaire.eu) |
-| 2 | Hypotheses | EOSC Node Scholarly Commons | [scholarlycommons@openaire.eu](mailto:scholarlycommons@openaire.eu) |
+| # | Service | Node | Service URL | Helpdesk contact |
+|---|---|---|---|---|
+| 1 | GoTriple | EOSC Node Scholarly Commons | <https://www.gotriple.eu/> | [scholarlycommons@openaire.eu](mailto:scholarlycommons@openaire.eu) |
+| 2 | Hypotheses | EOSC Node Scholarly Commons | <https://hypotheses.org/> | [scholarlycommons@openaire.eu](mailto:scholarlycommons@openaire.eu) |
 
 </details>
 
 <details>
 <summary>Other: 6 services</summary>
 
-| # | Service | Node | Contact |
-|---|---|---|---|
-| 1 | cw Duplicate detection tool deployed on Eutrophication Workbench | EOSC DTO (D4Science) | [software@pokapok.org](mailto:software@pokapok.org) |
-| 2 | cw Duplicate detection tool deployed on Physics Workbench | EOSC DTO (D4Science) | [software@pokapok.org](mailto:software@pokapok.org) |
-| 3 | FileForge in Eutrophication Workbench CCP | EOSC DTO (D4Science) | [sismer@ifremer.fr](mailto:sismer@ifremer.fr) |
-| 4 | FileForge in Physics Workbench CCP | EOSC DTO (D4Science) | [sismer@ifremer.fr](mailto:sismer@ifremer.fr) |
-| 5 | MinMax Alerts Tool Deployed on Physics Workbench | EOSC DTO (D4Science) | [software@pokapok.org](mailto:software@pokapok.org) |
-| 6 | Physics Workbench Lab | EOSC DTO (D4Science) | [support@d4science.org](mailto:support@d4science.org) |
+| # | Service | Node | Service URL | Helpdesk contact |
+|---|---|---|---|---|
+| 1 | cw Duplicate detection tool deployed on Eutrophication Workbench | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eutrophication-workbench> | [software@pokapok.org](mailto:software@pokapok.org) |
+| 2 | cw Duplicate detection tool deployed on Physics Workbench | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/physics-workbench> | [software@pokapok.org](mailto:software@pokapok.org) |
+| 3 | FileForge in Eutrophication Workbench CCP | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/eutrophication-workbench> | [sismer@ifremer.fr](mailto:sismer@ifremer.fr) |
+| 4 | FileForge in Physics Workbench CCP | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/physics-workbench> | [sismer@ifremer.fr](mailto:sismer@ifremer.fr) |
+| 5 | MinMax Alerts Tool Deployed on Physics Workbench | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/physics-workbench> | [software@pokapok.org](mailto:software@pokapok.org) |
+| 6 | Physics Workbench Lab | EOSC DTO (D4Science) | <https://eosc-dto.d4science.org/web/physics-workbench> | [support@d4science.org](mailto:support@d4science.org) |
 
 </details>
 

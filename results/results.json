@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-13T16:27:00Z",
+  "generated": "2026-12-13T16:36:32Z",
   "version": "0.1.0",
   "tests": {
-    "total": 24,
-    "passed": 24,
+    "total": 25,
+    "passed": 25,
     "failed": 0,
     "skipped": 0,
     "cases": [
@@ -126,11 +126,16 @@
         "name": "test_contacts_and_domains_of_the_services",
         "file": "tests.test_inventory",
         "outcome": "passed"
+      },
+      {
+        "name": "test_helpdesk_falls_back_on_the_node_landing_page",
+        "file": "tests.test_inventory",
+        "outcome": "passed"
       }
     ]
   },
-  "commit": "17118aab55be7e97f8228d093b7d933bf151a8f6",
-  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/49134025748",
+  "commit": "cf6f75b08949ee210c565370b4c8edadacd8cdd0",
+  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/49135024748",
   "catalogues": [
     {
       "id": "bbmri-eric-services",
@@ -180,7 +185,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/services",
         "http_status": 200,
-        "seconds": 1.35,
+        "seconds": 0.71,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -195,7 +200,7 @@
         "listed": 6,
         "complete": true,
         "requests": 1,
-        "seconds": 0.17,
+        "seconds": 0.18,
         "notes": [],
         "services": [
           {
@@ -289,6 +294,16 @@
             "contact": null
           }
         ]
+      },
+      "node_helpdesk": {
+        "node": "bbmri-eric",
+        "name": "BBMRI-ERIC",
+        "landing_page": "https://dev3.bbmri-eric.eu/eosc-node-bbmri-eric/",
+        "verdict": "PASS",
+        "url": "https://dev3.bbmri-eric.eu/bbmri-helpdesk/",
+        "kind": "helpdesk page",
+        "link_text": "Helpdesk",
+        "run": "2026-12-10T17:41:58+00:00"
       }
     },
     {
@@ -339,7 +354,7 @@
       "probe": {
         "url": "https://data.eosc.fi/v1/services",
         "http_status": 200,
-        "seconds": 1.25,
+        "seconds": 1.35,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -354,7 +369,7 @@
         "listed": 8,
         "complete": true,
         "requests": 1,
-        "seconds": 0.19,
+        "seconds": 0.23,
         "notes": [],
         "services": [
           {
@@ -504,6 +519,16 @@
             }
           }
         ]
+      },
+      "node_helpdesk": {
+        "node": "eosc-fi",
+        "name": "EOSC Finland",
+        "landing_page": "https://eosc.fi/",
+        "verdict": "PASS",
+        "url": "https://research.csc.fi/support",
+        "kind": "helpdesk page",
+        "link_text": "Service Desk",
+        "run": "2026-12-10T17:41:58+00:00"
       }
     },
     {
@@ -554,7 +579,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services",
         "http_status": 200,
-        "seconds": 1.85,
+        "seconds": 1.7,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1161,6 +1186,16 @@
             }
           }
         ]
+      },
+      "node_helpdesk": {
+        "node": "eosc-dto",
+        "name": "EOSC DTO (D4Science)",
+        "landing_page": "https://eosc-dto.d4science.org/",
+        "verdict": "PASS",
+        "url": "https://support.d4science.org/projects/eosc-node-eu-dto-support/issues/new?issue%5Bassigned_to_id%5D=24684",
+        "kind": "helpdesk page",
+        "link_text": "Open a Node helpdesk request",
+        "run": "2026-12-10T17:41:58+00:00"
       }
     },
     {
@@ -1211,7 +1246,7 @@
       "probe": {
         "url": "https://sc.eosc.sk/api/v1/services",
         "http_status": 200,
-        "seconds": 0.72,
+        "seconds": 0.8,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1226,7 +1261,7 @@
         "listed": 3,
         "complete": true,
         "requests": 1,
-        "seconds": 0.16,
+        "seconds": 0.19,
         "notes": [],
         "services": [
           {
@@ -1286,6 +1321,16 @@
             }
           }
         ]
+      },
+      "node_helpdesk": {
+        "node": "eosc-sk",
+        "name": "EOSC Node Slovakia",
+        "landing_page": "https://eosc.sk/",
+        "verdict": "PASS",
+        "url": "https://hd.eosc.sk",
+        "kind": "helpdesk page",
+        "link_text": "Open helpdesk",
+        "run": "2026-12-10T17:41:58+00:00"
       }
     },
     {
@@ -1336,7 +1381,7 @@
       "probe": {
         "url": "https://services.earth-data.eu/services",
         "http_status": 200,
-        "seconds": 0.63,
+        "seconds": 0.86,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1351,7 +1396,7 @@
         "listed": 21,
         "complete": true,
         "requests": 2,
-        "seconds": 0.31,
+        "seconds": 0.36,
         "notes": [],
         "services": [
           {
@@ -1657,6 +1702,16 @@
             "contact": null
           }
         ]
+      },
+      "node_helpdesk": {
+        "node": "data-terra",
+        "name": "Data Terra",
+        "landing_page": "https://www.earth-data.eu/",
+        "verdict": "PASS",
+        "url": "mailto:helpdesk@earth-data.eu",
+        "kind": "helpdesk email",
+        "link_text": "helpdesk@earth-data.eu",
+        "run": "2026-12-10T17:41:58+00:00"
       }
     },
     {
@@ -1707,7 +1762,7 @@
       "probe": {
         "url": "https://portal.eudat.eu/api/services",
         "http_status": 200,
-        "seconds": 0.63,
+        "seconds": 0.64,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1722,7 +1777,7 @@
         "listed": 7,
         "complete": true,
         "requests": 1,
-        "seconds": 0.16,
+        "seconds": 0.14,
         "notes": [],
         "services": [
           {
@@ -1849,6 +1904,16 @@
             }
           }
         ]
+      },
+      "node_helpdesk": {
+        "node": "eudat",
+        "name": "EUDAT",
+        "landing_page": "https://portal.eudat.eu/",
+        "verdict": "PASS",
+        "url": "https://portal.eudat.eu/helpdesk",
+        "kind": "helpdesk page",
+        "link_text": "Open a request",
+        "run": "2026-12-10T17:41:58+00:00"
       }
     },
     {
@@ -1899,7 +1964,7 @@
       "probe": {
         "url": "https://geant-node-catalogue.geant.org/services",
         "http_status": 200,
-        "seconds": 0.76,
+        "seconds": 0.93,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1914,7 +1979,7 @@
         "listed": 4,
         "complete": true,
         "requests": 1,
-        "seconds": 0.15,
+        "seconds": 0.17,
         "notes": [],
         "services": [
           {
@@ -1986,6 +2051,16 @@
             }
           }
         ]
+      },
+      "node_helpdesk": {
+        "node": "geant",
+        "name": "GÉANT",
+        "landing_page": "https://geant.org/geant-eosc-node/",
+        "verdict": "FIREWALL",
+        "url": null,
+        "kind": null,
+        "link_text": null,
+        "run": "2026-12-10T17:41:58+00:00"
       }
     },
     {
@@ -2036,7 +2111,7 @@
       "probe": {
         "url": "https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services",
         "http_status": 200,
-        "seconds": 1.68,
+        "seconds": 1.67,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2282,6 +2357,16 @@
             "contact": null
           }
         ]
+      },
+      "node_helpdesk": {
+        "node": "egi",
+        "name": "EGI",
+        "landing_page": "https://www.egi.eu/egi-node",
+        "verdict": "PASS",
+        "url": "mailto:helpdesk@ggus.org",
+        "kind": "helpdesk email",
+        "link_text": "EGI EOSC Node Helpdesk",
+        "run": "2026-12-10T17:41:58+00:00"
       }
     },
     {
@@ -2332,7 +2417,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services",
         "http_status": 200,
-        "seconds": 1.3,
+        "seconds": 0.89,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2347,7 +2432,7 @@
         "listed": 6,
         "complete": true,
         "requests": 1,
-        "seconds": 0.45,
+        "seconds": 0.46,
         "notes": [],
         "services": [
           {
@@ -2460,6 +2545,16 @@
             }
           }
         ]
+      },
+      "node_helpdesk": {
+        "node": "eosc-it",
+        "name": "EOSC Node Italy",
+        "landing_page": "https://eosc.it/",
+        "verdict": "PASS",
+        "url": "https://support.d4science.org/projects/eoscnode-it-support/issues/new?issue%5Bassigned_to_id%5D=24703",
+        "kind": "helpdesk page",
+        "link_text": "Open the support portal",
+        "run": "2026-12-10T17:41:58+00:00"
       }
     },
     {
@@ -2510,7 +2605,7 @@
       "probe": {
         "url": "https://pan-training.eu/service-catalogue/api/v3/services",
         "http_status": 200,
-        "seconds": 1.01,
+        "seconds": 0.64,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2525,7 +2620,7 @@
         "listed": 19,
         "complete": true,
         "requests": 2,
-        "seconds": 0.37,
+        "seconds": 0.4,
         "notes": [],
         "services": [
           {
@@ -2874,6 +2969,16 @@
             }
           }
         ]
+      },
+      "node_helpdesk": {
+        "node": "panosc",
+        "name": "PaNOSC",
+        "landing_page": "https://panosc.eu/panosc-eosc-node",
+        "verdict": "PASS",
+        "url": "mailto:panosc-helpdesk@scc.kit.edu",
+        "kind": "helpdesk email",
+        "link_text": "Create PaNOSC Helpdesk ticket",
+        "run": "2026-12-10T17:41:58+00:00"
       }
     },
     {
@@ -2924,7 +3029,7 @@
       "probe": {
         "url": "https://eosc.scholarlycommons.eu/api/eosc/v1/services",
         "http_status": 200,
-        "seconds": 0.65,
+        "seconds": 0.64,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2939,7 +3044,7 @@
         "listed": 9,
         "complete": true,
         "requests": 1,
-        "seconds": 0.21,
+        "seconds": 0.22,
         "notes": [],
         "services": [
           {
@@ -3099,6 +3204,16 @@
             }
           }
         ]
+      },
+      "node_helpdesk": {
+        "node": "scholarly-commons",
+        "name": "Scholarly Commons",
+        "landing_page": "https://eosc.scholarlycommons.eu/home",
+        "verdict": "MANUAL_REVIEW",
+        "url": "https://eosc.scholarlycommons.eu/contact",
+        "kind": "contact page",
+        "link_text": "Contact the Node team",
+        "run": "2026-12-10T17:41:58+00:00"
       }
     },
     {
@@ -3149,7 +3264,7 @@
       "probe": {
         "url": "https://node.eosc-lifesciences-connect.eu/catalogue/services",
         "http_status": 200,
-        "seconds": 0.82,
+        "seconds": 0.79,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -3164,7 +3279,7 @@
         "listed": 1,
         "complete": true,
         "requests": 1,
-        "seconds": 0.18,
+        "seconds": 0.21,
         "notes": [],
         "services": [
           {
@@ -3182,6 +3297,16 @@
             "contact": null
           }
         ]
+      },
+      "node_helpdesk": {
+        "node": "life-sciences-connect",
+        "name": "Life Sciences Connect",
+        "landing_page": "https://eosc-lifesciences-connect.eu/home",
+        "verdict": "PASS",
+        "url": "https://eosc-lifesciences-connect.eu/contact-information",
+        "kind": "contact page",
+        "link_text": "CONTACT US",
+        "run": "2026-12-10T17:41:58+00:00"
       }
     },
     {
@@ -3240,7 +3365,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.68,
+        "seconds": 0.51,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3252,7 +3377,17 @@
         },
         "observations": []
       },
-      "inventory": null
+      "inventory": null,
+      "node_helpdesk": {
+        "node": "bbmri-eric",
+        "name": "BBMRI-ERIC",
+        "landing_page": "https://dev3.bbmri-eric.eu/eosc-node-bbmri-eric/",
+        "verdict": "PASS",
+        "url": "https://dev3.bbmri-eric.eu/bbmri-helpdesk/",
+        "kind": "helpdesk page",
+        "link_text": "Helpdesk",
+        "run": "2026-12-10T17:41:58+00:00"
+      }
     },
     {
       "id": "cern-opendata-oai",
@@ -3308,7 +3443,7 @@
       "probe": {
         "url": "https://opendata.cern/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.98,
+        "seconds": 0.8,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3320,7 +3455,17 @@
         },
         "observations": []
       },
-      "inventory": null
+      "inventory": null,
+      "node_helpdesk": {
+        "node": "cern",
+        "name": "CERN",
+        "landing_page": "https://eosc.cern/",
+        "verdict": "PASS",
+        "url": "https://eosc.cern/contact",
+        "kind": "contact page",
+        "link_text": "Contact",
+        "run": "2026-12-10T17:41:58+00:00"
+      }
     },
     {
       "id": "eosc-it-cnr-iris-oai",
@@ -3376,7 +3521,7 @@
       "probe": {
         "url": "https://iris.cnr.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 0.75,
+        "seconds": 1.11,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3388,7 +3533,17 @@
         },
         "observations": []
       },
-      "inventory": null
+      "inventory": null,
+      "node_helpdesk": {
+        "node": "eosc-it",
+        "name": "EOSC Node Italy",
+        "landing_page": "https://eosc.it/",
+        "verdict": "PASS",
+        "url": "https://support.d4science.org/projects/eoscnode-it-support/issues/new?issue%5Bassigned_to_id%5D=24703",
+        "kind": "helpdesk page",
+        "link_text": "Open the support portal",
+        "run": "2026-12-10T17:41:58+00:00"
+      }
     },
     {
       "id": "eosc-it-unito-iris-oai",
@@ -3444,7 +3599,7 @@
       "probe": {
         "url": "https://iris.unito.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 0.72,
+        "seconds": 0.82,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3456,7 +3611,17 @@
         },
         "observations": []
       },
-      "inventory": null
+      "inventory": null,
+      "node_helpdesk": {
+        "node": "eosc-it",
+        "name": "EOSC Node Italy",
+        "landing_page": "https://eosc.it/",
+        "verdict": "PASS",
+        "url": "https://support.d4science.org/projects/eoscnode-it-support/issues/new?issue%5Bassigned_to_id%5D=24703",
+        "kind": "helpdesk page",
+        "link_text": "Open the support portal",
+        "run": "2026-12-10T17:41:58+00:00"
+      }
     },
     {
       "id": "data-terra-oai",
@@ -3514,7 +3679,7 @@
       "probe": {
         "url": "https://resources.earth-data.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.63,
+        "seconds": 0.84,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3526,7 +3691,17 @@
         },
         "observations": []
       },
-      "inventory": null
+      "inventory": null,
+      "node_helpdesk": {
+        "node": "data-terra",
+        "name": "Data Terra",
+        "landing_page": "https://www.earth-data.eu/",
+        "verdict": "PASS",
+        "url": "mailto:helpdesk@earth-data.eu",
+        "kind": "helpdesk email",
+        "link_text": "helpdesk@earth-data.eu",
+        "run": "2026-12-10T17:41:58+00:00"
+      }
     },
     {
       "id": "panosc-rodare-oai",
@@ -3582,7 +3757,7 @@
       "probe": {
         "url": "https://rodare.hzdr.de/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.79,
+        "seconds": 0.82,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3594,7 +3769,17 @@
         },
         "observations": []
       },
-      "inventory": null
+      "inventory": null,
+      "node_helpdesk": {
+        "node": "panosc",
+        "name": "PaNOSC",
+        "landing_page": "https://panosc.eu/panosc-eosc-node",
+        "verdict": "PASS",
+        "url": "mailto:panosc-helpdesk@scc.kit.edu",
+        "kind": "helpdesk email",
+        "link_text": "Create PaNOSC Helpdesk ticket",
+        "run": "2026-12-10T17:41:58+00:00"
+      }
     },
     {
       "id": "eudat-b2find-oai",
@@ -3652,7 +3837,7 @@
       "probe": {
         "url": "https://b2find.eudat.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 1.62,
+        "seconds": 1.65,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3666,7 +3851,17 @@
           "Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried"
         ]
       },
-      "inventory": null
+      "inventory": null,
+      "node_helpdesk": {
+        "node": "eudat",
+        "name": "EUDAT",
+        "landing_page": "https://portal.eudat.eu/",
+        "verdict": "PASS",
+        "url": "https://portal.eudat.eu/helpdesk",
+        "kind": "helpdesk page",
+        "link_text": "Open a request",
+        "run": "2026-12-10T17:41:58+00:00"
+      }
     },
     {
       "id": "eosc-dto-zenodo-oai",
@@ -3722,7 +3917,7 @@
       "probe": {
         "url": "https://zenodo.org/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.53,
+        "seconds": 14.16,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3734,7 +3929,17 @@
         },
         "observations": []
       },
-      "inventory": null
+      "inventory": null,
+      "node_helpdesk": {
+        "node": "eosc-dto",
+        "name": "EOSC DTO (D4Science)",
+        "landing_page": "https://eosc-dto.d4science.org/",
+        "verdict": "PASS",
+        "url": "https://support.d4science.org/projects/eosc-node-eu-dto-support/issues/new?issue%5Bassigned_to_id%5D=24684",
+        "kind": "helpdesk page",
+        "link_text": "Open a Node helpdesk request",
+        "run": "2026-12-10T17:41:58+00:00"
+      }
     },
     {
       "id": "eosc-cz-nmd-oai",
@@ -3792,7 +3997,7 @@
       "probe": {
         "url": "https://test1.nma.du.cesnet.cz/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 1.89,
+        "seconds": 1.33,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3804,7 +4009,17 @@
         },
         "observations": []
       },
-      "inventory": null
+      "inventory": null,
+      "node_helpdesk": {
+        "node": "eosc-cz",
+        "name": "EOSC Node Czechia",
+        "landing_page": "https://www.eosc.cz/en/about-eosc-cz/eosc-node-czechia",
+        "verdict": "PASS",
+        "url": "mailto:support@eosc.cz",
+        "kind": "helpdesk email",
+        "link_text": "support@eosc.cz",
+        "run": "2026-12-10T17:41:58+00:00"
+      }
     },
     {
       "id": "eosc-pl-mostwiedzy-oai",
@@ -3860,7 +4075,7 @@
       "probe": {
         "url": "https://mostwiedzy.pl/en/oai-pmh?verb=Identify",
         "http_status": 200,
-        "seconds": 1.17,
+        "seconds": 0.9,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3874,7 +4089,17 @@
           "Identify declares baseURL https://mostwiedzy.pl/en/oai-pmh/, not the endpoint queried"
         ]
       },
-      "inventory": null
+      "inventory": null,
+      "node_helpdesk": {
+        "node": "eosc-pl",
+        "name": "EOSC Node Poland",
+        "landing_page": "https://eosc.pl/",
+        "verdict": "PASS",
+        "url": "mailto:contact@eosc.pl",
+        "kind": "helpdesk email",
+        "link_text": "contact@eosc.pl",
+        "run": "2026-12-10T17:41:58+00:00"
+      }
     },
     {
       "id": "eosc-pl-repod-oai",
@@ -3930,7 +4155,7 @@
       "probe": {
         "url": "https://repod.icm.edu.pl/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 1.33,
+        "seconds": 0.88,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3942,7 +4167,17 @@
         },
         "observations": []
       },
-      "inventory": null
+      "inventory": null,
+      "node_helpdesk": {
+        "node": "eosc-pl",
+        "name": "EOSC Node Poland",
+        "landing_page": "https://eosc.pl/",
+        "verdict": "PASS",
+        "url": "mailto:contact@eosc.pl",
+        "kind": "helpdesk email",
+        "link_text": "contact@eosc.pl",
+        "run": "2026-12-10T17:41:58+00:00"
+      }
     },
     {
       "id": "eosc-pl-rohub-oai",
@@ -3998,7 +4233,7 @@
       "probe": {
         "url": "https://api.rohub.org/api/oai2d/?verb=Identify",
         "http_status": 200,
-        "seconds": 1.17,
+        "seconds": 0.96,
         "content_type": "application/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4012,7 +4247,17 @@
           "Identify declares baseURL https://<arguments.base.Str object at 0x7ff922721bd0>/api/oai2d/, not the endpoint queried"
         ]
       },
-      "inventory": null
+      "inventory": null,
+      "node_helpdesk": {
+        "node": "eosc-pl",
+        "name": "EOSC Node Poland",
+        "landing_page": "https://eosc.pl/",
+        "verdict": "PASS",
+        "url": "mailto:contact@eosc.pl",
+        "kind": "helpdesk email",
+        "link_text": "contact@eosc.pl",
+        "run": "2026-12-10T17:41:58+00:00"
+      }
     },
     {
       "id": "eosc-lv-dataverse-oai",
@@ -4068,7 +4313,7 @@
       "probe": {
         "url": "https://dv.dataverse.lv/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.84,
+        "seconds": 0.79,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4080,7 +4325,17 @@
         },
         "observations": []
       },
-      "inventory": null
+      "inventory": null,
+      "node_helpdesk": {
+        "node": "eosc-lv",
+        "name": "EOSC Node Latvia",
+        "landing_page": "https://eosc.lv/en/",
+        "verdict": "FIREWALL",
+        "url": null,
+        "kind": null,
+        "link_text": null,
+        "run": "2026-12-10T17:41:58+00:00"
+      }
     }
   ]
 }
