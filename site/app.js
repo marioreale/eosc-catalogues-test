@@ -168,18 +168,14 @@
     </tr>`).join('');
   }
 
-  function openRepos(row, opener) {
-    const r = row.repositories;
-    $('#rp-n').textContent = `${row.node_name} · Research Product Catalogue`;
-    $('#rp-title').textContent = `${r.count} ${r.count === 1 ? 'unique repository' : 'unique repositories'} · ${row.name}`;
-    $('#rp-endpoint').textContent = row.display_endpoint || row.endpoint;
-    let meta = `How found: ${REPO_METHOD[r.method] || r.method}. `;
-    if (r.method === 'self') meta += 'Named by the catalogue\'s Identify answer (repositoryName); no further request.';
-    else meta += `${r.records_read != null ? `${r.records_read.toLocaleString('en')} records read` : ''}${r.records_declared != null ? ` of ${r.records_declared.toLocaleString('en')} declared` : ''} in ${plural(r.requests, 'request')} (${r.seconds}s)${r.complete ? '' : ', partial'}. Sorted by number of records.`;
-    $('#rp-meta').textContent = meta;
-    $('#rp-notes').innerHTML = r.notes.map((n) => `<li>${esc(n)}</li>`).join('');
-    $('#rp-notes').hidden = !r.notes.length;
-    $('#rp-tbody').innerHTML = repoRows(r.repositories);
+  function fillRepoDialog(v, opener) {
+    $('#rp-n').textContent = v.n;
+    $('#rp-title').textContent = v.title;
+    $('#rp-endpoint').textContent = v.endpoint;
+    $('#rp-meta').textContent = v.meta;
+    $('#rp-notes').innerHTML = v.notes.map((x) => `<li>${esc(x)}</li>`).join('');
+    $('#rp-notes').hidden = !v.notes.length;
+    $('#rp-tbody').innerHTML = repoRows(v.rows);
     $('#rp-filter').value = '';
     $('#rp-count').textContent = '';
     const dlg = $('#repo-dialog');
@@ -187,11 +183,58 @@
     dlg.showModal();
     $('#rp-body').scrollTop = 0;
   }
+  function openRepos(row, opener) {
+    const r = row.repositories;
+    let meta = `How found: ${REPO_METHOD[r.method] || r.method}. `;
+    if (r.method === 'self') meta += 'Named by the catalogue\'s Identify answer (repositoryName); no further request.';
+    else meta += `${r.records_read != null ? `${r.records_read.toLocaleString('en')} records read` : ''}${r.records_declared != null ? ` of ${r.records_declared.toLocaleString('en')} declared` : ''} in ${plural(r.requests, 'request')} (${r.seconds}s)${r.complete ? '' : ', partial'}. Sorted by number of records.`;
+    fillRepoDialog({
+      n: `${row.node_name} · Research Product Catalogue`,
+      title: `${r.count} ${r.count === 1 ? 'unique repository' : 'unique repositories'} · ${row.name}`,
+      endpoint: row.display_endpoint || row.endpoint,
+      meta, notes: r.notes, rows: r.repositories,
+    }, opener);
+  }
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('button.repo-open');
     if (!b) return;
     const row = rowsById.get(b.dataset.repo);
     if (row && row.repositories) openRepos(row, b);
+  });
+
+  // Summary table at the end of the Research Product Catalogues section
+  // (#rp-summary): unique repositories per node and in all, from
+  // results.json repository_summary. Each row opens #repo-dialog.
+  let repoSummary = null;
+  function renderRepoSummary(data) {
+    const box = $('#rp-summary');
+    repoSummary = data.repository_summary;
+    if (!repoSummary || !repoSummary.total.count) { box.hidden = true; return; }
+    const t = repoSummary.total;
+    const btn = (key, n) => `<button type="button" class="svc-open repo-sum-open" data-sum="${esc(key)}" aria-haspopup="dialog" title="List these ${n} repositories">List ›</button>`;
+    box.innerHTML = `<h3 id="rps-h">Research products: unique repositories</h3>
+      <p class="dom-intro"><b>${t.count} unique data repositories</b> from <b>${plural(t.nodes, 'contributing node')}</b>, through ${t.catalogues} Research Product Catalogues. A repository found by more than one catalogue is counted once (${t.listed} found in all). The table covers all nodes, whatever the node filter.</p>
+      <div class="dom-wrap"><table class="kd-table dom-table rps-table"><thead><tr><th>Node</th><th>Research Product Catalogues</th><th>Unique repositories</th><th><span class="sr-only">List</span></th></tr></thead><tbody>${
+        repoSummary.nodes.map((n) => `<tr><td><b>${esc(n.node_name)}</b></td><td class="dom-sum">${n.catalogues.map(esc).join(', ')}</td><td class="dom-n">${n.count}</td><td class="kd-nw">${btn(n.node, n.count)}</td></tr>`).join('')
+      }<tr class="rps-total"><td><b>All ${plural(t.nodes, 'node')}</b></td><td class="dom-sum">${t.catalogues} catalogues</td><td class="dom-n">${t.count}</td><td class="kd-nw">${btn('*', t.count)}</td></tr></tbody></table></div>`;
+  }
+  function openRepoSummary(key, opener) {
+    const t = repoSummary.total;
+    const n = key === '*' ? null : repoSummary.nodes.find((x) => x.node === key);
+    if (key !== '*' && !n) return;
+    const list = n ? n.repositories : t.repositories;
+    const rows = list.map((m) => ({ ...m, source: m.found_by.map((f) => `${f.catalogue}${n ? '' : ` (${f.node_name})`}: ${f.source}`).join('; ') }));
+    fillRepoDialog({
+      n: 'Research products · unique repositories',
+      title: n ? `${n.count} unique ${n.count === 1 ? 'repository' : 'repositories'} · ${n.node_name}` : `${t.count} unique repositories · all ${t.nodes} nodes`,
+      endpoint: n ? n.catalogues.join(' · ') : `${t.catalogues} Research Product Catalogues`,
+      meta: 'Merged across catalogues: a repository with the same homepage is listed once, its records added up. Sorted by number of records.',
+      notes: [], rows,
+    }, opener);
+  }
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button.repo-sum-open');
+    if (b) openRepoSummary(b.dataset.sum, b);
   });
 
   // The filter boxes of #svc-dialog and #dom-dialog and #repo-dialog.
@@ -406,7 +449,7 @@
         sub: `pytest, same run: ${t.passed} passed, ${t.failed} failed, ${t.skipped} skipped. Failed tests are listed first.`,
         body: `<table class="kd-table"><thead><tr><th>#</th><th>Test</th><th>File</th><th>Outcome</th></tr></thead><tbody>${
           list.map((c, i) => `<tr><td class="kd-i">${i + 1}</td><td><code>${esc(c.name)}</code></td><td class="kd-nw"><code>${esc(c.file.replace(/^tests\./, ''))}.py</code></td><td><span class="td-outcome ${esc(c.outcome)}">${esc(OUTCOME[c.outcome] || c.outcome)}</span></td></tr>`).join('')
-        }</tbody></table><p class="td-src">What each test checks: see the <a href="#suite-h">Test suite</a> section below, or the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-33-tests" target="_blank" rel="noopener">documentation</a>.</p>`,
+        }</tbody></table><p class="td-src">What each test checks: see the <a href="#suite-h">Test suite</a> section below, or the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-34-tests" target="_blank" rel="noopener">documentation</a>.</p>`,
       };
     }
     return null;
@@ -462,6 +505,7 @@
     $('#cards-svc').innerHTML = svc.map(card).join('') || '<p class="empty">No Service Catalogues configured.</p>';
     renderDomains(svc);
     $('#cards-rp').innerHTML = rp.map(card).join('') || '<p class="empty">No Research Product Catalogues configured.</p>';
+    renderRepoSummary(data);
 
     // node filter
     const filter = $('#node-filter');
@@ -553,7 +597,7 @@
     if (row) loadCheckInfo().then((d) => openCheck(row, Number(b.dataset.k), d, b));
   });
 
-  // Test descriptions, the same as docs/README.md "The 33 tests".
+  // Test descriptions, the same as docs/README.md "The 34 tests".
   let descriptions = null;
   function loadDescriptions() {
     if (!descriptions) {

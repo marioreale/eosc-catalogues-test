@@ -359,6 +359,7 @@ def build(catalogues: list[Catalogue], do_probe: bool, tests: dict | None,
             if os.environ.get("GITHUB_RUN_ID") else ""
         ),
         "catalogues": rows,
+        "repository_summary": repository_summary(rows),
     }
 
 
@@ -426,6 +427,64 @@ def _repos_cell(rep: dict | None) -> str:
     word = "repository" if rep["count"] == 1 else "repositories"
     partial = "" if rep["complete"] else " (partial)"
     return f"{rep['count']} {word}{partial}"
+
+
+def _repo_key(x: dict) -> str:
+    """A repository found by several catalogues is one: same homepage, scheme,
+    www. and trailing slash aside; without a homepage, same name."""
+    url = (x.get("url") or "").strip().lower()
+    url = re.sub(r"^https?://(www\.)?", "", url).rstrip("/")
+    return url or "name:" + (x.get("name") or "").strip().casefold()
+
+
+def repository_summary(rows: list[dict]) -> dict:
+    """The unique repositories of the Research Product Catalogues, per node and
+    in all, merged across catalogues (see _repo_key)."""
+    def merge(found: list[tuple[dict, dict]]) -> list[dict]:
+        out: dict[str, dict] = {}
+        for r, x in found:
+            k = _repo_key(x)
+            m = out.setdefault(k, {"name": x["name"], "url": x.get("url") or "",
+                                   "base_url": x.get("base_url"), "records": None,
+                                   "found_by": []})
+            if x.get("records") is not None:
+                m["records"] = (m["records"] or 0) + x["records"]
+            m["found_by"].append({"catalogue": r["name"], "node_name": r["node_name"],
+                                  "source": x.get("source") or ""})
+        return sorted(out.values(), key=lambda m: (-(m["records"] or 0), m["name"].casefold()))
+
+    found = [r for r in rows if r.get("repositories")]
+    nodes: dict[str, dict] = {}
+    for r in found:
+        n = nodes.setdefault(r["node"], {"node": r["node"], "node_name": r["node_name"],
+                                         "catalogues": [], "pairs": []})
+        n["catalogues"].append(r["name"])
+        n["pairs"] += [(r, x) for x in r["repositories"]["repositories"]]
+    per_node = []
+    for n in nodes.values():
+        repos = merge(n.pop("pairs"))
+        per_node.append({**n, "count": len(repos), "repositories": repos})
+    per_node.sort(key=lambda n: (-n["count"], n["node_name"].casefold()))
+    every = merge([(r, x) for r in found for x in r["repositories"]["repositories"]])
+    listed = sum(r["repositories"]["count"] for r in found)
+    return {"nodes": per_node, "total": {
+        "nodes": len(per_node), "catalogues": len(found), "listed": listed,
+        "count": len(every), "repositories": every,
+        "complete": all(r["repositories"]["complete"] for r in found)}}
+
+
+def _repo_summary_lines(summary: dict) -> list[str]:
+    t = summary["total"]
+    lines = ["", "## Research products: unique repositories", "",
+             f"**{t['count']} unique data repositories** from **{t['nodes']} contributing "
+             f"nodes** ({t['catalogues']} Research Product Catalogues). A repository found",
+             f"by more than one catalogue is counted once ({t['listed']} found in all).", "",
+             "| Node | Research Product Catalogues | Unique repositories |", "|---|---|---|"]
+    for n in summary["nodes"]:
+        lines.append(f"| {_cell(n['node_name'])} | {_cell(', '.join(n['catalogues']))} "
+                     f"| {n['count']} |")
+    lines.append(f"| **All {t['nodes']} nodes** | {t['catalogues']} | **{t['count']}** |")
+    return lines
 
 
 def _repo_lines(rows: list[dict]) -> list[str]:
@@ -600,6 +659,7 @@ def markdown(data: dict) -> str:
                              f"{_cell(', '.join(sv['domains']))} |")
             lines += ["", "</details>", ""]
     if with_repos:
+        lines += _repo_summary_lines(repository_summary(rows))
         lines += _repo_lines(with_repos)
     lines += ["", "A green probe only means the endpoint is up and speaks the expected format;",
               "none of this is a compliance verdict.", ""]

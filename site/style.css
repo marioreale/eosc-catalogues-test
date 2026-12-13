@@ -381,3 +381,11 @@ details.note p { margin: 8px 0 0; }
   #dom-dialog td.kd-i { display: none; }
   #dom-dialog td[data-label]::before { content: attr(data-label); display: block; font: 600 10.5px/1.4 var(--font-mono, monospace); letter-spacing: .06em; text-transform: uppercase; opacity: .7; margin-top: 4px; }
 }
+
+/* Research products: unique repositories (#rp-summary) */
+.rp-summary { border-left-color: var(--rp); }
+.rps-table tr.rps-total td { border-top: 2px solid var(--line); background: rgba(255, 91, 127, 0.08); }
+.rps-table td.dom-sum { min-width: 220px; }
+@media (max-width: 640px) { .rps-table th:nth-child(2), .rps-table td:nth-child(2) { display: none; } .rps-table th:nth-child(3), .rps-table td:nth-child(3) { display: table-cell; } }
+.repo-sum-open { white-space: nowrap; }
+.rps-table td:nth-child(3) { min-width: 0; }

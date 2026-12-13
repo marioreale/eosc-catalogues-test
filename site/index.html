@@ -76,6 +76,7 @@
             <li>an aggregator whose records carry OAI-PMH provenance: every record is read with <code>ListRecords</code> and grouped by the innermost <code>originDescription/baseURL</code>, or by a source label of the record where one is configured (Data Terra);</li>
             <li>B2FIND: its data providers, read from its CKAN <code>organization_list</code>.</li>
             <li><b>List all</b> opens the name, homepage and OAI-PMH or source URL of each repository, with its number of records.</li>
+            <li>The table <b>Research products: unique repositories</b>, at the end of the Research Product Catalogues, gives the total of unique repositories and of contributing nodes, and the count per node; a repository found by more than one catalogue is counted once. Each row opens its repositories.</li>
           </ul>
           <h4>What it does not test</h4>
           <table class="kd-table sd-table">
@@ -147,6 +148,7 @@
         <p>Queried through OAI-PMH (<code>?verb=Identify</code>).</p>
       </div>
       <div class="cards" id="cards-rp"></div>
+      <div class="svc-domains rp-summary" id="rp-summary"></div>
     </section>
 
     <section class="suite" aria-labelledby="suite-h">
@@ -225,7 +227,7 @@
         <p id="td-asserts"></p>
         <div id="td-why-row"><h4>Why</h4><p id="td-why"></p></div>
         <p id="td-param" class="td-param" hidden></p>
-        <p class="td-src">From the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-33-tests" target="_blank" rel="noopener">documentation</a>.</p>
+        <p class="td-src">From the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-34-tests" target="_blank" rel="noopener">documentation</a>.</p>
       </dialog>
     </section>
   </main>

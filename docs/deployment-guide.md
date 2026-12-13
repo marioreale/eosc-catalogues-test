@@ -84,7 +84,7 @@ The other settings live in code and rarely change:
 
 ```bash
 uv run catalogue-check catalogues          # list and validate catalogues.yaml
-uv run pytest -q --junitxml=junit.xml      # the 33 tests, no network
+uv run pytest -q --junitxml=junit.xml      # the 34 tests, no network
 uv run catalogue-check report --junit junit.xml \
     --out site/results.json --markdown results/README.md
                                            # probe every endpoint once (network)
@@ -252,7 +252,7 @@ numbers are updated:
 Then update the same numbers where they are described:
 
 - `site/test-descriptions.json` (pop-ups of tests 1, 16 and 19);
-- `docs/README.md` (configuration section, diagrams, "The 33 tests");
+- `docs/README.md` (configuration section, diagrams, "The 34 tests");
 - `docs/img/overview.svg` (the three sources, "25 entries · 16 nodes" and the two type counts);
 - `README.md` ("Status": the counts and the table of nodes and catalogues).
 
@@ -285,7 +285,7 @@ Two workflows run on GitHub Actions:
 
 | Workflow | Runs when | Does |
 |---|---|---|
-| `tests` | every push and pull request, or by hand | ruff and the 33 tests; goes red if one fails |
+| `tests` | every push and pull request, or by hand | ruff and the 34 tests; goes red if one fails |
 | `results page` | every push to `main`, or by hand | tests, probe of every endpoint, results page on GitHub Pages, self-contained copy committed to `results/` |
 
 So **a push to `main` re-runs everything and re-publishes the results**. To

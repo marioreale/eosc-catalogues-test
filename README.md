@@ -65,7 +65,10 @@ Ten catalogues are one repository each; the aggregators are counted from their
 records' OAI-PMH provenance (Czech National Metadata Directory: 3, with
 LINDAT/CLARIAH-CZ and Zenodo), from a source label of their records (Data
 Terra: 4, MTEP, NFDI4Earth, HAL and the Data Terra Service Database), or from
-their list of data providers (B2FIND: 95). See
+their list of data providers (B2FIND: 95). A table at the end of the section,
+**Research products: unique repositories**, gives the total of unique
+repositories (a repository found by two catalogues, such as Zenodo, is counted
+once) and of contributing nodes, with a pop-up per node. See
 [Repositories](docs/README.md#5-repositories).
 
 Every endpoint but those of Poland, Latvia, Scholarly Commons and Life

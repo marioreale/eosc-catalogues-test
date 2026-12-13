@@ -8,7 +8,7 @@ runs it and what each test asserts.
 - [The three layers of checks](#the-three-layers-of-checks)
 - [Workflows](#workflows)
 - [Repositories](#5-repositories)
-- [The 33 tests](#the-33-tests)
+- [The 34 tests](#the-34-tests)
 - [What the results page shows](#what-the-results-page-shows)
 - [What is not tested](#what-is-not-tested)
 - [Running it locally](#running-it-locally)
@@ -26,7 +26,7 @@ Three layers act on it:
 | Layer | Where | Network | What it does |
 |---|---|---|---|
 | Validation | `src/catalogue_check/config.py` | no | Rejects a malformed file before anything else runs. |
-| Test suite | `tests/` (pytest) | no | 33 tests: the committed file, the validation rules, the service inventory and the repositories. |
+| Test suite | `tests/` (pytest) | no | 34 tests: the committed file, the validation rules, the service inventory and the repositories. |
 | Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded. |
 | Service inventory | `src/catalogue_check/report.py` | yes | Every service of each Service Catalogue that answered, read page by page. |
 
@@ -112,7 +112,7 @@ flowchart TD
 
 ### 2. Test suite
 
-pytest runs 33 tests in four files; they are described [below](#the-33-tests).
+pytest runs 34 tests in four files; they are described [below](#the-34-tests).
 None of them uses the network.
 
 - `tests/test_config.py` checks the committed `catalogues.yaml` and proves that
@@ -319,7 +319,7 @@ sequenceDiagram
     end
 ```
 
-## The 33 tests
+## The 34 tests
 
 ### `tests/test_config.py`: the committed file and the validation rules
 
@@ -383,6 +383,7 @@ used.
 | 31 | `test_bad_repositories_settings_are_rejected[…needs a prefix]` | `provenance` without a `prefix` is rejected. | ListRecords needs a metadataPrefix. |
 | 32 | `test_bad_repositories_settings_are_rejected[…https api URL]` | `ckan-organizations` with an `http://` api is rejected. | HTTPS only. |
 | 33 | `test_bad_repositories_settings_are_rejected[…https URLs]` | A `urls` entry that is not an `https://` URL is rejected. | Homepages set by hand are HTTPS too. |
+| 34 | `test_the_summary_counts_unique_repositories_and_contributing_nodes` | Repositories found by several catalogues are merged on their homepage (scheme, `www.` and trailing slash aside), their records added up and each catalogue kept; the totals count contributing nodes, catalogues, repositories found and unique repositories; a catalogue without repositories is left out. | The table "Research products: unique repositories" never counts Zenodo twice (EOSC DTO, and the harvest of the Czech directory). |
 
 On the [results page](https://marioreale.github.io/eosc-catalogues-test/),
 selecting a test in the Test suite list opens these descriptions. They are kept
@@ -424,6 +425,15 @@ different, unique repositories the catalogue provides, how they were found
 **List all** opens a pop-up with every repository: its name, its homepage, its
 OAI-PMH or source URL, its number of records and how it was found, with a
 filter box. `results/README.md` lists them too, per catalogue.
+
+At the end of the Research Product Catalogues section, the table **Research
+products: unique repositories** gives the total number of unique data
+repositories and of contributing nodes, and per node its catalogues and its
+unique repositories. A repository found by more than one catalogue (same
+homepage, scheme, `www.` and trailing slash aside) is counted once, its records
+added up. Each row opens the repositories of the node, or of all nodes, with
+the catalogues that found them. The same table is in `results/README.md`, and
+the data in `results.json` as `repository_summary`.
 
 | Badge | Meaning |
 |---|---|
@@ -467,7 +477,7 @@ format at the time of the run.
 ```sh
 uv sync --locked
 uv run ruff check src tests
-uv run pytest -q                                   # the 33 tests, offline
+uv run pytest -q                                   # the 34 tests, offline
 uv run catalogue-check catalogues                  # list and validate catalogues.yaml
 uv run catalogue-check report --no-probe           # results.json without network
 uv run pytest -q --junitxml=junit.xml

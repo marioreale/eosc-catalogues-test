@@ -133,3 +133,28 @@ def test_bad_repositories_settings_are_rejected(tmp_path, repos, message):
         """))
     with pytest.raises(ConfigError, match=message):
         load(f)
+
+
+def test_the_summary_counts_unique_repositories_and_contributing_nodes():
+    from catalogue_check.report import repository_summary
+
+    def row(node, name, repos):
+        return {"node": node, "node_name": node.upper(), "name": name, "repositories": {
+            "count": len(repos), "complete": True,
+            "repositories": [{"name": n, "url": u, "base_url": None, "records": c,
+                              "source": "s"} for n, u, c in repos]}}
+
+    rows = [row("dto", "Zenodo", [("Zenodo", "https://zenodo.org/", None)]),
+            row("cz", "NMD", [("LINDAT", "https://lindat.example/", 9),
+                              ("zenodo.org", "http://www.zenodo.org", 2)]),
+            row("cz", "Other", [("LINDAT", "https://lindat.example", 1)]),
+            {"node": "x", "node_name": "X", "name": "Down", "repositories": None}]
+    s = repository_summary(rows)
+    t = s["total"]
+    assert (t["nodes"], t["catalogues"], t["listed"], t["count"]) == (2, 3, 4, 2)
+    assert [(n["node"], n["count"], n["catalogues"]) for n in s["nodes"]] == [
+        ("cz", 2, ["NMD", "Other"]), ("dto", 1, ["Zenodo"])]
+    lindat, zenodo = t["repositories"]
+    assert (lindat["name"], lindat["records"], len(lindat["found_by"])) == ("LINDAT", 10, 2)
+    assert (zenodo["name"], zenodo["records"]) == ("Zenodo", 2)
+    assert [f["catalogue"] for f in zenodo["found_by"]] == ["Zenodo", "NMD"]
