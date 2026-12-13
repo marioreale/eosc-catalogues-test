@@ -8,7 +8,7 @@ runs it and what each test asserts.
 - [The three layers of checks](#the-three-layers-of-checks)
 - [Workflows](#workflows)
 - [Repositories](#5-repositories)
-- [The 34 tests](#the-34-tests)
+- [The 36 tests](#the-36-tests)
 - [What the results page shows](#what-the-results-page-shows)
 - [What is not tested](#what-is-not-tested)
 - [Running it locally](#running-it-locally)
@@ -26,7 +26,7 @@ Three layers act on it:
 | Layer | Where | Network | What it does |
 |---|---|---|---|
 | Validation | `src/catalogue_check/config.py` | no | Rejects a malformed file before anything else runs. |
-| Test suite | `tests/` (pytest) | no | 34 tests: the committed file, the validation rules, the service inventory and the repositories. |
+| Test suite | `tests/` (pytest) | no | 36 tests: the committed file, the validation rules, the service inventory and the repositories. |
 | Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded. |
 | Service inventory | `src/catalogue_check/report.py` | yes | Every service of each Service Catalogue that answered, read page by page. |
 
@@ -112,7 +112,7 @@ flowchart TD
 
 ### 2. Test suite
 
-pytest runs 34 tests in four files; they are described [below](#the-34-tests).
+pytest runs 36 tests in four files; they are described [below](#the-36-tests).
 None of them uses the network.
 
 - `tests/test_config.py` checks the committed `catalogues.yaml` and proves that
@@ -261,7 +261,8 @@ ones; `config.load()` rejects any other value.
 
 #### How each catalogue is counted
 
-**Method `self` (default).** No request beyond the probe.
+**Method `self` (default).** One repository; its records are counted with
+`ListIdentifiers` (optional `prefix`, default `oai_dc`).
 
 | Field | Value |
 |---|---|
@@ -269,7 +270,26 @@ ones; `config.load()` rejects any other value.
 | name | `repositoryName` of the catalogue's `Identify` answer (from the probe); the catalogue's name in `catalogues.yaml` if Identify gives none |
 | URL | the entry's `website`, else `scheme://host/` of the endpoint |
 | OAI-PMH URL | the endpoint (or its `display_endpoint`) |
-| records | not counted (`–`) |
+| records | the total the catalogue **reports**, else the total **counted** (see below); `–` if neither could be obtained |
+
+How the records of a `self` catalogue are counted:
+
+1. `ListIdentifiers` with `metadataPrefix` `prefix` (default `oai_dc`). If the
+   catalogue answers with an OAI-PMH error (`cannotDisseminateFormat`,
+   `badArgument`, …), `ListMetadataFormats` is asked once and the request is
+   repeated with the first other format it lists (`oai_openaire` for the IRIS
+   catalogues and ROHub). `noRecordsMatch` means 0 records.
+2. **Reported**: if the first page carries a `resumptionToken` with a
+   `completeListSize`, that number is the count, in one request. The
+   OAI-PMH standard defines it as the size of the complete list, so it may
+   include deleted records.
+3. **Counted**: otherwise the headers are counted page by page, following
+   `resumptionToken` until it is empty, leaving out those with
+   `status="deleted"`. A catalogue that returns its whole list on one page
+   (no token) is counted from that page.
+4. The count stops after 100 pages or 90 s (60 s per request: Zenodo takes
+   about 10–25 s for its first page), or at an HTTP, XML or OAI-PMH error,
+   with a note; the records are then not counted (`–`).
 
 **Method `provenance`** (`prefix`, optional `label` and `urls`). Every record is
 read and assigned to exactly one source; the number of repositories is the
@@ -325,7 +345,7 @@ behind it.
 
 | Catalogue | Method and settings | Read | Repositories |
 |---|---|---|---|
-| BBMRI-ERIC, CERN Open Data, CNR IRIS, IRIS AperTO, RODARE, Zenodo (EOSC DTO), Most Wiedzy, RepOD, ROHub, DataverseLV | `self` | the probe only | 1 each (10) |
+| BBMRI-ERIC, CERN Open Data, CNR IRIS, IRIS AperTO, RODARE, Zenodo (EOSC DTO), Most Wiedzy, RepOD, ROHub, DataverseLV | `self` | `ListIdentifiers` for the record count: 1 request each, 3 for the IRIS catalogues and ROHub (`oai_dc` refused, then `oai_openaire`), 47 pages for RepOD | 1 each (10) |
 | Data Terra research products | `provenance`, `prefix: dcat`, `label: {https://w3id.org/earth-data/terms/}source`, `urls` for HAL, NFDI4Earth and the Data Terra Service Database | 387 records (390 declared, 3 deleted), 2 requests | 4: MTEP 146 (provenance `terra-vocabulary.org`), NFDI4Earth 134, HAL 86 (provenance `api.archives-ouvertes.fr`), Data Terra Service Database 21 |
 | National Metadata Directory (Czechia) | `provenance`, `prefix: oai_datacite` | 1,205 of 1,205 records, 121 pages and 2 Identify requests | 3: LINDAT/CLARIAH-CZ 1,174, the directory's own records 21, Zenodo 10 (named by its host, since `https://zenodo.org` does not answer Identify) |
 | B2FIND | `ckan-organizations`, `api: https://b2find.eudat.eu/api/3/action/organization_list` | 96 organizations, 5 requests | 95 (one without records left out); 9 have no link in their description |
@@ -342,6 +362,22 @@ Why these settings:
   The organization list gives the same providers in 5 requests.
 - The other ten catalogues carry no provenance: each is one repository.
 
+Records of the ten `self` catalogues in this run (as checked on 13 December
+2026; the published results give the counts of each run):
+
+| Catalogue | Records | How |
+|---|---|---|
+| Zenodo (EOSC DTO) | 9,336,311 | reported; all of Zenodo, not only the node's community |
+| CNR IRIS | 463,006 | reported (`oai_openaire`) |
+| IRIS AperTO (Università di Torino) | 291,431 | reported (`oai_openaire`) |
+| CERN Open Data Portal | 74,646 | reported |
+| Most Wiedzy | 23,992 | reported |
+| RepOD | 4,672 | counted: 47 pages, 20 deleted left out; it reports no total |
+| ROHub | 3,696 | reported (`oai_openaire`) |
+| RODARE | 1,610 | reported |
+| DataverseLV | 93 | counted: one page |
+| BBMRI-ERIC | 1 | counted: one page |
+
 #### Unique repositories across catalogues (the summary table)
 
 The table **Research products: unique repositories** merges the lists of all
@@ -351,8 +387,13 @@ catalogues, so that a repository found by two catalogues is counted once.
   (`http://`, `https://`), a leading `www.`, the trailing `/` and the letter
   case are ignored. Without a URL, the name decides (case ignored).
 - A merged repository keeps the name of the first catalogue that found it (in
-  the order of `catalogues.yaml`), adds up the records, and lists every
-  catalogue that found it with how.
+  the order of `catalogues.yaml`), lists every catalogue that found it with
+  how and with its own record count, and keeps the **largest** record count
+  of them (`records_from` names the catalogue that gave it). The counts are not
+  added up: catalogues that find the same repository see the same records,
+  and adding would count them twice. Zenodo keeps the 9,336,311 records Zenodo
+  reports, not the 10 the Czech directory harvests; RODARE keeps the 1,610 it
+  reports, not the 1,523 B2FIND holds.
 - **Unique repositories** of a node: the merged list of its catalogues.
   **All nodes**: the merged list of every catalogue. **Contributing nodes**:
   the nodes with at least one catalogue whose repositories were listed in this
@@ -369,6 +410,10 @@ by PaNOSC (itself) and by B2FIND (a data provider). The data is in
 ```sh
 # self: one repository, named by Identify
 curl -s 'https://rodare.hzdr.de/oai2d?verb=Identify' | grep -o '<repositoryName>[^<]*'
+
+# self: its records, as reported by the first ListIdentifiers page
+curl -s 'https://rodare.hzdr.de/oai2d?verb=ListIdentifiers&metadataPrefix=oai_dc' \
+  | grep -o 'completeListSize="[0-9]*"'
 
 # provenance: innermost originDescription/baseURL of each record (first page shown)
 curl -s 'https://nma.du.cesnet.cz/oai2d?verb=ListRecords&metadataPrefix=oai_datacite' \
@@ -458,7 +503,7 @@ sequenceDiagram
     end
 ```
 
-## The 34 tests
+## The 36 tests
 
 ### `tests/test_config.py`: the committed file and the validation rules
 
@@ -514,15 +559,17 @@ used.
 
 | # | Test | What it asserts | Why |
 |---|---|---|---|
-| 26 | `test_a_single_repository_is_the_catalogue_itself` | Without a `repositories` field, the catalogue is one repository, named by its Identify `repositoryName`, with its website and endpoint, and no request is sent. | Ten of the thirteen catalogues are one repository each. |
-| 27 | `test_provenance_groups_records_by_their_innermost_origin` | Records read over two `ListRecords` pages are grouped by the innermost provenance `baseURL`; an origin is named by its Identify answer, else by its host; records without provenance are the catalogue's own; the second page is asked with `resumptionToken` only. | The Czech National Metadata Directory harvests LINDAT and Zenodo; a re-harvested record belongs to its original source. |
-| 28 | `test_a_source_label_names_the_repository_before_the_provenance` | With a `label` element, records are grouped by its value first: one repository per label value, whatever the provenance of its records, with the homepage from `urls` and the most frequent provenance `baseURL`; records without the label fall back on their provenance. | Data Terra tells apart NFDI4Earth and its Service Database only by `earthdata:source`. |
-| 29 | `test_ckan_organizations_are_the_data_providers_of_an_aggregator` | Each CKAN organization with records is one repository, its URL the first link of its description, else its page on the aggregator; empty ones are left out with a note. | B2FIND's data providers are its organizations. |
-| 30 | `test_bad_repositories_settings_are_rejected[…unknown repositories method]` | An unknown method is rejected. | Only the three methods exist. |
-| 31 | `test_bad_repositories_settings_are_rejected[…needs a prefix]` | `provenance` without a `prefix` is rejected. | ListRecords needs a metadataPrefix. |
-| 32 | `test_bad_repositories_settings_are_rejected[…https api URL]` | `ckan-organizations` with an `http://` api is rejected. | HTTPS only. |
-| 33 | `test_bad_repositories_settings_are_rejected[…https URLs]` | A `urls` entry that is not an `https://` URL is rejected. | Homepages set by hand are HTTPS too. |
-| 34 | `test_the_summary_counts_unique_repositories_and_contributing_nodes` | Repositories found by several catalogues are merged on their homepage (scheme, `www.` and trailing slash aside), their records added up and each catalogue kept; the totals count contributing nodes, catalogues, repositories found and unique repositories; a catalogue without repositories is left out. | The table "Research products: unique repositories" never counts Zenodo twice (EOSC DTO, and the harvest of the Czech directory). |
+| 26 | `test_a_single_repository_is_the_catalogue_itself` | Without a `repositories` field, the catalogue is one repository, named by its Identify `repositoryName`, with its website and endpoint; without a client, no request is sent and its records are not counted. | Ten of the thirteen catalogues are one repository each. |
+| 27 | `test_a_single_repository_takes_the_record_total_its_catalogue_reports` | A catalogue that is one repository is asked `ListIdentifiers` with `oai_dc`; the `completeListSize` of its first `resumptionToken` is its number of records, marked reported, in 1 request. | CERN Open Data, the two IRIS catalogues, RODARE, Zenodo, MOST Wiedzy and ROHub report their total. |
+| 28 | `test_without_a_reported_total_the_identifiers_are_counted_in_another_format` | A catalogue that cannot answer in `oai_dc` is asked again in the first format of `ListMetadataFormats`; without a reported total, the identifiers of every page are counted, deleted ones left out, and marked counted. | The IRIS catalogues and ROHub only serve `oai_openaire`; RepOD gives no total, BBMRI-ERIC and DataverseLV return their whole list in one page. |
+| 29 | `test_provenance_groups_records_by_their_innermost_origin` | Records read over two `ListRecords` pages are grouped by the innermost provenance `baseURL`; an origin is named by its Identify answer, else by its host; records without provenance are the catalogue's own; the second page is asked with `resumptionToken` only. | The Czech National Metadata Directory harvests LINDAT and Zenodo; a re-harvested record belongs to its original source. |
+| 30 | `test_a_source_label_names_the_repository_before_the_provenance` | With a `label` element, records are grouped by its value first: one repository per label value, whatever the provenance of its records, with the homepage from `urls` and the most frequent provenance `baseURL`; records without the label fall back on their provenance. | Data Terra tells apart NFDI4Earth and its Service Database only by `earthdata:source`. |
+| 31 | `test_ckan_organizations_are_the_data_providers_of_an_aggregator` | Each CKAN organization with records is one repository, its URL the first link of its description, else its page on the aggregator; empty ones are left out with a note. | B2FIND's data providers are its organizations. |
+| 32 | `test_bad_repositories_settings_are_rejected[…unknown repositories method]` | An unknown method is rejected. | Only the three methods exist. |
+| 33 | `test_bad_repositories_settings_are_rejected[…needs a prefix]` | `provenance` without a `prefix` is rejected. | ListRecords needs a metadataPrefix. |
+| 34 | `test_bad_repositories_settings_are_rejected[…https api URL]` | `ckan-organizations` with an `http://` api is rejected. | HTTPS only. |
+| 35 | `test_bad_repositories_settings_are_rejected[…https URLs]` | A `urls` entry that is not an `https://` URL is rejected. | Homepages set by hand are HTTPS too. |
+| 36 | `test_the_summary_counts_unique_repositories_and_contributing_nodes` | Repositories found by several catalogues are merged on their homepage (scheme, `www.` and trailing slash aside), with the largest record count kept, not their sum, and the catalogue that gave it, and each catalogue kept; the totals count contributing nodes, catalogues, repositories found and unique repositories; a catalogue without repositories is left out. | The table "Research products: unique repositories" never counts Zenodo twice (EOSC DTO, and the harvest of the Czech directory). |
 
 On the [results page](https://marioreale.github.io/eosc-catalogues-test/),
 selecting a test in the Test suite list opens these descriptions. They are kept
@@ -619,7 +666,7 @@ format at the time of the run.
 ```sh
 uv sync --locked
 uv run ruff check src tests
-uv run pytest -q                                   # the 34 tests, offline
+uv run pytest -q                                   # the 36 tests, offline
 uv run catalogue-check catalogues                  # list and validate catalogues.yaml
 uv run catalogue-check report --no-probe           # results.json without network
 uv run pytest -q --junitxml=junit.xml

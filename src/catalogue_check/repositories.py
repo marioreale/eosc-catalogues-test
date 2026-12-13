@@ -5,7 +5,12 @@ or an aggregator of records from other repositories. How its repositories are
 found is set per catalogue in catalogues.yaml (`repositories.method`):
 
 - self (the default): the catalogue is one repository. Its name is the
-  repositoryName of the probe's Identify answer; no further request.
+  repositoryName of the probe's Identify answer. Its number of records is
+  asked with ListIdentifiers (metadataPrefix `prefix`, else oai_dc, else the
+  first format of ListMetadataFormats): the completeListSize of the first
+  resumptionToken when the catalogue reports it ("reported"), else the
+  headers of every page, deleted ones left out ("counted"), within
+  MAX_COUNT_PAGES pages and MAX_COUNT_SECONDS seconds.
 - provenance: the records name their source in the standard OAI-PMH
   provenance container (<about><provenance><originDescription><baseURL>).
   Every record is read with ListRecords and the given metadataPrefix; each
@@ -23,6 +28,10 @@ found is set per catalogue in catalogues.yaml (`repositories.method`):
   organizations (B2FIND). Each organization with at least one record is one
   repository; its URL is the first link of its description, else its page on
   the aggregator.
+
+Each repository has `records` and `records_how`: "reported" or "counted"
+(self), "read" (provenance: the records read), "provider" (ckan-organizations:
+the aggregator's package_count), or None when no count was obtained.
 
 Listing the repositories does not validate them.
 """
@@ -45,6 +54,9 @@ MAX_SECONDS = 240        # time budget of a provenance harvest
 MAX_IDENTIFY = 60        # origins looked up with Identify at most
 CKAN_PAGE = 25           # organizations per page (CKAN's limit for all_fields)
 MAX_CKAN_PAGES = 40
+MAX_COUNT_PAGES = 100    # ListIdentifiers pages read at most to count records (self)
+MAX_COUNT_SECONDS = 90   # time budget of that count
+COUNT_TIMEOUT = 60.0     # per request: Zenodo takes ~25 s for its first page
 LINK = re.compile(r"\]\((https?://[^\s)\"]+)")
 
 
@@ -60,8 +72,62 @@ def _self(c: Catalogue, facts: dict) -> dict:
         "url": c.website or site_of(c.display_endpoint or c.endpoint),
         "base_url": c.display_endpoint or c.endpoint,
         "records": None,
+        "records_how": None,
         "source": "the catalogue itself",
     }
+
+
+def _count(c: Catalogue, client: httpx.Client) -> tuple[int | None, str | None, int, list[str]]:
+    """(records, how, requests, notes) of a self catalogue, from ListIdentifiers."""
+    started = time.monotonic()
+    prefix = (c.repositories or {}).get("prefix") or "oai_dc"
+    params: dict = {"verb": "ListIdentifiers", "metadataPrefix": prefix}
+    requests = counted = 0
+    retried = False
+    while True:
+        if requests >= MAX_COUNT_PAGES or time.monotonic() - started > MAX_COUNT_SECONDS:
+            return None, None, requests, [f"Records not counted: stopped after {requests} "
+                                          f"ListIdentifiers pages ({counted} records so far)."]
+        try:
+            r = client.get(c.endpoint, params=params, timeout=COUNT_TIMEOUT)
+            requests += 1
+            root = ET.fromstring(r.content)
+        except (httpx.HTTPError, ET.ParseError) as exc:
+            return None, None, requests, [f"Records not counted: ListIdentifiers failed "
+                                          f"({type(exc).__name__})."]
+        err = root.find(f"{OAI}error")
+        if err is not None:
+            code = err.get("code", "")
+            if code == "noRecordsMatch":
+                return counted, "counted", requests, []
+            if not retried and "resumptionToken" not in params:
+                retried = True
+                other = _first_prefix(c, client, exclude=prefix)
+                requests += 1
+                if other:
+                    prefix = other
+                    params = {"verb": "ListIdentifiers", "metadataPrefix": prefix}
+                    continue
+            return None, None, requests, [f"Records not counted: ListIdentifiers answered "
+                                          f"OAI-PMH error {code}."]
+        token = root.find(f".//{OAI}resumptionToken")
+        size = token.get("completeListSize") if token is not None else None
+        if "resumptionToken" not in params and size and size.strip().isdigit():
+            return int(size), "reported", requests, []
+        counted += sum(1 for h in root.iter(f"{OAI}header") if h.get("status") != "deleted")
+        if token is None or not (token.text or "").strip():
+            return counted, "counted", requests, []
+        params = {"verb": "ListIdentifiers", "resumptionToken": token.text.strip()}
+
+
+def _first_prefix(c: Catalogue, client: httpx.Client, exclude: str) -> str | None:
+    try:
+        r = client.get(c.endpoint, params={"verb": "ListMetadataFormats"}, timeout=COUNT_TIMEOUT)
+        root = ET.fromstring(r.content)
+    except (httpx.HTTPError, ET.ParseError):
+        return None
+    found = [t.strip() for e in root.iter(f"{OAI}metadataPrefix") if (t := e.text) and t.strip()]
+    return next((x for x in found if x != exclude), None)
 
 
 def _result(method: str, repos: list[dict], **kw) -> dict:
@@ -155,17 +221,19 @@ def _provenance(c: Catalogue, facts: dict, client: httpx.Client) -> dict:
             url = label_urls.get(lab) or (site_of(base) if base else "")
             repos.append({"name": lab, "url": url or _self(c, facts)["url"],
                           "base_url": base or c.display_endpoint or c.endpoint, "records": n,
+                          "records_how": "read",
                           "source": "source label of the records"
                           + (", OAI-PMH provenance" if base else "")})
             continue
         base = value
         if base is None:
-            repos.append({**_self(c, facts), "name": c.name, "records": n})
+            repos.append({**_self(c, facts), "name": c.name, "records": n,
+                          "records_how": "read"})
             continue
         name = identify_name(base, client) if i < MAX_IDENTIFY else None
         requests += i < MAX_IDENTIFY
         repos.append({"name": name or urlsplit(base).netloc, "url": site_of(base),
-                      "base_url": base, "records": n,
+                      "base_url": base, "records": n, "records_how": "read",
                       "source": "OAI-PMH provenance" + ("" if name else ", named by its host")})
     return _result("provenance", repos, complete=complete, records_read=read,
                    records_declared=declared, requests=requests,
@@ -202,7 +270,7 @@ def _ckan(c: Catalogue, client: httpx.Client) -> dict:
         m = LINK.search(o.get("description") or "")
         repos.append({"name": o.get("title") or o.get("name") or "(no name)",
                       "url": m.group(1) if m else f"{site}organization/{o.get('name', '')}",
-                      "base_url": None, "records": n,
+                      "base_url": None, "records": n, "records_how": "provider",
                       "source": "data provider" if m else
                       "data provider (no link given; its page on the aggregator)"})
     if empty:
@@ -218,4 +286,11 @@ def repositories(c: Catalogue, facts: dict, client: httpx.Client) -> dict:
         return _provenance(c, facts, client)
     if method == "ckan-organizations":
         return _ckan(c, client)
-    return _result("self", [_self(c, facts)])
+    started = time.monotonic()
+    repo = _self(c, facts)
+    if client is not None:
+        repo["records"], repo["records_how"], requests, notes = _count(c, client)
+    else:
+        requests, notes = 0, []
+    return _result("self", [repo], records_read=None, requests=requests,
+                   seconds=round(time.monotonic() - started, 1), notes=notes)

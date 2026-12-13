@@ -1,6 +1,6 @@
 {
-  "source": "docs/README.md, section \"The 34 tests\"",
-  "note": "Tests 8 to 11 are cases of one parametrized test; each writes a small invalid file to a temporary directory and expects a ConfigError with the given message. Tests 30 to 33 are cases of another parametrized test, on the repositories field.",
+  "source": "docs/README.md, section \"The 36 tests\"",
+  "note": "Tests 8 to 11 are cases of one parametrized test; each writes a small invalid file to a temporary directory and expects a ConfigError with the given message. Tests 32 to 35 are cases of another parametrized test, on the repositories field.",
   "tests": {
     "test_the_first_catalogues_are_configured": {
       "n": 1,
@@ -155,55 +155,67 @@
     "test_a_single_repository_is_the_catalogue_itself": {
       "n": 26,
       "file": "test_repositories.py",
-      "asserts": "Without a repositories field, the catalogue is one repository, named by its Identify repositoryName, with its website and endpoint, and no request is sent.",
+      "asserts": "Without a repositories field, the catalogue is one repository, named by its Identify repositoryName, with its website and endpoint; without a client, no request is sent and its records are not counted.",
       "why": "Ten of the thirteen catalogues are one repository each."
     },
-    "test_provenance_groups_records_by_their_innermost_origin": {
+    "test_a_single_repository_takes_the_record_total_its_catalogue_reports": {
       "n": 27,
+      "file": "test_repositories.py",
+      "asserts": "A catalogue that is one repository is asked ListIdentifiers with oai_dc; the completeListSize of its first resumptionToken is its number of records, marked reported, in 1 request.",
+      "why": "CERN Open Data, the two IRIS catalogues, RODARE, Zenodo, MOST Wiedzy and ROHub report their total."
+    },
+    "test_without_a_reported_total_the_identifiers_are_counted_in_another_format": {
+      "n": 28,
+      "file": "test_repositories.py",
+      "asserts": "A catalogue that cannot answer in oai_dc is asked again in the first format of ListMetadataFormats; without a reported total, the identifiers of every page are counted, deleted ones left out, and marked counted.",
+      "why": "The IRIS catalogues and ROHub only serve oai_openaire; RepOD gives no total, BBMRI-ERIC and DataverseLV return their whole list in one page."
+    },
+    "test_provenance_groups_records_by_their_innermost_origin": {
+      "n": 29,
       "file": "test_repositories.py",
       "asserts": "Records read over two ListRecords pages are grouped by the innermost provenance baseURL; an origin is named by its Identify answer, else by its host; records without provenance are the catalogue's own; the second page is asked with resumptionToken only.",
       "why": "The Czech National Metadata Directory harvests LINDAT and Zenodo; a re-harvested record belongs to its original source."
     },
     "test_a_source_label_names_the_repository_before_the_provenance": {
-      "n": 28,
+      "n": 30,
       "file": "test_repositories.py",
       "asserts": "With a label element, records are grouped by its value first: one repository per label value, whatever the provenance of its records, with the homepage from urls and the most frequent provenance baseURL; records without the label fall back on their provenance.",
       "why": "Data Terra tells apart NFDI4Earth and its Service Database only by earthdata:source."
     },
     "test_ckan_organizations_are_the_data_providers_of_an_aggregator": {
-      "n": 29,
+      "n": 31,
       "file": "test_repositories.py",
       "asserts": "Each CKAN organization with records is one repository, its URL the first link of its description, else its page on the aggregator; empty ones are left out with a note.",
       "why": "B2FIND's data providers are its organizations."
     },
     "test_bad_repositories_settings_are_rejected[unknown repositories method]": {
-      "n": 30,
+      "n": 32,
       "file": "test_repositories.py",
       "asserts": "An unknown method is rejected.",
       "why": "Only the three methods exist."
     },
     "test_bad_repositories_settings_are_rejected[needs a prefix]": {
-      "n": 31,
+      "n": 33,
       "file": "test_repositories.py",
       "asserts": "provenance without a prefix is rejected.",
       "why": "ListRecords needs a metadataPrefix."
     },
     "test_bad_repositories_settings_are_rejected[https api URL]": {
-      "n": 32,
+      "n": 34,
       "file": "test_repositories.py",
       "asserts": "ckan-organizations with an http:// api is rejected.",
       "why": "HTTPS only."
     },
     "test_bad_repositories_settings_are_rejected[https URLs]": {
-      "n": 33,
+      "n": 35,
       "file": "test_repositories.py",
       "asserts": "A urls entry that is not an https:// URL is rejected.",
       "why": "Homepages set by hand are HTTPS too."
     },
     "test_the_summary_counts_unique_repositories_and_contributing_nodes": {
-      "n": 34,
+      "n": 36,
       "file": "test_repositories.py",
-      "asserts": "Repositories found by several catalogues are merged on their homepage (scheme, www. and trailing slash aside), their records added up and each catalogue kept; the totals count contributing nodes, catalogues, repositories found and unique repositories; a catalogue without repositories is left out.",
+      "asserts": "Repositories found by several catalogues are merged on their homepage (scheme, www. and trailing slash aside), with the largest record count kept, not their sum, and the catalogue that gave it, and each catalogue kept; the totals count contributing nodes, catalogues, repositories found and unique repositories; a catalogue without repositories is left out.",
       "why": "The table \"Research products: unique repositories\" never counts Zenodo twice (EOSC DTO, and the harvest of the Czech directory)."
     }
   }

@@ -446,11 +446,17 @@ def repository_summary(rows: list[dict]) -> dict:
             k = _repo_key(x)
             m = out.setdefault(k, {"name": x["name"], "url": x.get("url") or "",
                                    "base_url": x.get("base_url"), "records": None,
+                                   "records_how": None, "records_from": None,
                                    "found_by": []})
-            if x.get("records") is not None:
-                m["records"] = (m["records"] or 0) + x["records"]
+            # The catalogues that find the same repository see the same records,
+            # so the largest count is kept, not their sum.
+            n = x.get("records")
+            if n is not None and (m["records"] is None or n > m["records"]):
+                m["records"], m["records_how"], m["records_from"] = (
+                    n, x.get("records_how"), r["name"])
             m["found_by"].append({"catalogue": r["name"], "node_name": r["node_name"],
-                                  "source": x.get("source") or ""})
+                                  "source": x.get("source") or "", "records": n,
+                                  "records_how": x.get("records_how")})
         return sorted(out.values(), key=lambda m: (-(m["records"] or 0), m["name"].casefold()))
 
     found = [r for r in rows if r.get("repositories")]
@@ -491,7 +497,11 @@ def _repo_lines(rows: list[dict]) -> list[str]:
     lines = ["", "## Repositories provided by each Research Product Catalogue", "",
              "Found in this run by the method set in `catalogues.yaml` (`repositories`):",
              "the catalogue itself, the OAI-PMH provenance or source label of its",
-             "records, or the aggregator's data providers. Sorted by number of records.", ""]
+             "records, or the aggregator's data providers. Sorted by number of records.",
+             "Records: read from the records (provenance), the aggregator's count (data",
+             "providers), or, for a catalogue that is one repository, the total its",
+             "ListIdentifiers answer reports (reported) or the identifiers listed (counted).",
+             ""]
     for r in rows:
         rep = r["repositories"]
         lines += ["<details>",
@@ -507,6 +517,8 @@ def _repo_lines(rows: list[dict]) -> list[str]:
             url = f"<{url}>" if url.startswith(("https://", "http://")) else ""
             base = f"`{_cell(x['base_url'])}`" if x.get("base_url") else ""
             n = "" if x.get("records") is None else f"{x['records']:,}"
+            if n and x.get("records_how") in ("reported", "counted"):
+                n += f" ({x['records_how']})"
             lines.append(f"| {i} | {_cell(x['name'])} | {url} | {base} | {n} "
                          f"| {_cell(x['source'])} |")
         lines += ["", "</details>", ""]

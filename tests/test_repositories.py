@@ -61,7 +61,52 @@ def test_a_single_repository_is_the_catalogue_itself():
     assert r["method"] == "self" and r["count"] == 1 and r["requests"] == 0
     assert r["repositories"][0] == {"name": "Agg", "url": "https://agg.example/",
                                     "base_url": OAI_ENDPOINT, "records": None,
-                                    "source": "the catalogue itself"}
+                                    "records_how": None, "source": "the catalogue itself"}
+
+
+def _lister(pages: list[list[str]], size: int | None = None, formats=("oai_dc",)):
+    """ListIdentifiers in pages of headers (a header is "" or "deleted")."""
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        p = request.url.params
+        calls.append(dict(p))
+        if p.get("verb") == "ListMetadataFormats":
+            body = "<ListMetadataFormats>" + "".join(
+                f"<metadataFormat><metadataPrefix>{f}</metadataPrefix></metadataFormat>"
+                for f in formats) + "</ListMetadataFormats>"
+        elif p.get("metadataPrefix") and p["metadataPrefix"] not in formats:
+            body = '<error code="cannotDisseminateFormat"/>'
+        else:
+            i = int(p.get("resumptionToken", 0))
+            cls = f' completeListSize="{size}"' if size is not None else ""
+            more = (f"<resumptionToken{cls}>{i + 1}</resumptionToken>" if i + 1 < len(pages)
+                    else "<resumptionToken/>")
+            heads = "".join(f'<header status="{h}"><identifier>x</identifier></header>' if h
+                            else "<header><identifier>x</identifier></header>" for h in pages[i])
+            body = f"<ListIdentifiers>{heads}{more}</ListIdentifiers>"
+        return httpx.Response(200, text=f'<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">'
+                                        f"{body}</OAI-PMH>")
+
+    return httpx.Client(transport=httpx.MockTransport(handler)), calls
+
+
+def test_a_single_repository_takes_the_record_total_its_catalogue_reports():
+    client, calls = _lister([[""] * 3, [""] * 3], size=123456)
+    r = repositories(_rp(), {"repositoryName": "Agg"}, client)
+    x = r["repositories"][0]
+    assert (x["records"], x["records_how"], r["requests"]) == (123456, "reported", 1)
+    assert calls == [{"verb": "ListIdentifiers", "metadataPrefix": "oai_dc"}]
+
+
+def test_without_a_reported_total_the_identifiers_are_counted_in_another_format():
+    client, calls = _lister([["", "deleted", ""], ["", ""]], formats=("oai_openaire",))
+    r = repositories(_rp(), {}, client)
+    x = r["repositories"][0]
+    assert (x["records"], x["records_how"]) == (4, "counted")
+    assert [c.get("verb") for c in calls] == ["ListIdentifiers", "ListMetadataFormats",
+                                              "ListIdentifiers", "ListIdentifiers"]
+    assert calls[2]["metadataPrefix"] == "oai_openaire" and r["notes"] == []
 
 
 def test_provenance_groups_records_by_their_innermost_origin():
@@ -157,6 +202,7 @@ def test_the_summary_counts_unique_repositories_and_contributing_nodes():
     assert [(n["node"], n["count"], n["catalogues"]) for n in s["nodes"]] == [
         ("cz", 2, ["NMD", "Other"]), ("dto", 1, ["Zenodo"])]
     lindat, zenodo = t["repositories"]
-    assert (lindat["name"], lindat["records"], len(lindat["found_by"])) == ("LINDAT", 10, 2)
+    assert (lindat["name"], lindat["records"], len(lindat["found_by"])) == ("LINDAT", 9, 2)
+    assert lindat["records_from"] == "NMD"  # the largest count, not the sum
     assert (zenodo["name"], zenodo["records"]) == ("Zenodo", 2)
     assert [f["catalogue"] for f in zenodo["found_by"]] == ["Zenodo", "NMD"]

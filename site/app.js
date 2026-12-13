@@ -140,12 +140,21 @@
     provenance: 'grouped by the records\' OAI-PMH provenance',
     'ckan-organizations': 'the aggregator\'s data providers (CKAN organizations)',
   };
+  // Where the number of records of a repository comes from.
+  const RECORDS_HOW = {
+    reported: 'reported by the catalogue',
+    counted: 'counted from its identifiers',
+    read: 'records read',
+    provider: 'aggregator\'s count',
+  };
   function reposRow(row) {
     const r = row.repositories;
     if (!r) return `<span class="probe-line">${row.probe ? 'Not listed: the probe did not answer' : 'Not listed in this run'}</span>`;
     const what = r.count === 1 ? 'unique repository' : 'unique repositories';
     const partial = !r.complete && r.records_declared != null ? ` · from ${r.records_read} of ${r.records_declared} records` : '';
-    const read = r.method === 'self' ? 'no further request'
+    const own = r.method === 'self' && r.repositories[0] ? r.repositories[0] : null;
+    const read = r.method === 'self'
+      ? (own && own.records != null ? `${own.records.toLocaleString('en')} records ${own.records_how === 'reported' ? 'reported' : 'counted'} · ${plural(r.requests, 'request')} · ${r.seconds}s` : `records not counted · ${plural(r.requests, 'request')}`)
       : `${r.records_read != null ? `${r.records_read.toLocaleString('en')} records · ` : ''}${plural(r.requests, 'request')} · ${r.seconds}s`;
     return `<div class="svc-sum">
         <span class="probe-line"><b class="svc-n">${r.count}</b> ${what}${partial}</span>
@@ -163,7 +172,7 @@
       <td data-label="Repository"><b>${esc(x.name)}</b></td>
       <td data-label="Repository URL">${link(x.url)}</td>
       <td data-label="OAI-PMH or source URL">${x.base_url ? `<div class="kd-url"><code>${esc(x.base_url)}</code></div>` : '<span class="kd-sub">–</span>'}</td>
-      <td class="kd-nw" data-label="Records">${x.records != null ? x.records.toLocaleString('en') : '<span class="kd-sub">–</span>'}</td>
+      <td class="kd-nw" data-label="Records">${x.records != null ? `${x.records.toLocaleString('en')}${RECORDS_HOW[x.records_how] ? `<div class="kd-sub">${RECORDS_HOW[x.records_how]}${x.records_from && x.found_by && x.found_by.length > 1 ? ` · ${esc(x.records_from)}` : ''}</div>` : ''}` : '<span class="kd-sub">–</span>'}</td>
       <td data-label="How found"><span class="kd-sub">${esc(x.source)}</span></td>
     </tr>`).join('');
   }
@@ -186,7 +195,7 @@
   function openRepos(row, opener) {
     const r = row.repositories;
     let meta = `How found: ${REPO_METHOD[r.method] || r.method}. `;
-    if (r.method === 'self') meta += 'Named by the catalogue\'s Identify answer (repositoryName); no further request.';
+    if (r.method === 'self') meta += `Named by the catalogue's Identify answer (repositoryName). Records: the total its ListIdentifiers answer reports (completeListSize), else the identifiers listed page by page, deleted ones left out; ${plural(r.requests, 'request')} (${r.seconds}s).`;
     else meta += `${r.records_read != null ? `${r.records_read.toLocaleString('en')} records read` : ''}${r.records_declared != null ? ` of ${r.records_declared.toLocaleString('en')} declared` : ''} in ${plural(r.requests, 'request')} (${r.seconds}s)${r.complete ? '' : ', partial'}. Sorted by number of records.`;
     fillRepoDialog({
       n: `${row.node_name} · Research Product Catalogue`,
@@ -228,7 +237,7 @@
       n: 'Research products · unique repositories',
       title: n ? `${n.count} unique ${n.count === 1 ? 'repository' : 'repositories'} · ${n.node_name}` : `${t.count} unique repositories · all ${t.nodes} nodes`,
       endpoint: n ? n.catalogues.join(' · ') : `${t.catalogues} Research Product Catalogues`,
-      meta: 'Merged across catalogues: a repository with the same homepage is listed once, its records added up. Sorted by number of records.',
+      meta: 'Merged across catalogues: a repository with the same homepage is listed once, with the largest record count found (the catalogues see the same records, so the counts are not added up), and under it the catalogue that gave it. Sorted by number of records.',
       notes: [], rows,
     }, opener);
   }
@@ -458,7 +467,7 @@
         sub: `pytest, same run: ${t.passed} passed, ${t.failed} failed, ${t.skipped} skipped. Failed tests are listed first.`,
         body: `<table class="kd-table"><thead><tr><th>#</th><th>Test</th><th>File</th><th>Outcome</th></tr></thead><tbody>${
           list.map((c, i) => `<tr><td class="kd-i">${i + 1}</td><td><code>${esc(c.name)}</code></td><td class="kd-nw"><code>${esc(c.file.replace(/^tests\./, ''))}.py</code></td><td><span class="td-outcome ${esc(c.outcome)}">${esc(OUTCOME[c.outcome] || c.outcome)}</span></td></tr>`).join('')
-        }</tbody></table><p class="td-src">What each test checks: see the <a href="#suite-h">Test suite</a> section below, or the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-34-tests" target="_blank" rel="noopener">documentation</a>.</p>`,
+        }</tbody></table><p class="td-src">What each test checks: see the <a href="#suite-h">Test suite</a> section below, or the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-36-tests" target="_blank" rel="noopener">documentation</a>.</p>`,
       };
     }
     return null;
@@ -607,7 +616,7 @@
     if (row) loadCheckInfo().then((d) => openCheck(row, Number(b.dataset.k), d, b));
   });
 
-  // Test descriptions, the same as docs/README.md "The 34 tests".
+  // Test descriptions, the same as docs/README.md "The 36 tests".
   let descriptions = null;
   function loadDescriptions() {
     if (!descriptions) {
