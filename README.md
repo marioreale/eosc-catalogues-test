@@ -68,7 +68,11 @@ Terra: 4, MTEP, NFDI4Earth, HAL and the Data Terra Service Database), or from
 their list of data providers (B2FIND: 95). A table at the end of the section,
 **Research products: unique repositories**, gives the total of unique
 repositories (a repository found by two catalogues, such as Zenodo, is counted
-once) and of contributing nodes, with a pop-up per node. See
+once) and of contributing nodes, with a pop-up per node. In the run of 13
+December 2026 the 13 Research Product Catalogues provided **110 unique data
+repositories** from **10 contributing nodes** (112 found; Zenodo and RODARE
+are each found by two catalogues and counted once): B2FIND 95, Data Terra 4,
+the Czech National Metadata Directory 3, and one each for the other ten. See
 [Repositories](docs/README.md#5-repositories), which explains how the repositories are found and counted.
 
 > **Note: how repositories are counted.** A repository is a distinct data
