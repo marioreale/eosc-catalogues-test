@@ -10,7 +10,7 @@
       ]
     },
     "node": {
-      "passes": "The node id is one of the 16 known EOSC Nodes, the same ids as in eosc-basic-compliance.",
+      "passes": "The node id is one of the 18 known EOSC Nodes: the 16 of eosc-basic-compliance, with the same ids, plus Latvia and Scholarly Commons.",
       "why": "The card can show the node's name, colour and logo, and results can be joined with the landing-page checks by node.",
       "tests": [
         "test_ids_are_unique_and_nodes_are_known",

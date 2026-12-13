@@ -61,7 +61,7 @@ the table below is the short version.
 | `type` | yes | `service-catalogue` or `research-product-catalogue` |
 | `protocol` | yes | `een-services-api` for a Service Catalogue, `oai-pmh` for a Research Product Catalogue |
 | `endpoint` | yes | The `https://` URL queried. For OAI-PMH, the base URL without `?verb=` |
-| `source` | yes | `production` (the production sheet), or an agreed exception: `resource-hub` (Poland) or `maintainer` (Latvia) |
+| `source` | yes | `production` (the production sheet), or an agreed exception: `resource-hub` (Poland) or `maintainer` (Latvia, Scholarly Commons, Life Sciences Connect) |
 | `website` | no | The human-facing catalogue site |
 | `display_endpoint` | no | The URL to show instead of `endpoint`, when they differ; explain it in `note` |
 | `listed` | no | What the production sheet says, quoted: `comment` and/or `evaluation_eosc_a` |
@@ -207,7 +207,8 @@ If the catalogue belongs to a node with no catalogue yet, register the node:
    `NODE_NAMES`. Without it, the "Node is a known EOSC Node" check fails on
    the card.
 2. `tests/test_config.py`: add the node id to `KNOWN_NODES`, if it is not
-   there yet. The 16 nodes of eosc-basic-compliance are already listed.
+   there yet. The 16 nodes of eosc-basic-compliance, Latvia and Scholarly Commons are
+   already listed (18).
 3. Logo (optional): add `site/logos/<node id>.png` (wide PNG, transparent or
    white background, about 680 × 100 px like the others; it is shown 30 px
    tall in a white box), and add the node id to the `LOGOS` list at the top of
@@ -225,7 +226,8 @@ The rule is that every endpoint comes from the production sheet
 
 1. set `source:` to where the endpoint comes from, for example `resource-hub`;
 2. add the node to `KNOWN_EXCEPTIONS` in `tests/test_config.py`
-   (`{"eosc-pl": "resource-hub", "eosc-lv": "maintainer"}` today), so the test accepts it;
+   (today `eosc-pl` with `resource-hub`, and `eosc-lv`, `scholarly-commons` and
+   `life-sciences-connect` with `maintainer`), so the test accepts it;
 3. for `resource-hub`, write the Hub record PID in `note`
    (`Hub record 21.11166/...`) and leave `listed` out: the Hub has no comment
    column. The configuration check and the test
@@ -251,13 +253,13 @@ Then update the same numbers where they are described:
 
 - `site/test-descriptions.json` (pop-ups of tests 1, 16 and 19);
 - `docs/README.md` (configuration section, diagrams, "The 19 tests");
-- `docs/img/overview.svg` ("23 entries · 14 nodes");
+- `docs/img/overview.svg` (the three sources, "25 entries · 16 nodes" and the two type counts);
 - `README.md` ("Status": the counts and the table of nodes and catalogues).
 
 With the current numbers, this lists every place to change:
 
 ```bash
-git grep -n -E "\b23\b|14 nodes|10 service|13 research" -- . ':!uv.lock' ':!*.png' ':!*.css' ':!results/'
+git grep -n -i -E "\b25\b|16 nodes|12 service|13 research|18 known" -- . ':!uv.lock' ':!*.png' ':!*.css' ':!results/'
 ```
 
 ### Check, commit and push

@@ -42,11 +42,12 @@ the [deployment guide](docs/deployment-guide.md).
 
 ## Status
 
-`catalogues.yaml` lists **23 catalogues of 14 nodes**: 10 Service Catalogues
+`catalogues.yaml` lists **25 catalogues of 16 nodes**: 12 Service Catalogues
 queried through the EOSC EU Node services API (`GET /services`) and 13 Research
 Product Catalogues queried through OAI-PMH.
 
-Every endpoint but Poland's and Latvia's comes from the production sheet
+Every endpoint but those of Poland, Latvia, Scholarly Commons and Life
+Sciences Connect comes from the production sheet
 `production_env_node_services.xlsx` (shared in October 2026): its "Service
 Catalogue registered" column (tab "Services") and its "Research Product
 Catalogue registered" column (tab "Research product catalogues"). Where the
@@ -63,6 +64,12 @@ Latvia's research product catalogue (DataverseLV, `dv.dataverse.lv/oai`) is
 not in the production sheet either; the maintainer added it on 3 December
 2026, after its Identify response confirmed the base URL.
 
+The Service Catalogues of EOSC Node Scholarly Commons
+(`eosc.scholarlycommons.eu/api/eosc/v1/services`) and EOSC Node Life Sciences
+Connect (`node.eosc-lifesciences-connect.eu/catalogue/services`) are not in
+the production sheet either; the maintainer added them on 13 December 2026,
+after both listings answered in the services API format.
+
 Left out: two rows of the research product tab that are web pages, not OAI-PMH
 endpoints (Finland's `metax.fairdata.fi`, Poland's `odis.ecudo.pl`).
 
@@ -78,8 +85,10 @@ endpoints (Finland's `metax.fairdata.fi`, Poland's `odis.ecudo.pl`).
 | Finland | `data.eosc.fi/v1/services` | |
 | GÉANT | `geant-node-catalogue.geant.org/services` | |
 | Italy | `gcat.d4science.org/.../EOSC-IT_Node/services` | CNR IRIS, IRIS AperTO (UniTo) (`/oai/openaire4`) |
+| Life Sciences Connect | `node.eosc-lifesciences-connect.eu/catalogue/services` (maintainer) | |
 | PaNOSC | `pan-training.eu/service-catalogue/api/v3/services` | RODARE (`rodare.hzdr.de/oai2d`) |
 | Latvia | | DataverseLV (`dv.dataverse.lv/oai`) (maintainer) |
+| Scholarly Commons | `eosc.scholarlycommons.eu/api/eosc/v1/services` (maintainer) | |
 | Poland | | Most Wiedzy (`mostwiedzy.pl/en/oai-pmh`), RepOD (`repod.icm.edu.pl/oai`), ROHub (`api.rohub.org/api/oai2d/`) (Resource Hub) |
 | Slovakia | `sc.eosc.sk/api/v1/services` | |
 

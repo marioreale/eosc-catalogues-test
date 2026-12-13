@@ -8,7 +8,8 @@
   // A self-contained copy of the page (results/index.html) embeds the logos as data URIs.
   const logoSrc = (node) => (window.EMBEDDED_LOGOS || {})[node] || `logos/${node}.png`;
   const LOGOS = new Set(['bbmri-eric', 'cern', 'eosc-cz', 'eosc-dto', 'data-terra', 'eosc-fi', 'panosc',
-    'eudat', 'egi', 'geant', 'eosc-pl', 'eosc-it', 'eosc-sk', 'eosc-lv']);
+    'eudat', 'egi', 'geant', 'eosc-pl', 'eosc-it', 'eosc-sk', 'eosc-lv', 'scholarly-commons',
+    'life-sciences-connect']);
   // Each logo links to the node's page, as linked from the node cards on
   // https://eosc.eu/building-the-eosc-federation (EOSC Nodes tab); it opens in a new tab.
   const NODE_PAGE = 'https://eosc.eu/building-the-eosc-federation/eosc-node-';
@@ -16,7 +17,8 @@
     'bbmri-eric': 'bbmri-eric', cern: 'cern', 'data-terra': 'data-terra', egi: 'egi',
     'eosc-cz': 'czechia', 'eosc-dto': 'digital-twin-of-the-ocean', 'eosc-fi': 'finland',
     'eosc-it': 'italy', 'eosc-lv': 'latvia', 'eosc-pl': 'poland', 'eosc-sk': 'slovakia', eudat: 'eudat',
-    geant: 'geant', panosc: 'panosc',
+    geant: 'geant', 'life-sciences-connect': 'life-sciences-connect', panosc: 'panosc',
+    'scholarly-commons': 'scholarly-commons',
   };
   const nodePage = (node) => (NODE_PAGES[node] ? NODE_PAGE + NODE_PAGES[node] : '');
   const $ = (s) => document.querySelector(s);

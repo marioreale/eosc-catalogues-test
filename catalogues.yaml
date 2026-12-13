@@ -18,7 +18,8 @@
 #             comment = its "Comments" column,
 #             evaluation_eosc_a = its "Evaluation / EOSC-A" column
 #   source    where the endpoint comes from: "production", "resource-hub"
-#             for the three Poland catalogues, or "maintainer" for Latvia
+#             for the three Poland catalogues, or "maintainer" for Latvia,
+#             Scholarly Commons and Life Sciences Connect
 #   note      anything a reader needs to know before trusting the entry
 #
 # Source: production_env_node_services.xlsx (shared in October 2026, a
@@ -37,9 +38,11 @@
 # evaluation column, so these entries quote nothing; the note gives the Hub
 # record PID.
 #
-# Exception, for Latvia only: the endpoint was given by the maintainer on
-# 3 December 2026 (source "maintainer"); it is not in the production sheet,
-# so the entry quotes nothing and its note says when it was added.
+# Exception, for Latvia, Scholarly Commons and Life Sciences Connect: the
+# endpoints were given by the maintainer (source "maintainer"), Latvia's on
+# 3 December 2026 and the two Service Catalogues on 13 December 2026; they are
+# not in the production sheet, so the entries quote nothing and their notes
+# say when they were added.
 #
 # Every endpoint below answered one request on 23 October or 4 November 2026
 # unless the note says otherwise. That shows the endpoint is up, nothing about
@@ -153,6 +156,34 @@ catalogues:
     note: >-
       Paginated: 17 services on 4 November 2026, 10 returned per page. Like
       Slovakia's, its envelope adds count, order, sort and version.
+
+  # Scholarly Commons and Life Sciences Connect: not in the production sheet;
+  # the endpoints were given by the maintainer.
+  - id: scholarly-commons-services
+    node: scholarly-commons
+    name: EOSC Node | Scholarly Commons Service Catalogue
+    type: service-catalogue
+    protocol: een-services-api
+    endpoint: https://eosc.scholarlycommons.eu/api/eosc/v1/services
+    website: https://eosc.scholarlycommons.eu/
+    source: maintainer
+    note: >-
+      Added on 13 December 2026 at the maintainer's request; not in the
+      production sheet. The listing answered the same day with 9 services in
+      one page; its envelope adds facets to total/from/to/results.
+
+  - id: life-sciences-connect-services
+    node: life-sciences-connect
+    name: EOSC Node | Life Sciences Connect Service Catalogue
+    type: service-catalogue
+    protocol: een-services-api
+    endpoint: https://node.eosc-lifesciences-connect.eu/catalogue/services
+    website: https://catalogue.eosc-lifesciences-connect.eu/
+    source: maintainer
+    note: >-
+      Added on 13 December 2026 at the maintainer's request; not in the
+      production sheet. The listing answered the same day with 1 service
+      (Galaxy Europe).
 
   # ------------------------------------------------------ research products
   - id: bbmri-eric-oai

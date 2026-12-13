@@ -27,7 +27,8 @@ import httpx
 from catalogue_check import __version__
 from catalogue_check.config import PROTOCOL_FOR_TYPE, Catalogue
 
-# Node ids and names of eosc-basic-compliance's nodes.yaml (16 nodes), plus Latvia.
+# Node ids and names of eosc-basic-compliance's nodes.yaml (16 nodes), plus Latvia
+# and Scholarly Commons.
 NODE_NAMES = {
     "bbmri-eric": "BBMRI-ERIC",
     "cern": "CERN",
@@ -46,6 +47,7 @@ NODE_NAMES = {
     "life-sciences-connect": "Life Sciences Connect",
     "eosc-de": "EOSC Node Germany",
     "eosc-lv": "EOSC Node Latvia",
+    "scholarly-commons": "EOSC Node Scholarly Commons",
 }
 
 OAI_NS = "{http://www.openarchives.org/OAI/2.0/}"

@@ -49,18 +49,19 @@ Both are rebuilt by every run of the "results page" workflow.
 
 ## The configuration file
 
-`catalogues.yaml` holds 23 catalogues from 14 EOSC Nodes:
+`catalogues.yaml` holds 25 catalogues from 16 EOSC Nodes:
 
-- 10 Service Catalogues, queried through the EOSC EU Node services API.
-- 12 Research Product Catalogues, queried through OAI-PMH.
+- 12 Service Catalogues, queried through the EOSC EU Node services API.
+- 13 Research Product Catalogues, queried through OAI-PMH.
 
 ```mermaid
 flowchart LR
     PS["Production sheet<br/>production_env_node_services.xlsx<br/>19 catalogues, 12 nodes"] --> Y
     RH["EOSC EU Node Resource Hub<br/>Data Sources<br/>3 catalogues, Poland"] --> Y
-    Y[("catalogues.yaml<br/>23 entries, 14 nodes")]
-    Y --> S["service-catalogue<br/>protocol: een-services-api"]
-    Y --> R["research-product-catalogue<br/>protocol: oai-pmh"]
+    MT["Given by the maintainer<br/>3 and 13 December 2026<br/>3 catalogues: Latvia,<br/>Scholarly Commons, Life Sciences Connect"] --> Y
+    Y[("catalogues.yaml<br/>25 entries, 16 nodes")]
+    Y --> S["12 service-catalogue<br/>protocol: een-services-api"]
+    Y --> R["13 research-product-catalogue<br/>protocol: oai-pmh"]
 ```
 
 Each entry has these fields:
@@ -209,7 +210,7 @@ new publication. A run whose results are unchanged commits nothing.
 sequenceDiagram
     participant Dev as Commit on main
     participant GH as GitHub Actions
-    participant Ep as Catalogue endpoints (23)
+    participant Ep as Catalogue endpoints (25)
     participant Rp as results/ in the repository
     participant Pg as GitHub Pages
     Dev->>GH: push
@@ -233,11 +234,11 @@ sequenceDiagram
 
 | # | Test | What it asserts | Why |
 |---|---|---|---|
-| 1 | `test_the_first_catalogues_are_configured` | There are 23 entries; 10 are Service Catalogues; there are 14 distinct nodes. | Any entry added or removed by mistake shows up as a failing count. |
-| 2 | `test_ids_are_unique_and_nodes_are_known` | No `id` appears twice, and every `node` is one of the 16 node ids of `eosc-basic-compliance`. | Results from the two projects can be joined by node. |
+| 1 | `test_the_first_catalogues_are_configured` | There are 25 entries; 12 are Service Catalogues; there are 16 distinct nodes. | Any entry added or removed by mistake shows up as a failing count. |
+| 2 | `test_ids_are_unique_and_nodes_are_known` | No `id` appears twice, and every `node` is one of the 18 known node ids: the 16 of `eosc-basic-compliance`, plus Latvia and Scholarly Commons. | Results from the two projects can be joined by node. |
 | 3 | `test_type_and_protocol_agree` | Each entry's `protocol` is the one its `type` requires. | A Service Catalogue is never probed with OAI-PMH, and the reverse. |
 | 4 | `test_endpoints_are_https_and_oai_bases_have_no_verb` | Every endpoint starts with `https://`; no OAI-PMH endpoint contains `verb=`. | The probe adds `?verb=Identify` itself; a copied request URL would break it. |
-| 5 | `test_every_entry_comes_from_the_production_sheet_but_known_exceptions` | `source` is `production` for every node except the known exceptions listed in `KNOWN_EXCEPTIONS` (today Poland, `resource-hub`, and Latvia, `maintainer`). `listed` holds only `comment` and `evaluation_eosc_a`. | Provenance stays explicit; only the production sheet's two columns are quoted. |
+| 5 | `test_every_entry_comes_from_the_production_sheet_but_known_exceptions` | `source` is `production` for every node except the known exceptions listed in `KNOWN_EXCEPTIONS` (today Poland, `resource-hub`, and Latvia, Scholarly Commons and Life Sciences Connect, `maintainer`). `listed` holds only `comment` and `evaluation_eosc_a`. | Provenance stays explicit; only the production sheet's two columns are quoted. |
 | 6 | `test_resource_hub_entries_quote_nothing_and_name_their_record` | There are exactly 3 Resource Hub entries. None has `listed`, and each `note` cites a `Hub record 21.11166/…` PID. | The Hub has no comment column, so nothing is attributed to it, and each entry can be traced. |
 | 7 | `test_a_display_endpoint_is_explained_in_the_note` | Only `eosc-cz-nmd-oai` has a `display_endpoint`. It differs from `endpoint`, and both URLs appear in the note. | Showing one URL while querying another is always disclosed. |
 | 8 | `test_bad_entries_are_rejected[…queried with]` | A Service Catalogue declared with `oai-pmh` is rejected. | Checks the type/protocol rule in `config.load()`. |
@@ -246,7 +247,7 @@ sequenceDiagram
 | 11 | `test_bad_entries_are_rejected[…without ?verb=]` | An OAI-PMH endpoint ending in `?verb=Identify` is rejected. | Base URLs only. |
 | 12 | `test_duplicate_ids_are_rejected` | Two entries with the same `id` are rejected. | Ids are keys on the page and in the JSON. |
 | 13 | `test_unknown_listed_fields_are_rejected` | `listed: {status: …}` is rejected. | Quotes are limited to the two production-sheet columns; for example, the sheet's status is not carried over. |
-| 14 | `test_every_known_node_has_a_display_name` | `NODE_NAMES` in `report.py` covers exactly the 16 known nodes. | Every card can show a readable node name. |
+| 14 | `test_every_known_node_has_a_display_name` | `NODE_NAMES` in `report.py` covers exactly the 18 known nodes. | Every card can show a readable node name. |
 
 Tests 8 to 11 are one parametrized test, `test_bad_entries_are_rejected`. Each
 case writes a small invalid file to a temporary directory and expects a
@@ -257,10 +258,10 @@ case writes a small invalid file to a temporary directory and expects a
 | # | Test | What it asserts | Why |
 |---|---|---|---|
 | 15 | `test_version` | `catalogue-check version` exits 0 and prints the package version. | The command-line tool installs and starts. |
-| 16 | `test_catalogues_lists_the_configured_ones` | `catalogue-check catalogues` exits 0, lists `bbmri-eric-services`, and ends with `23 catalogue(s): 10 service, 13 research product.` | The listing command reads the committed file and counts it correctly. |
+| 16 | `test_catalogues_lists_the_configured_ones` | `catalogue-check catalogues` exits 0, lists `bbmri-eric-services`, and ends with `25 catalogue(s): 12 service, 13 research product.` | The listing command reads the committed file and counts it correctly. |
 | 17 | `test_an_empty_list_is_reported` | An empty `catalogues: []` file prints `No catalogues configured yet.` and exits 0. | An empty file is reported, not treated as an error. |
 | 18 | `test_a_bad_file_is_a_configuration_error` | An entry with only an `id` makes the command exit with status 2. | A malformed file stops the tool with a distinct exit code. |
-| 19 | `test_report_without_probe_writes_per_catalogue_checks` | `catalogue-check report --no-probe` writes JSON with 23 catalogues. Each has a node name, no probe result, and all its configuration checks passing. | The results page's data file is built correctly, without using the network. |
+| 19 | `test_report_without_probe_writes_per_catalogue_checks` | `catalogue-check report --no-probe` writes JSON with 25 catalogues. Each has a node name, no probe result, and all its configuration checks passing. | The results page's data file is built correctly, without using the network. |
 
 On the [results page](https://marioreale.github.io/eosc-catalogues-test/),
 selecting a test in the Test suite list opens these descriptions. They are kept
