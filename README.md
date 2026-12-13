@@ -71,6 +71,18 @@ repositories (a repository found by two catalogues, such as Zenodo, is counted
 once) and of contributing nodes, with a pop-up per node. See
 [Repositories](docs/README.md#5-repositories), which explains how the repositories are found and counted.
 
+> **Note: how repositories are counted.** A repository is a distinct data
+> source behind a Research Product Catalogue. A catalogue that serves only its
+> own records counts as **1**. For an aggregator, the harvested records are
+> grouped by the source they declare: the OAI-PMH `<provenance>` origin
+> (`baseURL`), or a configured source label, which always counts as one
+> repository; for B2FIND, each data-provider organisation with at least one
+> record counts as one. Across catalogues, repository URLs are compared without
+> scheme, `www.` and trailing slash, so a repository found by two catalogues is
+> counted once. Only records actually harvested within the page and time limits
+> are counted. Full rules and commands to repeat the count are in
+> [Repositories](docs/README.md#5-repositories).
+
 Every endpoint but those of Poland, Latvia, Scholarly Commons and Life
 Sciences Connect comes from the production sheet
 `production_env_node_services.xlsx` (shared in October 2026): its "Service
