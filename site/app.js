@@ -387,6 +387,15 @@
     }</tbody></table>`;
   }
 
+  // The unique-repositories box is a link to the summary table at the end of
+  // the Research Product Catalogues section (#rp-summary), not a pop-up.
+  function repoKpi(sum) {
+    const t = sum && sum.total;
+    if (!t || !t.count) return kpi('k-rp', '–', 'unique repositories');
+    return `<a class="kpi kpi-btn k-rp" href="#rp-summary" title="Go to the table Research products: unique repositories">
+      <div class="v">${t.count}</div><div class="l">unique repositories · ${plural(t.nodes, 'node')}</div><span class="kpi-more" aria-hidden="true">Table ›</span></a>`;
+  }
+
   function kpiContent(key, data) {
     const rows = data.catalogues;
     const svc = rows.filter((r) => r.type === 'service-catalogue');
@@ -489,6 +498,7 @@
       kpi('k-svc', svc.length, 'Service Catalogues' + (svc.some((r) => r.inventory)
         ? ` · ${svc.reduce((n, r) => n + (r.inventory ? r.inventory.listed : 0), 0)} services` : ''), '', 'svc'),
       kpi('k-rp', rp.length, 'Research Product Catalogues', '', 'rp'),
+      repoKpi(data.repository_summary),
       kpi('', nodes.length, 'contributing nodes', nodeBar, 'nodes'),
       kpi(probed && up === probed ? 'k-pass' : 'k-fail', probed ? `${up}/${probed}` : '–', 'endpoints answered the probe', '', probed ? 'probe' : ''),
       t ? kpi(t.failed ? 'k-fail' : 'k-pass', `${t.passed}/${t.total}`, 'tests passed' + (cfgFail ? ` · ${cfgFail} config failures` : ''), '', 'tests')

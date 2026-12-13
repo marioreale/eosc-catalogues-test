@@ -583,14 +583,17 @@ the data in `results.json` as `repository_summary`.
 | CONFIG FAILS | At least one configuration check failed. |
 | NOT PROBED | The JSON was built with `--no-probe`. |
 
-The header counts catalogues, nodes, endpoints that answered, and tests passed. The test list
-comes from the JUnit XML of the same run. Selecting one of the five boxes opens a pop-up
-listing what it counts, from the same `results.json`:
+The header counts catalogues, unique repositories, nodes, endpoints that answered, and tests
+passed. The test list comes from the JUnit XML of the same run. Selecting one of the boxes
+opens a pop-up listing what it counts, from the same `results.json`; the unique repositories
+box instead goes to the table **Research products: unique repositories** at the end of the
+Research Product Catalogues section:
 
 | Box | Pop-up |
 |---|---|
 | Service Catalogues | Each Service Catalogue, its endpoint, its contributing node and the number of services it lists; selecting the number opens the list of its services. |
 | Research Product Catalogues | Each Research Product Catalogue, its OAI-PMH base URL, its contributing node and the number of repositories it provides; selecting the number opens the list of its repositories. |
+| unique repositories | No pop-up: a link to the table Research products: unique repositories (`#rp-summary`), which lists the unique repositories per node and in all, each row with its own pop-up. The box shows the total and the number of contributing nodes, from `repository_summary` in `results.json`. |
 | contributing nodes | Each node with the catalogues it contributes, marked Service or Research Product. |
 | endpoints answered the probe | Each endpoint queried, its node and the probe result (HTTP status, time); endpoints that did not answer first. |
 | tests passed | Each test case, its file and its outcome; failed tests first. |
