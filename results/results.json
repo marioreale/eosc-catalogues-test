@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-13T15:39:16Z",
+  "generated": "2026-12-13T16:27:00Z",
   "version": "0.1.0",
   "tests": {
-    "total": 23,
-    "passed": 23,
+    "total": 24,
+    "passed": 24,
     "failed": 0,
     "skipped": 0,
     "cases": [
@@ -121,11 +121,16 @@
         "name": "test_inventory_reports_a_listing_short_of_the_declared_total",
         "file": "tests.test_inventory",
         "outcome": "passed"
+      },
+      {
+        "name": "test_contacts_and_domains_of_the_services",
+        "file": "tests.test_inventory",
+        "outcome": "passed"
       }
     ]
   },
-  "commit": "2c31635ff66be45a1729092105bc1ff267e65a3b",
-  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/49128922424",
+  "commit": "17118aab55be7e97f8228d093b7d933bf151a8f6",
+  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/49134025748",
   "catalogues": [
     {
       "id": "bbmri-eric-services",
@@ -175,7 +180,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/services",
         "http_status": 200,
-        "seconds": 0.66,
+        "seconds": 1.35,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -190,7 +195,7 @@
         "listed": 6,
         "complete": true,
         "requests": 1,
-        "seconds": 0.16,
+        "seconds": 0.17,
         "notes": [],
         "services": [
           {
@@ -201,7 +206,14 @@
             "summary": "The BBMRI-ERIC Directory is a public metadata catalogue for discovering biobanks, collections, sample and data availability, and services across the BBMRI-ERIC network.",
             "domains": [
               "Medical and health sciences"
-            ]
+            ],
+            "categories": [
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:directory@helpdesk.bbmri-eric.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "bbmri-eric:serviceID:EU_Finder",
@@ -211,7 +223,11 @@
             "summary": "The BBMRI-ERIC Finder is an open-source, registered-user cohort discovery service that performs federated queries at participating sources and returns privacy-protected aggregate availability results.",
             "domains": [
               "Medical and health sciences"
-            ]
+            ],
+            "categories": [
+              "Applications"
+            ],
+            "contact": null
           },
           {
             "id": "bbmri-eric:serviceID:EU_Helpdesk",
@@ -221,7 +237,14 @@
             "summary": "The BBMRI-ERIC Helpdesk provides authenticated request tracking and support for users and operators of BBMRI-ERIC services.",
             "domains": [
               "Medical and health sciences"
-            ]
+            ],
+            "categories": [
+              "Consultancy and support"
+            ],
+            "contact": {
+              "url": "mailto:info@helpdesk.bbmri-eric.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "bbmri-eric:serviceID:EU_Locator",
@@ -231,7 +254,11 @@
             "summary": "The BBMRI-ERIC Locator provides registered users with real-time federated search for donor and sample availability, querying data at its sources and returning privacy-protected aggregate results.",
             "domains": [
               "Medical and health sciences"
-            ]
+            ],
+            "categories": [
+              "Applications"
+            ],
+            "contact": null
           },
           {
             "id": "bbmri-eric:serviceID:EU_Monitoring",
@@ -241,7 +268,11 @@
             "summary": "BBMRI-ERIC Monitoring provides a public service-availability and response-time status page for BBMRI-ERIC services, presented with Upptime.",
             "domains": [
               "Medical and health sciences"
-            ]
+            ],
+            "categories": [
+              "Operations and infrastructure management services"
+            ],
+            "contact": null
           },
           {
             "id": "bbmri-eric:serviceID:EU_Negotiator",
@@ -251,7 +282,11 @@
             "summary": "The BBMRI-ERIC Negotiator is an authenticated and authorized communication platform for requesting access to sensitive data and services and for tracking negotiations with resource providers.",
             "domains": [
               "Medical and health sciences"
-            ]
+            ],
+            "categories": [
+              "Applications"
+            ],
+            "contact": null
           }
         ]
       }
@@ -304,7 +339,7 @@
       "probe": {
         "url": "https://data.eosc.fi/v1/services",
         "http_status": 200,
-        "seconds": 1.67,
+        "seconds": 1.25,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -319,7 +354,7 @@
         "listed": 8,
         "complete": true,
         "requests": 1,
-        "seconds": 0.18,
+        "seconds": 0.19,
         "notes": [],
         "services": [
           {
@@ -330,7 +365,15 @@
             "summary": "Data discovery and access dervice of aquatic data",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Publishing discovery",
+              "Storage services"
+            ],
+            "contact": {
+              "url": "mailto:info@geoportti.fi",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "urn:nbn:fi:csc-202411000283708",
@@ -340,7 +383,16 @@
             "summary": "Integrated services for storing, publishing and sharing research data",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Publishing discovery",
+              "Data management curation",
+              "Storage services"
+            ],
+            "contact": {
+              "url": "mailto:servicedesk@csc.fi",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "urn:nbn:fi:csc-202602000317128",
@@ -350,7 +402,14 @@
             "summary": "An open service for validating your files against open file format standards.",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Research assessment monitoring"
+            ],
+            "contact": {
+              "url": "mailto:pas-support@csc.fi",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "urn:nbn:fi:csc-202603000318377",
@@ -360,7 +419,14 @@
             "summary": "Finto is a thesaurus and ontology service free for all users.",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Publishing discovery"
+            ],
+            "contact": {
+              "url": "mailto:finto-posti@helsinki.fi",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "doi.org/10.17616/R32K89",
@@ -370,7 +436,18 @@
             "summary": "From research data to shared knowledge",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Publishing discovery",
+              "Data management curation",
+              "Data processing analysis",
+              "Storage services",
+              "Science gateways"
+            ],
+            "contact": {
+              "url": "mailto:support@nomad-lab.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "urn:nbn:fi:csc-202402000273195",
@@ -380,7 +457,14 @@
             "summary": "An open service for downloading and sharing spatial data",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Publishing discovery"
+            ],
+            "contact": {
+              "url": "mailto:servicedesk@csc.fi",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "urn:nbn:fi:csc-202510000316004",
@@ -390,7 +474,15 @@
             "summary": "Research.fi gathers and shares information about research and researchers in Finland.",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Research assessment monitoring",
+              "Publishing discovery"
+            ],
+            "contact": {
+              "url": "mailto:tiedejatutkimus@csc.fi",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "urn:nbn:fi:csc-202510000315997",
@@ -400,7 +492,16 @@
             "summary": "The Language Bank of Finland hosts digital language resources and related tools for research",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Publishing discovery",
+              "Data processing analysis",
+              "Science gateways"
+            ],
+            "contact": {
+              "url": "mailto:kielipankki@csc.fi",
+              "kind": "helpdesk email"
+            }
           }
         ]
       }
@@ -453,7 +554,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services",
         "http_status": 200,
-        "seconds": 2.92,
+        "seconds": 1.85,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -468,7 +569,7 @@
         "listed": 34,
         "complete": true,
         "requests": 2,
-        "seconds": 1.28,
+        "seconds": 1.03,
         "notes": [
           "The server ignored the from parameter; the listing relied on quantity"
         ],
@@ -481,7 +582,14 @@
             "summary": "Beacon containing ARGO (including euro-argo) data",
             "domains": [
               "Engineering and technology"
-            ]
+            ],
+            "categories": [
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:info@maris.nl",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:beacon_-_cmems_bgc",
@@ -491,7 +599,14 @@
             "summary": "The CMEMS Global Ocean Delayed Mode Biogeochemical product is the Copernicus Marine in-situ biogeochemical collection, providing quality-controlled global ocean observations for carbon, chlorophyll, nutrients and oxygen. Distributed under …",
             "domains": [
               "Engineering and technology"
-            ]
+            ],
+            "categories": [
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:info@maris.nl",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:beacon_cora-pr",
@@ -501,7 +616,14 @@
             "summary": "The CORA in-situ collection is the Copernicus Marine Service reference collection of global in-situ ocean temperature and salinity observations, produced by Coriolis/Ifremer for ocean reanalysis and validation activities. It brings …",
             "domains": [
               "Engineering and technology"
-            ]
+            ],
+            "categories": [
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:info@maris.nl",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:beacon_cora-ts",
@@ -511,7 +633,14 @@
             "summary": "The CORA in-situ collection is the Copernicus Marine Service reference collection of global in-situ ocean temperature and salinity observations, produced by Coriolis/Ifremer for ocean reanalysis and validation activities. It brings …",
             "domains": [
               "Engineering and technology"
-            ]
+            ],
+            "categories": [
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:info@maris.nl",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:beacon_-_emodnet_chemistry",
@@ -521,7 +650,14 @@
             "summary": "The EMODnet Chemistry eutrophication dataset product is a harmonised marine chemistry collection covering eutrophication-relevant observations across all European sea regions. It brings together validated and quality-controlled …",
             "domains": [
               "Engineering and technology"
-            ]
+            ],
+            "categories": [
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:info@maris.nl",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:beacon_-_merged_eutrophicaton",
@@ -531,7 +667,14 @@
             "summary": "The Merged Eutrophication Beacon instance contains data from the World Ocean Database, EMODnet Chemistry and CMEMS BGC. The data from these BDI's have been merged & harmonized together using vocabulary rules from the NERC vocab server. All …",
             "domains": [
               "Engineering and technology"
-            ]
+            ],
+            "categories": [
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:info@maris.nl",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:beacon_-_merged_t_s",
@@ -541,7 +684,14 @@
             "summary": "The Merged T&S Beacon instance contains data from the World Ocean Database, SeaDataNet CDI, Argo and CMEMS CORA. The data from these BDI's have been merged & harmonized together using vocabulary rules from the NERC vocab server. All of …",
             "domains": [
               "Engineering and technology"
-            ]
+            ],
+            "categories": [
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:info@maris.nl",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:beacon_-_seadatanet_cdi",
@@ -551,7 +701,14 @@
             "summary": "The SeaDataNet Common Data Index is a harmonised collection of marine and oceanographic datasets and dataset metadata, describing datasets from distributed data centres across Europe and adjacent sea regions. It provides discovery …",
             "domains": [
               "Engineering and technology"
-            ]
+            ],
+            "categories": [
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:info@maris.nl",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:beacon_-_world_ocean_database",
@@ -561,7 +718,14 @@
             "summary": "The World Ocean Database is NOAA’s flagship collection of oceanographic profile data, containing over 20 million NetCDF datasets from decades of global ocean observations. All of these datasets have been made available via the Beacon Data …",
             "domains": [
               "Engineering and technology"
-            ]
+            ],
+            "categories": [
+              "Data management"
+            ],
+            "contact": {
+              "url": "mailto:info@maris.nl",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:carbon_data_notebooks",
@@ -571,7 +735,14 @@
             "summary": "Search and download inorganic carbon EOV data from multiple sources, made simpler",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:bcdc@uib.no",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:carbon-plankton_dynamics_vlab",
@@ -581,7 +752,14 @@
             "summary": "This VLab provides a service to analyze the relative contribution of the drivers in phytoplankton dynamics in the Belgium part of the North Sea and the northern Adriatic Sea. The Nutrient-Phytoplankton-Zooplankton-Detritus (NPZD) model is …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:coastal_currents_from_observations_vlab",
@@ -591,7 +769,14 @@
             "summary": "Integrating diverse ocean current data into coherent, science-ready maps",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:cw_duplicates_tool",
@@ -601,7 +786,14 @@
             "summary": "duplicate detection",
             "domains": [
               "Other"
-            ]
+            ],
+            "categories": [
+              "Data management"
+            ],
+            "contact": {
+              "url": "mailto:software@pokapok.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:cw_duplicate_detection_tool_deployed_on_physical_workbench",
@@ -611,7 +803,14 @@
             "summary": "duplicate detection",
             "domains": [
               "Other"
-            ]
+            ],
+            "categories": [
+              "Data management"
+            ],
+            "contact": {
+              "url": "mailto:software@pokapok.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:d4science_cloud_computing_platform_ccp_",
@@ -623,7 +822,14 @@
               "Agricultural sciences",
               "Engineering and technology",
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:d4science_galaxy",
@@ -635,7 +841,14 @@
               "Agricultural sciences",
               "Engineering and technology",
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:d4science_jupyterlab",
@@ -647,7 +860,14 @@
               "Agricultural sciences",
               "Engineering and technology",
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:d4science_rstudio",
@@ -659,7 +879,14 @@
               "Natural sciences",
               "Agricultural sciences",
               "Engineering and technology"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:workspace",
@@ -669,7 +896,14 @@
             "summary": "Personal and collaborative storage space for users to manage their research products (data, software code, documents)",
             "domains": [
               "Engineering and technology"
-            ]
+            ],
+            "categories": [
+              "Data management"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:ecosystem_workbench_vlab_description",
@@ -679,7 +913,14 @@
             "summary": "Transform diverse plankton observations into comparable, quality-controlled biogeographic products for assessing marine ecosystems across space and time",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": {
+              "url": "mailto:alexandre.schickele@usys.ethz.ch",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:eutrophication_workbench_vlab",
@@ -689,7 +930,14 @@
             "summary": "Your gateway to Essential Ocean Variables (EOVs) for assessing eutrophication across global oceans",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:fileforge_in_eutrophication_workbench_ccp",
@@ -699,7 +947,14 @@
             "summary": "This tool converts Parquet datasets into multiple output formats, including Parquet, ODV Spreadsheet collections, and NetCDF files. During the conversion process, predefined data-processing operations can be applied to prepare and enrich …",
             "domains": [
               "Other"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:sismer@ifremer.fr",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:fileforge_on_physics_workbench_ccp",
@@ -709,7 +964,14 @@
             "summary": "This tool converts Parquet datasets into multiple output formats, including Parquet, ODV Spreadsheet collections, and NetCDF files. During the conversion process, predefined data-processing operations can be applied to prepare and enrich …",
             "domains": [
               "Other"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:sismer@ifremer.fr",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:global_fisheries_atlas_vlab",
@@ -719,7 +981,14 @@
             "summary": "Empowering sustainable fisheries through global knowledge",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:integration_of_coastal_oceans_observations_along_europe_vlab",
@@ -729,7 +998,14 @@
             "summary": "Connecting coastal observations for a smarter, sustainable European ocean",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:marine_environmental_indicators_mei_vlab",
@@ -739,7 +1015,14 @@
             "summary": "Transforming ocean data into actionable environmental intelligence",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:mei_generator",
@@ -749,7 +1032,14 @@
             "summary": "Extract new knowledge from our environment",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:oclab@cmcc.it",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:minmax_alerts_tool_deployed_on_physical_workbench",
@@ -759,7 +1049,14 @@
             "summary": "Bad data detection",
             "domains": [
               "Other"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:software@pokapok.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:oceanpatterns",
@@ -769,7 +1066,14 @@
             "summary": "A notebook for Ocean Patterns",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:kevin.balem@ifremer.fr",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:oceanregimes_notebooks",
@@ -779,7 +1083,14 @@
             "summary": "A notebook for Ocean Regimes",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:kevin.balem@ifremer.fr",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:physics_workbench_lab",
@@ -789,7 +1100,14 @@
             "summary": "The Physics Workbench Lab (PWB) enables users to integrate Temperature and Salinity data from four Blue Data Infrastructures (BDIs): SeaDataNet, Copernicus Marine Service (CORA product), EuroArgo and World Ocean Database. The data …",
             "domains": [
               "Other"
-            ]
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:storm_severity_index_ssi_notebook_",
@@ -799,7 +1117,14 @@
             "summary": "The Dutch national weather service",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:janwillem.noteboom@knmi.nl",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:webodv_in_eutrophication-workbench",
@@ -809,7 +1134,14 @@
             "summary": "webODV brings the powerful analysis and visualization capabilities of Ocean Data View (ODV) into the Blue-Cloud Virtual Research Environment as a fully browser-based service. Within Blue-Cloud, the new ReadWrite webODV provides each user …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:sebastian.mieruch@awi.de",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-Node-DTO:webodv_in_physics-workbench",
@@ -819,7 +1151,14 @@
             "summary": "webODV brings the powerful analysis and visualization capabilities of Ocean Data View (ODV) into the Blue-Cloud Virtual Research Environment as a fully browser-based service. Within Blue-Cloud, the new ReadWrite webODV provides each user …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:sebastian.mieruch@awi.de",
+              "kind": "helpdesk email"
+            }
           }
         ]
       }
@@ -872,7 +1211,7 @@
       "probe": {
         "url": "https://sc.eosc.sk/api/v1/services",
         "http_status": 200,
-        "seconds": 0.71,
+        "seconds": 0.72,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -899,7 +1238,15 @@
             "domains": [
               "Medical and health sciences",
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Applications",
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:gos@cusp.uniba.sk",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "urn:uuid:abe193c2-2f86-4fe6-bc08-d6305bfe0f90",
@@ -910,7 +1257,15 @@
             "domains": [
               "Agricultural sciences",
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Applications",
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk.eosc@cvtisr.sk",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "urn:uuid:a027264f-8525-4130-9f45-e0729fbaf89f",
@@ -920,7 +1275,15 @@
             "summary": "Slovak CRIS - Current Research Information System",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Instrument and equipment",
+              "Other"
+            ],
+            "contact": {
+              "url": "mailto:skcris.admin@cvtisr.sk",
+              "kind": "helpdesk email"
+            }
           }
         ]
       }
@@ -973,7 +1336,7 @@
       "probe": {
         "url": "https://services.earth-data.eu/services",
         "http_status": 200,
-        "seconds": 0.76,
+        "seconds": 0.63,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -988,7 +1351,7 @@
         "listed": 21,
         "complete": true,
         "requests": 2,
-        "seconds": 0.3,
+        "seconds": 0.31,
         "notes": [],
         "services": [
           {
@@ -999,7 +1362,11 @@
             "summary": "Our platform provides centralized Authentication and Authorization Infrastructure (AAI) and Single Sign-On (SSO) services based on Keycloak. Keycloak acts as the central identity provider, enabling users to authenticate once and securely …",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Infrastructure operations services"
+            ],
+            "contact": null
           },
           {
             "id": "f990057f-d665-4611-ba68-f715229a8b19",
@@ -1009,7 +1376,11 @@
             "summary": "The ACMCC Network Visualization Tool allows users to visualise ACSM and aethalometer data from stations belonging to the ACMCC network. MODIS data can be overlaid on the map.",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data processing analysis"
+            ],
+            "contact": null
           },
           {
             "id": "4f41b6e4-c4c2-45f3-9652-65bd509e4678",
@@ -1019,7 +1390,11 @@
             "summary": "The LIDAR Panel is a web application that displays quicklooks corresponding to daily LIDAR L1 products generated and hosted at AERIS/ICARE from raw data sent by a variety of stations. For a given date, users can choose to display RCS or …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data processing analysis"
+            ],
+            "contact": null
           },
           {
             "id": "8b3bb343-b5e2-4555-92ea-0b04c23d3328",
@@ -1029,7 +1404,11 @@
             "summary": "The colocation service allows users to directly find satellite product files or extract their data matching arbitrary temporal and spatial criteria.",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data processing analysis"
+            ],
+            "contact": null
           },
           {
             "id": "596ee687-3464-4d72-b4a6-f46a523b42ba",
@@ -1039,7 +1418,11 @@
             "summary": "Stations Hub is a web visualisation tool for ground-based in-situ and remote sensing measurements of atmospheric properties hosted at AERIS/ICARE. The referenced database encompasses data from a list of supported fixed and mobile platforms …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data processing analysis"
+            ],
+            "contact": null
           },
           {
             "id": "1e7dbaad-0ba2-4305-9edc-f73b89f7624e",
@@ -1049,7 +1432,11 @@
             "summary": "The AERIS catalogue contains all data available from the AERIS Data and Services Centre. It consists of: - A common metadata database fed by its constituent data and service centres - A user interface with full-text or multi-criteria …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management curation"
+            ],
+            "contact": null
           },
           {
             "id": "f2bbdb9c-59ea-441a-a90f-0dc03b2c546b",
@@ -1059,7 +1446,11 @@
             "summary": "The THEIA catalogue provides access to all collections and datasets (satellite, airborne, drone, in situ) used by the Land Surfaces scientific community (biosphere and hydrosphere). It informs as well on their links with national and …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management curation"
+            ],
+            "contact": null
           },
           {
             "id": "406c61a9-99d8-493b-9b45-59c0c02617b7",
@@ -1069,7 +1460,12 @@
             "summary": "Data access API for the discovery and retrieval of 1D and 2D data hosted at AERIS/ICARE. Users can request file metadata and extract data using a variety of filters. Supported products include all ground-based data, coming from several …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Other",
+              "Publishing discovery"
+            ],
+            "contact": null
           },
           {
             "id": "9d8f7fcc-1244-441e-ac75-b0684f923762",
@@ -1079,7 +1475,11 @@
             "summary": "The on-demand computation service DSM-OPT (Digital Surface Models from OPTical stereoscopic very-high resolution imagery) is a DataTerra service operated jointly by Dinamis, FormaTerre and THEIA and operated by the CDS-EOST-A2S (Unistra) …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data processing analysis"
+            ],
+            "contact": null
           },
           {
             "id": "7d8d4912-270d-4902-89ce-1aea90ad3d6d",
@@ -1089,7 +1489,11 @@
             "summary": "The main goal of ECCAD (Emissions of atmospheric Compounds and Compilation of Ancillary Data) is to provide scientific and policy users with datasets of surface emissions of atmospheric compounds, and ancillary data needed to estimate or …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management curation"
+            ],
+            "contact": null
           },
           {
             "id": "058f8a6a-fd57-42d4-b0fc-7c8296af5153",
@@ -1099,7 +1503,12 @@
             "summary": "Galaxy Ecology initiative is a community effort to coordinate developments of Galaxy tools, workflows and tutorials dedicated to Biodiversity data access, management, visualization and analysis. Users can access Galaxy Ecology tools on …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Science gateways",
+              "Compute services"
+            ],
+            "contact": null
           },
           {
             "id": "baf92fec-79b2-42d6-be4f-3a524bc074f1",
@@ -1109,7 +1518,12 @@
             "summary": "GESS is an open-source, web based, platform for scientific data process. It comes from Galaxy Project, specifically designed to support research in Earth system sciences. It enables researchers to integrate, analyze, and visualize diverse …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Science gateways",
+              "Compute services"
+            ],
+            "contact": null
           },
           {
             "id": "f262cf89-ea79-408c-8ced-cfa63f85c4de",
@@ -1120,7 +1534,11 @@
             "domains": [
               "Generic",
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management curation"
+            ],
+            "contact": null
           },
           {
             "id": "0f38021c-32c7-446c-abfb-5c090f21affb",
@@ -1130,7 +1548,11 @@
             "summary": "The Geodesy Plotter is an online visualization and access service for geodetic products developed by the French Solid Earth community. It provides interactive exploration, comparison, download, and API-based access to GNSS time series and …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data processing analysis"
+            ],
+            "contact": null
           },
           {
             "id": "6edfc640-70e4-4937-a6a6-b9f2958a8653",
@@ -1140,7 +1562,12 @@
             "summary": "The IAGOS Footprints Service allows a user to explore tropospheric vertical profiles of carbon monoxide mixing ratios (measured by IAGOS) in conjunction with source attribution data (calculated using the SOFT-IO model, cf. Sauvage et al …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data processing analysis",
+              "Compute services"
+            ],
+            "contact": null
           },
           {
             "id": "319e4e87-4346-4d35-9e85-692caa78ffbe",
@@ -1150,7 +1577,11 @@
             "summary": "The ODATIS data and product catalog enables users to discover datasets provided by the national community and their links to international programs. This catalog offers several data access service tools: a search service with selection …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management curation"
+            ],
+            "contact": null
           },
           {
             "id": "53356f1e-ddc5-4a43-ae98-fb23cf6479ca",
@@ -1160,7 +1591,11 @@
             "summary": "The ODATIS Cluster resource catalog brings together the software, code, tools, applications, materials, training courses, and other resources offered by the French marine scientific community.",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management curation"
+            ],
+            "contact": null
           },
           {
             "id": "c7547ed9-2844-4dc1-9412-3924072fa5a1",
@@ -1170,7 +1605,12 @@
             "summary": "SEANOE Images is a platform for the storage, dissemination and promotion of scientific images and videos dedicated to marine sciences. It hosts, in particular, imagery collected from underwater vehicles, drones, seabed observatories and …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management curation",
+              "Other"
+            ],
+            "contact": null
           },
           {
             "id": "bd1d748f-4f23-4fb2-9db7-9f0ba2a1e1db",
@@ -1180,7 +1620,11 @@
             "summary": "Seanoe (SEA scieNtific Open data Edition) is a publisher of scientific data in the field of marine sciences. It is operated by Ifremer (http://wwz.ifremer.fr/). Data published by SEANOE are available free. They can be used in accordance …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Publishing discovery"
+            ],
+            "contact": null
           },
           {
             "id": "bd3d9830-0688-4fe2-9581-61e885e82307",
@@ -1190,7 +1634,12 @@
             "summary": "The Volcano Space Observatory Portal hosts several open-access services for the near-real time monitoring of volcanic activity and multi-scale impacts of volcanic activity on atmospheric composition, air quality, aviation safety, volcanic …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Other",
+              "Compute services"
+            ],
+            "contact": null
           },
           {
             "id": "e157f34b-bbf8-4780-adcd-f61ecb392035",
@@ -1200,7 +1649,12 @@
             "summary": "The portal allows for jointly analysing a broad panel of satellite and ground-based active and passive remote sensing observations of both volcanic gas and particles, as well as in-situ ground air quality monitoring measurements to detect …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Publishing discovery",
+              "Compute services"
+            ],
+            "contact": null
           }
         ]
       }
@@ -1253,7 +1707,7 @@
       "probe": {
         "url": "https://portal.eudat.eu/api/services",
         "http_status": 200,
-        "seconds": 0.64,
+        "seconds": 0.63,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1279,7 +1733,14 @@
             "summary": "Identity and authorisation",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Security and identity"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@eudat.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "eudat-node:servicebundle:968d4bb002fb48579bbb6467b4fc9c41",
@@ -1289,7 +1750,15 @@
             "summary": "Secure sync and share service for research data",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Data",
+              "Data storage"
+            ],
+            "contact": {
+              "url": "mailto:support@eudat.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "eudat-node:servicebundle:57fc725ac1e74985a655172764edb39d",
@@ -1299,7 +1768,14 @@
             "summary": "Find research data",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Aggregators and integrators"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@eudat.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "eudat-node:servicebundle:9477e075eb1848eea6b070d6b36c87a7",
@@ -1309,7 +1785,14 @@
             "summary": "Persistent identifier service based on the Handle System",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Data management"
+            ],
+            "contact": {
+              "url": "mailto:support@eudat.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "eudat-node:servicebundle:bf22878f11b444efb9b30e64f18bccf1",
@@ -1319,7 +1802,15 @@
             "summary": "Keep research data safe via data management policies",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Data management",
+              "Data storage"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@eudat.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "eudat-node:servicebundle:64a2e17802384b46857af14829a41f76",
@@ -1329,7 +1820,16 @@
             "summary": "Publish your research data with persistent identifiers",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Data",
+              "Data management",
+              "Data storage"
+            ],
+            "contact": {
+              "url": "mailto:support@eudat.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "eudat-node:servicebundle:12c9bfa73ef74b738b3bbe31260caf5d",
@@ -1339,7 +1839,14 @@
             "summary": "Register your DOIs with EUDAT DataCite Consortium",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Scholarly communication"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@eudat.eu",
+              "kind": "helpdesk email"
+            }
           }
         ]
       }
@@ -1392,7 +1899,7 @@
       "probe": {
         "url": "https://geant-node-catalogue.geant.org/services",
         "http_status": 200,
-        "seconds": 0.63,
+        "seconds": 0.76,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1418,7 +1925,14 @@
             "summary": "Access your institute's network or the Internet using an encrypted connection",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Security and identity"
+            ],
+            "contact": {
+              "url": "mailto:help@geant.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "geantnode:service:1",
@@ -1428,7 +1942,14 @@
             "summary": "Supporting high volume high performance data transfer requirements",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Network"
+            ],
+            "contact": {
+              "url": "https://network.geant.org/contact-the-dtn-tf-team/",
+              "kind": "helpdesk page"
+            }
           },
           {
             "id": "geantnode:service:4",
@@ -1438,7 +1959,14 @@
             "summary": "GÉANT organises a range of security training events to support its community",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Education and training"
+            ],
+            "contact": {
+              "url": "https://geant.org/contact/",
+              "kind": "helpdesk page"
+            }
           },
           {
             "id": "geantnode:service:2",
@@ -1448,7 +1976,14 @@
             "summary": "Real-time, multi-domain performance monitoring",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Network"
+            ],
+            "contact": {
+              "url": "https://network.geant.org/contact-the-perfsonar-team/",
+              "kind": "helpdesk page"
+            }
           }
         ]
       }
@@ -1501,7 +2036,7 @@
       "probe": {
         "url": "https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services",
         "http_status": 200,
-        "seconds": 2.0,
+        "seconds": 1.68,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1516,7 +2051,7 @@
         "listed": 16,
         "complete": true,
         "requests": 1,
-        "seconds": 0.16,
+        "seconds": 0.17,
         "notes": [],
         "services": [
           {
@@ -1527,7 +2062,11 @@
             "summary": "Enabling Secure Access and Collaboration Across Research Services",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Security and identity"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:cloud-compute",
@@ -1537,7 +2076,14 @@
             "summary": "Run virtual machines on-demand with complete control over computing resources",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Compute"
+            ],
+            "contact": {
+              "url": "mailto:cloud-compute-support@mailman.egi.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "egi-node:external:cloud-container-compute",
@@ -1547,7 +2093,11 @@
             "summary": "Run containerized applications at scale",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Compute"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:data-transfer",
@@ -1557,7 +2107,11 @@
             "summary": "Transfer large sets of data from one storage location to another",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Data management"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:datahub",
@@ -1567,7 +2121,11 @@
             "summary": "Access key scientific datasets scalably",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Data management"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:fitsm-training",
@@ -1577,7 +2135,11 @@
             "summary": "Learn how to manage IT services with a pragmatic and lightweight standard",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Education and training"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:high-throughput-compute",
@@ -1587,7 +2149,11 @@
             "summary": "Execute thousands of computational tasks to analyse large datasets",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Compute"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:infrastructure-manager",
@@ -1597,7 +2163,11 @@
             "summary": "Use cloud orchestrator to deploy and configure complex virtual infrastructures",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Compute"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:iso-27001-training",
@@ -1607,7 +2177,11 @@
             "summary": "A systematic approach to managing sensitive company information so that it remains secure",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Education and training"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:notebooks",
@@ -1617,7 +2191,11 @@
             "summary": "Create interactive documents with live code, visualisations and narrative text powered by the Jupyter technology",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:online-storage",
@@ -1627,7 +2205,11 @@
             "summary": "Store, share and access your files on a global scale",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Data storage"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:replay",
@@ -1637,7 +2219,11 @@
             "summary": "Reproduce and share research on a notebooks-based platform",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:secret-store",
@@ -1647,7 +2233,11 @@
             "summary": "Easily retrieve, manage, and rotate credentials, API keys, and other secrets through their lifecycle.",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Security and identity"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:software-distribution",
@@ -1657,7 +2247,11 @@
             "summary": "Publish and access software efficiently across multiple sites",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Compute"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:training-infrastructure",
@@ -1667,7 +2261,11 @@
             "summary": "Dedicated cloud compute and online storage for training and education",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Compute"
+            ],
+            "contact": null
           },
           {
             "id": "egi-node:external:workload-manager",
@@ -1677,7 +2275,11 @@
             "summary": "Manage computing workloads in an efficient way",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Compute"
+            ],
+            "contact": null
           }
         ]
       }
@@ -1730,7 +2332,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services",
         "http_status": 200,
-        "seconds": 1.35,
+        "seconds": 1.3,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1759,7 +2361,14 @@
               "Engineering and technology",
               "Agricultural sciences",
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-IT_Node:d4science_jupyterlab",
@@ -1771,7 +2380,14 @@
               "Natural sciences",
               "Engineering and technology",
               "Agricultural sciences"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-IT_Node:d4science_rstudio",
@@ -1783,7 +2399,14 @@
               "Engineering and technology",
               "Agricultural sciences",
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data analysis"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-IT_Node:d4science_file_sync_share",
@@ -1793,7 +2416,14 @@
             "summary": "Personal and collaborative storage space for users to manage their research products (data, software code, documents)",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Data management"
+            ],
+            "contact": {
+              "url": "mailto:support@d4science.org",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-IT_Node:iris_aperto",
@@ -1803,7 +2433,14 @@
             "summary": "Institutional repository at the University of Turin (UniTO). IRIS AperTO hosts metadata and if possibile the Open Access version of the Univeristy scientific publications.",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Scholarly communication"
+            ],
+            "contact": {
+              "url": "mailto:catalogo-ricerca@unito.it",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "EOSC-IT_Node:iris_cnr",
@@ -1813,7 +2450,14 @@
             "summary": "Consiglio Nazionale delle Ricerche (CNR) Institutional Repository.",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Scholarly communication"
+            ],
+            "contact": {
+              "url": "mailto:prodotti.ricerca@cnr.it",
+              "kind": "helpdesk email"
+            }
           }
         ]
       }
@@ -1866,7 +2510,7 @@
       "probe": {
         "url": "https://pan-training.eu/service-catalogue/api/v3/services",
         "http_status": 200,
-        "seconds": 0.55,
+        "seconds": 1.01,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1881,7 +2525,7 @@
         "listed": 19,
         "complete": true,
         "requests": 2,
-        "seconds": 0.32,
+        "seconds": 0.37,
         "notes": [],
         "services": [
           {
@@ -1892,7 +2536,16 @@
             "summary": "Find, access, interact and reuse data acquired at ALBA",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management",
+              "Applications",
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:daphne-public-data-portal",
@@ -1902,7 +2555,15 @@
             "summary": "This catalogue allows users to access publicly available data and metadata from experiments and simulations provided by members of the scientific community. All data available has been curated to the best effort and knowledge but is …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:desy-public-data-repository",
@@ -1912,7 +2573,15 @@
             "summary": "Opendata Portal for data at DESY.",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:esrf-data-repository",
@@ -1922,7 +2591,16 @@
             "summary": "The ESRF FAIR data catalog contains all raw data and processed data (for certain techniques)",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management",
+              "Applications",
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:esrf-visa-service",
@@ -1932,7 +2610,16 @@
             "summary": "The ESRF VISA (Virtual Infrastructure for Scientific Analysis) service makes it simple to create compute instances on the data analysis infrastructure to analyse experimental data at the ESRF using just your web browser.",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Compute",
+              "Data analysis",
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:human-organ-atlas",
@@ -1943,7 +2630,16 @@
             "domains": [
               "Natural sciences",
               "Medical and health sciences"
-            ]
+            ],
+            "categories": [
+              "Data management",
+              "Applications",
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:hzdr-data-repository-rodare",
@@ -1953,7 +2649,16 @@
             "summary": "RODARE is the Helmholtz-Zentrum Dresden-Rossendorf’s data repository for publishing, sharing, and preserving research data, software, and related materials. It provides persistent identifiers (DOIs), supports FAIR principles, and enables …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management",
+              "Applications",
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:hzdr-metadata-catalogue-scicat",
@@ -1963,7 +2668,15 @@
             "summary": "SciCat is HZDR’s metadata catalogue for managing and discovering experimental and simulation datasets. It captures detailed metadata throughout the research lifecycle, enabling efficient search, linking to raw and processed data, and …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:materials-cloud-archive",
@@ -1973,7 +2686,14 @@
             "summary": "Open repository for research data relevant to computational materials science.",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:max-iv-metadata-catalogue-scicat",
@@ -1983,7 +2703,15 @@
             "summary": "MAX IV SciCat is the metadata catalogue for managing and discovering scientific data from MAX IV Laboratory at the Lund University. It captures detailed metadata throughout the research lifecycle, enabling efficient search, linking to raw …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:max-iv-open-data-repository",
@@ -1993,7 +2721,15 @@
             "summary": "The MAX IV Open Data Repository provides access to scientific data generated at MAX IV Laboratory. It links datasets with domain-specific metadata for experiments using photons and neutrons, assigns persistent identifiers (DOIs), and …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:paleontology-data-portal",
@@ -2004,7 +2740,16 @@
             "domains": [
               "Natural sciences",
               "Medical and health sciences"
-            ]
+            ],
+            "categories": [
+              "Data",
+              "Applications",
+              "Data management"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:pan-finder",
@@ -2014,7 +2759,14 @@
             "summary": "The PaN-Finder is a discovery portal that helps researchers locate and access data from European photon and neutron facilities. By connecting metadata from multiple sources, it enables users to easily find FAIR datasets, publications, and …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:pan-space",
@@ -2024,7 +2776,14 @@
             "summary": "The PaNOSC User Space is an integrated online environment where researchers can access, analyze, and share data from photon and neutron facilities. It connects users to FAIR datasets, remote computing resources, and training materials, all …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:pan-training",
@@ -2034,7 +2793,14 @@
             "summary": "PaN-Training.eu is the central training catalogue for the Photon and Neutron (PaN) research community, providing descriptive metadata on courses, tutorials, and learning materials across facilities and disciplines. It supports researchers …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Education and training"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:panosc-data-portal",
@@ -2044,7 +2810,15 @@
             "summary": "The PaNOSC Data Portal provides unified access to experimental data from Europe’s major photon and neutron facilities. It enables users to search, view, and retrieve datasets across institutions, supporting FAIR principles and facilitating …",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:petra-iii-public-data-repository",
@@ -2054,7 +2828,15 @@
             "summary": "Opendata Portal for experimental data produced at PETRA III, DESY.",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:psi-data-portal",
@@ -2064,7 +2846,15 @@
             "summary": "Find, access, and reuse public data acquired at PSI",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "panosc-node:services:tesshub4eosc",
@@ -2074,7 +2864,14 @@
             "summary": "TeSSHub4EOSC is a hub of community-managed training catalogues. Discover training relevant to you. Provided by PaNOSC for all interested EOSC nodes.",
             "domains": [
               "Natural sciences"
-            ]
+            ],
+            "categories": [
+              "Education and training"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
           }
         ]
       }
@@ -2127,7 +2924,7 @@
       "probe": {
         "url": "https://eosc.scholarlycommons.eu/api/eosc/v1/services",
         "http_status": 200,
-        "seconds": 0.63,
+        "seconds": 0.65,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2153,7 +2950,14 @@
             "summary": "Plan your data management: Create, link and share Data Management Plans",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Data management curation"
+            ],
+            "contact": {
+              "url": "https://argos.openaire.eu/portal/support.html",
+              "kind": "helpdesk page"
+            }
           },
           {
             "id": "operas.gotriple",
@@ -2164,7 +2968,14 @@
             "domains": [
               "Social sciences",
               "Humanities"
-            ]
+            ],
+            "categories": [
+              "Publishing discovery"
+            ],
+            "contact": {
+              "url": "mailto:scholarlycommons@openaire.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "operas.hypotheses",
@@ -2175,7 +2986,14 @@
             "domains": [
               "Social sciences",
               "Humanities"
-            ]
+            ],
+            "categories": [
+              "Publishing discovery"
+            ],
+            "contact": {
+              "url": "mailto:scholarlycommons@openaire.eu",
+              "kind": "helpdesk email"
+            }
           },
           {
             "id": "openaire.connect",
@@ -2185,7 +3003,14 @@
             "summary": "Custom Gateway for your Community",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Data processing analysis"
+            ],
+            "contact": {
+              "url": "https://connect.openaire.eu/support/helpdesk.html",
+              "kind": "helpdesk page"
+            }
           },
           {
             "id": "openaire.graph",
@@ -2195,7 +3020,14 @@
             "summary": "An intelligent gateway to scholarly communication",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Publishing discovery"
+            ],
+            "contact": {
+              "url": "https://graph.openaire.eu/helpdesk",
+              "kind": "helpdesk page"
+            }
           },
           {
             "id": "openaire.monitor",
@@ -2205,7 +3037,14 @@
             "summary": "Personalised research monitoring",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Infrastructure operations services"
+            ],
+            "contact": {
+              "url": "https://www.openaire.eu/helpdesk",
+              "kind": "helpdesk page"
+            }
           },
           {
             "id": "openaire.provide",
@@ -2215,7 +3054,14 @@
             "summary": "One-stop-shop for sharing, improving, and enriching your content",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Infrastructure operations services"
+            ],
+            "contact": {
+              "url": "https://www.openaire.eu/helpdesk",
+              "kind": "helpdesk page"
+            }
           },
           {
             "id": "openaire.usagecounts",
@@ -2225,7 +3071,15 @@
             "summary": "Measure.Track Open Access repositories usage",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Infrastructure operations services",
+              "Publishing discovery"
+            ],
+            "contact": {
+              "url": "https://usagecounts.openaire.eu/contact",
+              "kind": "helpdesk page"
+            }
           },
           {
             "id": "openaire.openplato",
@@ -2235,7 +3089,14 @@
             "summary": "The e-learning Hub for Open Science training experiences.",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Training skills development"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@openaire.eu",
+              "kind": "helpdesk email"
+            }
           }
         ]
       }
@@ -2288,7 +3149,7 @@
       "probe": {
         "url": "https://node.eosc-lifesciences-connect.eu/catalogue/services",
         "http_status": 200,
-        "seconds": 0.83,
+        "seconds": 0.82,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2314,7 +3175,11 @@
             "summary": "Galaxy is an open-source platform for FAIR data analysis. It gives researchers a graphical web interface for complex analysis while keeping workflows, histories, and results shareable and reproducible. The European Galaxy server …",
             "domains": [
               "Generic"
-            ]
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": null
           }
         ]
       }
@@ -2375,7 +3240,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.66,
+        "seconds": 0.68,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -2443,7 +3308,7 @@
       "probe": {
         "url": "https://opendata.cern/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 1.06,
+        "seconds": 0.98,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -2511,7 +3376,7 @@
       "probe": {
         "url": "https://iris.cnr.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 0.69,
+        "seconds": 0.75,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -2579,7 +3444,7 @@
       "probe": {
         "url": "https://iris.unito.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 0.76,
+        "seconds": 0.72,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -2649,7 +3514,7 @@
       "probe": {
         "url": "https://resources.earth-data.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.61,
+        "seconds": 0.63,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -2717,7 +3582,7 @@
       "probe": {
         "url": "https://rodare.hzdr.de/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.74,
+        "seconds": 0.79,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -2787,7 +3652,7 @@
       "probe": {
         "url": "https://b2find.eudat.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 1.56,
+        "seconds": 1.62,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -2856,11 +3721,17 @@
       ],
       "probe": {
         "url": "https://zenodo.org/oai2d?verb=Identify",
-        "outcome": "timeout",
-        "summary": "No answer within 20 s",
-        "http_status": null,
-        "seconds": 20.5,
-        "facts": {},
+        "http_status": 200,
+        "seconds": 0.53,
+        "content_type": "text/xml; charset=utf-8",
+        "outcome": "pass",
+        "summary": "Answered Identify",
+        "facts": {
+          "repositoryName": "Zenodo",
+          "protocolVersion": "2.0",
+          "baseURL": "https://zenodo.org/oai2d",
+          "earliestDatestamp": "2014-02-03T14:41:33Z"
+        },
         "observations": []
       },
       "inventory": null
@@ -2921,7 +3792,7 @@
       "probe": {
         "url": "https://test1.nma.du.cesnet.cz/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 1.17,
+        "seconds": 1.89,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -2989,7 +3860,7 @@
       "probe": {
         "url": "https://mostwiedzy.pl/en/oai-pmh?verb=Identify",
         "http_status": 200,
-        "seconds": 1.37,
+        "seconds": 1.17,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3059,7 +3930,7 @@
       "probe": {
         "url": "https://repod.icm.edu.pl/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 2.18,
+        "seconds": 1.33,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3127,18 +3998,18 @@
       "probe": {
         "url": "https://api.rohub.org/api/oai2d/?verb=Identify",
         "http_status": 200,
-        "seconds": 1.3,
+        "seconds": 1.17,
         "content_type": "application/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
         "facts": {
           "repositoryName": "rohub2020 repository",
           "protocolVersion": "2.0",
-          "baseURL": "https://<arguments.base.Str object at 0x7f2cb8359b90>/api/oai2d/",
+          "baseURL": "https://<arguments.base.Str object at 0x7ff922721bd0>/api/oai2d/",
           "earliestDatestamp": "2012-12-14T10:35:19Z"
         },
         "observations": [
-          "Identify declares baseURL https://<arguments.base.Str object at 0x7f2cb8359b90>/api/oai2d/, not the endpoint queried"
+          "Identify declares baseURL https://<arguments.base.Str object at 0x7ff922721bd0>/api/oai2d/, not the endpoint queried"
         ]
       },
       "inventory": null
@@ -3197,7 +4068,7 @@
       "probe": {
         "url": "https://dv.dataverse.lv/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.87,
+        "seconds": 0.84,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
