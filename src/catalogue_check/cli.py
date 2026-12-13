@@ -51,13 +51,27 @@ def catalogues(
 def report(
     file: Path = typer.Option(DEFAULT_CATALOGUES, "--file", help="Catalogue configuration."),
     out: Path = typer.Option(Path("site/results.json"), "--out", help="Where to write the JSON."),
-    probe: bool = typer.Option(True, "--probe/--no-probe", help="Send one request per endpoint."),
+    probe: bool = typer.Option(True, "--probe/--no-probe",
+                               help="Contact the catalogues: probe each endpoint, then list "
+                                    "services and repositories. --no-probe uses no network."),
     junit: Path | None = typer.Option(None, "--junit", help="pytest JUnit XML to include."),
     md: Path | None = typer.Option(None, "--markdown", help="Also write the results as Markdown."),
     helpdesks: Path = typer.Option(Path("node-helpdesks.yaml"), "--helpdesks",
                                    help="Node helpdesks from the node landing pages."),
 ) -> None:
-    """Write per-catalogue results (configuration checks and availability probe) as JSON."""
+    """Check, probe and inventory every catalogue, and write the results as JSON.
+
+    For each catalogue in the configuration: the checks of its entry, then one
+    request to its endpoint (the availability probe). For each Service Catalogue
+    that answered, every service it lists, read page by page; for each Research
+    Product Catalogue that answered, the unique repositories it provides and their
+    number of records. Then the services by scientific domain and the unique
+    repositories across all catalogues.
+
+    With --no-probe, only the configuration checks are written and no catalogue is
+    contacted. A full run takes a few minutes. The JSON is what the results page
+    (site/) reads; see docs/README.md, "Running it locally".
+    """
     from catalogue_check import report as rep
 
     try:
