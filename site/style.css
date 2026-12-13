@@ -347,3 +347,19 @@ details.note p { margin: 8px 0 0; }
 .svc-web { white-space: nowrap; color: var(--svc-ink); font-weight: 700; }
 .svc-dialog .kd-table td:nth-child(2) { min-width: 46%; }
 .svc-dialog .kd-table td:nth-child(3) { width: 22%; }
+
+/* Services by scientific domain (#svc-domains) and its pop-up (#dom-dialog) */
+.svc-domains { margin-top: 28px; padding: 20px 22px 8px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--svc); }
+.svc-domains h3 { margin: 0 0 8px; font: 700 20px/1.25 var(--font-display); }
+.dom-intro { margin: 0 0 12px; font-size: 14px; color: var(--muted); max-width: 920px; }
+.dom-wrap { overflow-x: auto; }
+.dom-table th { position: static; background: transparent; }
+.dom-table td.dom-n { font: 700 18px/1.1 var(--font-display); color: var(--text); }
+.dom-table td.dom-sum { font-size: 13.5px; color: #e3d9de; min-width: 280px; }
+.dom-table td:nth-child(3) { min-width: 200px; }
+.dom-contact { white-space: normal; word-break: break-all; font-weight: 600; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) { .dom-table th:nth-child(1) { display: table-cell; } .dom-table th:nth-child(3), .dom-table td:nth-child(3) { display: none; } }
+.dom-open { white-space: nowrap; }
+@media (max-width: 640px) { .svc-domains { padding: 16px 12px 6px; } .dom-table td.dom-sum { min-width: 0; font-size: 13px; } .dom-table td, .dom-table th { padding: 8px 6px; } .dom-table td:first-child { min-width: 84px; } }
+@media (max-width: 640px) { .dom-table th:nth-child(2), .dom-table td:nth-child(2) { display: none; } }

@@ -132,12 +132,102 @@
     dlg.showModal();
     $('#sv-body').scrollTop = 0;
   }
-  $('#sv-filter').addEventListener('input', (ev) => {
-    const q = ev.target.value.trim().toLowerCase();
-    let shown = 0;
-    const trs = document.querySelectorAll('#sv-tbody tr');
-    trs.forEach((tr) => { tr.hidden = !!q && !tr.dataset.q.includes(q); if (!tr.hidden) shown += 1; });
-    $('#sv-count').textContent = q ? `${shown} of ${trs.length} shown` : '';
+  // The filter boxes of #svc-dialog and #dom-dialog.
+  [['#sv-filter', '#sv-tbody', '#sv-count'], ['#dm-filter', '#dm-tbody', '#dm-count']].forEach(([input, body, count]) => {
+    $(input).addEventListener('input', (ev) => {
+      const q = ev.target.value.trim().toLowerCase();
+      let shown = 0;
+      const trs = document.querySelectorAll(`${body} tr`);
+      trs.forEach((tr) => { tr.hidden = !!q && !tr.dataset.q.includes(q); if (!tr.hidden) shown += 1; });
+      $(count).textContent = q ? `${shown} of ${trs.length} shown` : '';
+    });
+  });
+
+  // Services by scientific domain: the table at the end of the Service
+  // Catalogues section (#svc-domains), and the pop-up of each row (#dom-dialog).
+  // A service with several domains is counted under each of them.
+  let domainIndex = new Map();
+  const topCounts = (values, n) => {
+    const c = {};
+    values.forEach((v) => { c[v] = (c[v] || 0) + 1; });
+    return Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, n);
+  };
+  function buildDomains(svcRows) {
+    const index = new Map();
+    svcRows.filter((r) => r.inventory).forEach((r) => r.inventory.services.forEach((s) => {
+      (s.domains.length ? s.domains : ['No domain given']).forEach((d) => {
+        if (!index.has(d)) index.set(d, []);
+        index.get(d).push({ ...s, node: r.node, node_name: r.node_name, catalogue: r.name });
+      });
+    }));
+    index.forEach((list) => list.sort((a, b) => a.name.localeCompare(b.name) || a.node_name.localeCompare(b.node_name)));
+    return index;
+  }
+  function domainSummary(list) {
+    const nodes = topCounts(list.map((s) => s.node_name), 99);
+    const cats = topCounts(list.flatMap((s) => s.categories || []), 3);
+    const examples = [];
+    const seenNode = new Set();
+    list.forEach((s) => { if (examples.length < 3 && !seenNode.has(s.node)) { seenNode.add(s.node); examples.push(s.name); } });
+    list.forEach((s) => { if (examples.length < 3 && !examples.includes(s.name)) examples.push(s.name); });
+    let txt = `${plural(list.length, 'service')} from ${plural(nodes.length, 'node')}`;
+    if (nodes.length > 1) txt += `, most from ${nodes[0][0]} (${nodes[0][1]})`;
+    txt += '.';
+    if (cats.length) txt += ` Main categories: ${cats.map(([c, n]) => `${c} (${n})`).join(', ')}.`;
+    if (examples.length) txt += ` For example: ${examples.join(', ')}.`;
+    return { nodes, txt };
+  }
+  function renderDomains(svcRows) {
+    domainIndex = buildDomains(svcRows);
+    const box = $('#svc-domains');
+    if (!domainIndex.size) { box.hidden = true; return; }
+    const listed = svcRows.reduce((n, r) => n + (r.inventory ? r.inventory.listed : 0), 0);
+    const read = svcRows.filter((r) => r.inventory).length;
+    const order = [...domainIndex.entries()].sort((a, b) =>
+      (a[0] === 'Other') - (b[0] === 'Other') || b[1].length - a[1].length || a[0].localeCompare(b[0]));
+    box.innerHTML = `<h3 id="dom-h">Services by scientific domain</h3>
+      <p class="dom-intro">The ${listed} services listed in this run by ${read} Service Catalogues, grouped by the scientific domains their records declare. A service with several domains is counted under each of them, so the counts add up to more than ${listed}. Select a row's button to list its services, with the providing node and the contact URL. The table covers all nodes, whatever the node filter.</p>
+      <div class="dom-wrap"><table class="kd-table dom-table"><thead><tr><th>Domain</th><th>Services</th><th>Providing nodes</th><th>Summary</th><th><span class="sr-only">List</span></th></tr></thead><tbody>${
+        order.map(([d, list]) => {
+          const { nodes, txt } = domainSummary(list);
+          return `<tr><td><b>${esc(d)}</b></td><td class="dom-n">${list.length}</td>
+            <td>${nodes.map(([n, c]) => `<span class="svc-dom">${esc(n)} <b>${c}</b></span>`).join(' ')}</td>
+            <td class="dom-sum">${esc(txt)}</td>
+            <td class="kd-nw"><button type="button" class="svc-open dom-open" data-dom="${esc(d)}" aria-haspopup="dialog" title="List the services of this domain">List ${list.length} ›</button></td></tr>`;
+        }).join('')
+      }</tbody></table></div>`;
+  }
+  function contactCell(s) {
+    const c = s.contact;
+    if (c && /^(https?:|mailto:)/.test(c.url)) {
+      const shown = c.url.startsWith('mailto:') ? c.url.slice(7) : c.url;
+      return `<a class="svc-web dom-contact" href="${esc(c.url)}"${c.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(shown)}</a><div class="kd-sub">${esc(c.kind)}</div>`;
+    }
+    const web = /^https?:\/\//.test(s.webpage) ? `<div><a class="svc-web" href="${esc(s.webpage)}" target="_blank" rel="noopener">Webpage ↗</a></div>` : '';
+    return `<span class="kd-sub">No contact in the record</span>${web}`;
+  }
+  function openDomain(d, opener) {
+    const list = domainIndex.get(d) || [];
+    const { nodes } = domainSummary(list);
+    const withContact = list.filter((s) => s.contact).length;
+    $('#dm-title').textContent = `${d} · ${plural(list.length, 'service')}`;
+    $('#dm-meta').textContent = `From ${plural(nodes.length, 'node')}: ${nodes.map(([n, c]) => `${n} (${c})`).join(', ')}. ${withContact} of ${list.length} records give a contact; the contact is the helpdesk page, else the helpdesk email, else the first public contact.`;
+    $('#dm-tbody').innerHTML = list.map((s, i) => `<tr data-q="${esc([s.name, s.abbreviation, s.summary, s.node_name, s.catalogue, (s.contact || {}).url || ''].join(' ').toLowerCase())}">
+      <td class="kd-i">${i + 1}</td>
+      <td><b>${esc(s.name)}</b>${s.abbreviation && s.abbreviation !== s.name ? ` <span class="svc-abbr">${esc(s.abbreviation)}</span>` : ''}
+        ${s.summary ? `<div class="kd-sub">${esc(s.summary)}</div>` : ''}</td>
+      <td><b>${esc(s.node_name)}</b><div class="kd-sub">${esc(s.catalogue)}</div></td>
+      <td>${contactCell(s)}</td></tr>`).join('');
+    $('#dm-filter').value = '';
+    $('#dm-count').textContent = '';
+    const dlg = $('#dom-dialog');
+    dlg.returnFocusTo = opener;
+    dlg.showModal();
+    $('#dm-body').scrollTop = 0;
+  }
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button.dom-open');
+    if (b) openDomain(b.dataset.dom, b);
   });
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('button.svc-open');
@@ -226,7 +316,7 @@
         sub: `pytest, same run: ${t.passed} passed, ${t.failed} failed, ${t.skipped} skipped. Failed tests are listed first.`,
         body: `<table class="kd-table"><thead><tr><th>#</th><th>Test</th><th>File</th><th>Outcome</th></tr></thead><tbody>${
           list.map((c, i) => `<tr><td class="kd-i">${i + 1}</td><td><code>${esc(c.name)}</code></td><td class="kd-nw"><code>${esc(c.file.replace(/^tests\./, ''))}.py</code></td><td><span class="td-outcome ${esc(c.outcome)}">${esc(OUTCOME[c.outcome] || c.outcome)}</span></td></tr>`).join('')
-        }</tbody></table><p class="td-src">What each test checks: see the <a href="#suite-h">Test suite</a> section below, or the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-23-tests" target="_blank" rel="noopener">documentation</a>.</p>`,
+        }</tbody></table><p class="td-src">What each test checks: see the <a href="#suite-h">Test suite</a> section below, or the <a href="https://github.com/marioreale/eosc-catalogues-test/blob/main/docs/README.md#the-24-tests" target="_blank" rel="noopener">documentation</a>.</p>`,
       };
     }
     return null;
@@ -280,6 +370,7 @@
 
     rowsById = new Map(rows.map((r) => [r.id, r]));
     $('#cards-svc').innerHTML = svc.map(card).join('') || '<p class="empty">No Service Catalogues configured.</p>';
+    renderDomains(svc);
     $('#cards-rp').innerHTML = rp.map(card).join('') || '<p class="empty">No Research Product Catalogues configured.</p>';
 
     // node filter
@@ -372,7 +463,7 @@
     if (row) loadCheckInfo().then((d) => openCheck(row, Number(b.dataset.k), d, b));
   });
 
-  // Test descriptions, the same as docs/README.md "The 23 tests".
+  // Test descriptions, the same as docs/README.md "The 24 tests".
   let descriptions = null;
   function loadDescriptions() {
     if (!descriptions) {
@@ -417,7 +508,7 @@
     dlg.querySelector('.sd-body').scrollTop = 0;
   });
 
-  ['test-dialog', 'check-dialog', 'note-dialog', 'kpi-dialog', 'scope-dialog', 'svc-dialog'].forEach((id) => {
+  ['test-dialog', 'check-dialog', 'note-dialog', 'kpi-dialog', 'scope-dialog', 'svc-dialog', 'dom-dialog'].forEach((id) => {
     const dlg = document.getElementById(id);
     if (!dlg) return;
     dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });

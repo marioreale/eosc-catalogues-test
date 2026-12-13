@@ -7,7 +7,7 @@ runs it and what each test asserts.
 - [The configuration file](#the-configuration-file)
 - [The three layers of checks](#the-three-layers-of-checks)
 - [Workflows](#workflows)
-- [The 23 tests](#the-23-tests)
+- [The 24 tests](#the-24-tests)
 - [What the results page shows](#what-the-results-page-shows)
 - [What is not tested](#what-is-not-tested)
 - [Running it locally](#running-it-locally)
@@ -25,7 +25,7 @@ Three layers act on it:
 | Layer | Where | Network | What it does |
 |---|---|---|---|
 | Validation | `src/catalogue_check/config.py` | no | Rejects a malformed file before anything else runs. |
-| Test suite | `tests/` (pytest) | no | 23 tests: the committed file, the validation rules and the service inventory. |
+| Test suite | `tests/` (pytest) | no | 24 tests: the committed file, the validation rules and the service inventory. |
 | Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded. |
 | Service inventory | `src/catalogue_check/report.py` | yes | Every service of each Service Catalogue that answered, read page by page. |
 
@@ -111,7 +111,7 @@ flowchart TD
 
 ### 2. Test suite
 
-pytest runs 23 tests in three files; they are described [below](#the-23-tests).
+pytest runs 24 tests in three files; they are described [below](#the-24-tests).
 None of them uses the network.
 
 - `tests/test_config.py` checks the committed `catalogues.yaml` and proves that
@@ -186,7 +186,11 @@ flowchart TD
   D4Science catalogues (DTO, Italy) do this today.
 - Each service is reduced to `id`, `name`, `abbreviation`, `webpage`, a
   `summary` (the `tagline`, or the first 240 characters of the `description`,
-  without HTML) and its `scientificDomains` as labels.
+  without HTML), its `scientificDomains` and `categories` as labels, and a
+  `contact`: the `helpdeskPage`, else the `helpdeskEmail` (as a `mailto:`
+  URL, or as a page when the catalogue puts a URL there), else the first
+  `publicContacts` email; `null` when the record has none of them. Security
+  and main contacts are not used.
 - The result is stored per catalogue as `inventory` in `results.json`:
   `total_declared`, `listed`, `complete`, `requests`, `seconds`, `notes`,
   `services`.
@@ -263,7 +267,7 @@ sequenceDiagram
     end
 ```
 
-## The 23 tests
+## The 24 tests
 
 ### `tests/test_config.py`: the committed file and the validation rules
 
@@ -305,10 +309,11 @@ services API envelope `{total, from, to, results}`; no network is used.
 
 | # | Test | What it asserts | Why |
 |---|---|---|---|
-| 20 | `test_inventory_reads_a_catalogue_of_one_page` | A catalogue of 6 services on one page is read in 1 request, with no paging parameters. Each service keeps its id, name, webpage, a plain-text summary and its scientific domains as labels. | The count on each card and the list in the pop-up come from this reduction of each record. |
+| 20 | `test_inventory_reads_a_catalogue_of_one_page` | A catalogue of 6 services on one page is read in 1 request, with no paging parameters. Each service keeps its id, name, webpage, a plain-text summary, its scientific domains and categories as labels, and its contact. | The count on each card and the list in the pop-up come from this reduction of each record. |
 | 21 | `test_inventory_pages_with_from_and_quantity` | A catalogue of 21 services, 10 per page, is read completely in 2 requests; the second asks for `from=10&quantity=100`. | Catalogues larger than one page, such as Data Terra and PaNOSC, are listed in full. |
 | 22 | `test_inventory_copes_with_a_server_that_ignores_from` | A server that ignores `from` but honours `quantity` still yields all 34 distinct services, and the inventory notes that `from` was ignored. | The D4Science catalogues (DTO, Italy) behave this way; duplicates must not inflate the count. |
 | 23 | `test_inventory_reports_a_listing_short_of_the_declared_total` | A catalogue that declares 5 services but returns 3 is reported as incomplete (3 of 5), stops after a page with nothing new, and says so in a note. | A count on a card never hides a gap between what a catalogue declares and what it returns. |
+| 24 | `test_contacts_and_domains_of_the_services` | The contact is the helpdesk page, else the helpdesk email (a URL given there counts as a page), else the first public contact; a security or main contact alone gives none. Grouping by domain puts a service with two domains under both, one with none under "No domain given", orders domains by size with "Other" last, and skips catalogues without an inventory. | The table "Services by scientific domain" and its pop-ups are built from exactly this. |
 
 On the [results page](https://marioreale.github.io/eosc-catalogues-test/),
 selecting a test in the Test suite list opens these descriptions. They are kept
@@ -330,6 +335,16 @@ its three most frequent scientific domains. **List all** opens a pop-up with
 every service, sorted by name: name and abbreviation, summary, id, scientific
 domains and a link to its webpage, with a filter box. Inventory notes, if any,
 are shown at the top of the pop-up.
+
+At the end of the Service Catalogues section, the table **Services by
+scientific domain** groups all the listed services by the scientific domains
+their records declare. Each row gives the domain, the number of services, the
+providing nodes with their counts, and a summary: the number of nodes and the
+largest one, the three main categories, and three example services. A service
+with several domains is counted under each. The button of each row opens a
+pop-up with every service of the domain, its summary, the providing node and
+catalogue, and its contact URL (or "No contact in the record", with the
+webpage). The same grouping is in `results/README.md`.
 
 | Badge | Meaning |
 |---|---|
@@ -371,7 +386,7 @@ format at the time of the run.
 ```sh
 uv sync --locked
 uv run ruff check src tests
-uv run pytest -q                                   # the 23 tests, offline
+uv run pytest -q                                   # the 24 tests, offline
 uv run catalogue-check catalogues                  # list and validate catalogues.yaml
 uv run catalogue-check report --no-probe           # results.json without network
 uv run pytest -q --junitxml=junit.xml

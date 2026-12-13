@@ -166,6 +166,37 @@ def _vocab_label(value: object, prefix: str) -> str:
     return v[:1].upper() + v[1:]
 
 
+EMAIL = re.compile(r"^[^@\s/]+@[^@\s/]+\.[^@\s/]+$")
+
+
+def _contact(s: dict) -> dict | None:
+    """Where a user can reach the service, from its record.
+
+    In order: the helpdesk page, the helpdesk email (some catalogues put a URL
+    there), then the first public contact's email. Security contacts and the
+    main contact are not used. None when the record gives none of them.
+    """
+    def as_url(value: object, page: str, email: str) -> dict | None:
+        v = str(value or "").strip()
+        if v.startswith(("https://", "http://")):
+            return {"url": v, "kind": page}
+        if v.startswith("mailto:"):
+            v = v[len("mailto:"):]
+        if EMAIL.match(v):
+            return {"url": "mailto:" + v, "kind": email}
+        return None
+
+    found = (as_url(s.get("helpdeskPage"), "helpdesk page", "helpdesk email")
+             or as_url(s.get("helpdeskEmail"), "helpdesk page", "helpdesk email"))
+    if found:
+        return found
+    for pc in s.get("publicContacts") or []:
+        if isinstance(pc, dict) and (found := as_url(pc.get("email"), "public contact",
+                                                      "public contact")):
+            return found
+    return None
+
+
 def service_entry(item: dict) -> dict:
     """One service of a catalogue, reduced to what the results page shows."""
     s = item.get("service") if isinstance(item.get("service"), dict) else item
@@ -175,6 +206,12 @@ def service_entry(item: dict) -> dict:
                              "scientific_domain-")
         if label and label not in domains:
             domains.append(label)
+    categories = []
+    for cat in s.get("categories") or []:
+        v = str(cat.get("category") if isinstance(cat, dict) else cat or "")
+        label = _vocab_label(v.rsplit("-", 1)[-1], "") if v else ""
+        if label and label not in categories:
+            categories.append(label)
     summary = _plain(s.get("tagline")) or _shorten(_plain(s.get("description")))
     return {
         "id": str(item.get("id") or s.get("id") or ""),
@@ -183,6 +220,8 @@ def service_entry(item: dict) -> dict:
         "webpage": str(s.get("webpage") or "").strip(),
         "summary": summary,
         "domains": domains,
+        "categories": categories,
+        "contact": _contact(s),
     }
 
 
@@ -372,6 +411,49 @@ def _services_cell(inv: dict | None) -> str:
     return f"{inv['listed']} of {inv['total_declared']} listed"
 
 
+def domains(rows: list[dict]) -> dict[str, list[dict]]:
+    """The listed services grouped by scientific domain, each with its node.
+
+    A service with several domains appears under each of them; one with none
+    under "No domain given". Domains are ordered by number of services, with
+    "Other" last.
+    """
+    out: dict[str, list[dict]] = {}
+    for r in rows:
+        for sv in (r.get("inventory") or {}).get("services", []):
+            for d in sv["domains"] or ["No domain given"]:
+                out.setdefault(d, []).append({**sv, "node_name": r["node_name"],
+                                              "catalogue": r["name"]})
+    for list_ in out.values():
+        list_.sort(key=lambda e: (e["name"].casefold(), e["node_name"]))
+    return dict(sorted(out.items(), key=lambda kv: (kv[0] == "Other", -len(kv[1]), kv[0])))
+
+
+def _domain_lines(rows: list[dict]) -> list[str]:
+    lines = ["", "## Services by scientific domain", "",
+             "A service with several domains is counted under each of them. The contact is",
+             "the helpdesk page, else the helpdesk email, else the first public contact.", "",
+             "| Domain | Services | Providing nodes |", "|---|---|---|"]
+    grouped = domains(rows)
+    for d, list_ in grouped.items():
+        nodes: dict[str, int] = {}
+        for e in list_:
+            nodes[e["node_name"]] = nodes.get(e["node_name"], 0) + 1
+        by_node = ", ".join(f"{n} ({c})" for n, c in
+                            sorted(nodes.items(), key=lambda kv: (-kv[1], kv[0])))
+        lines.append(f"| {_cell(d)} | {len(list_)} | {_cell(by_node)} |")
+    for d, list_ in grouped.items():
+        lines += ["", "<details>", f"<summary>{_cell(d)}: {len(list_)} services</summary>", "",
+                  "| # | Service | Node | Contact |", "|---|---|---|---|"]
+        for i, e in enumerate(list_, 1):
+            c = e.get("contact")
+            contact = (f"[{_cell(c['url'].removeprefix('mailto:'))}]({c['url']})"
+                       if c else "none in the record")
+            lines.append(f"| {i} | {_cell(e['name'])} | {_cell(e['node_name'])} | {contact} |")
+        lines += ["", "</details>"]
+    return lines
+
+
 def markdown(data: dict) -> str:
     """The results as Markdown, for reading on GitHub next to the copy of the page."""
     rows = data["catalogues"]
@@ -421,6 +503,8 @@ def markdown(data: dict) -> str:
             f"| {_cell(r['node_name'])} | [{_cell(r['name'])}]({endpoint}) | {kind}"
             f" | {ok}/{len(r['checks'])} | {_probe_cell(r['probe'])}"
             f" | {_services_cell(r.get('inventory'))} | {notes} |")
+    if inventories:
+        lines += _domain_lines(inventories)
     if inventories:
         lines += ["", "## Services listed by each Service Catalogue", "",
                   "Read from each catalogue's services API in this run, sorted by name.", ""]

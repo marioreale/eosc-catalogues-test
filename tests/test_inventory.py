@@ -7,7 +7,7 @@ used. The pages follow the EEN services API envelope {total, from, to, results}.
 import httpx
 
 from catalogue_check.config import Catalogue
-from catalogue_check.report import inventory
+from catalogue_check.report import domains, inventory, service_entry
 
 ENDPOINT = "https://x.example/services"
 
@@ -21,7 +21,9 @@ def _item(n: int) -> dict:
     return {"id": f"x:{n:02d}", "service": {
         "name": f"Service {n:02d}", "webpage": f"https://x.example/{n}",
         "description": f"<p>Service number&nbsp;{n}</p>",
-        "scientificDomains": [{"scientificDomain": "scientific_domain-natural_sciences"}]}}
+        "scientificDomains": [{"scientificDomain": "scientific_domain-natural_sciences"}],
+        "categories": [{"category": "category-processing_and_analysis-data_analysis"}],
+        "helpdeskEmail": "help@x.example"}}
 
 
 def _server(total: int, page: int, honour_from: bool = True, serve: int | None = None):
@@ -50,7 +52,8 @@ def test_inventory_reads_a_catalogue_of_one_page():
     first = inv["services"][0]
     assert first == {"id": "x:01", "name": "Service 01", "abbreviation": "",
                      "webpage": "https://x.example/1", "summary": "Service number 1",
-                     "domains": ["Natural sciences"]}
+                     "domains": ["Natural sciences"], "categories": ["Data analysis"],
+                     "contact": {"url": "mailto:help@x.example", "kind": "helpdesk email"}}
     assert inv["notes"] == []
 
 
@@ -77,3 +80,30 @@ def test_inventory_reports_a_listing_short_of_the_declared_total():
     assert (inv["total_declared"], inv["listed"], inv["complete"]) == (5, 3, False)
     assert inv["requests"] == 2   # the second page brings nothing new and ends the listing
     assert any("total of 5, but 3" in n for n in inv["notes"])
+
+
+def test_contacts_and_domains_of_the_services():
+    def entry(**service) -> dict:
+        return service_entry({"id": "x", "service": {"name": "X", **service}})
+
+    page = entry(helpdeskPage="https://x.example/help", helpdeskEmail="h@x.example")
+    assert page["contact"] == {"url": "https://x.example/help", "kind": "helpdesk page"}
+    url_in_email = entry(helpdeskEmail="https://x.example/contact")
+    assert url_in_email["contact"] == {"url": "https://x.example/contact", "kind": "helpdesk page"}
+    public = entry(helpdeskEmail="not an address",
+                   publicContacts=[{"email": "p@x.example"}], mainContact={"email": "m@x.example"})
+    assert public["contact"] == {"url": "mailto:p@x.example", "kind": "public contact"}
+    assert entry(securityContactEmail="s@x.example", webpage="https://x.example")["contact"] is None
+
+    generic = {"scientificDomain": "scientific_domain-generic"}
+    other = {"scientificDomain": "scientific_domain-other"}
+    a = {**entry(scientificDomains=[generic, other]), "name": "A"}
+    b = {**entry(scientificDomains=[generic]), "name": "B"}
+    c = {**entry(), "name": "C"}
+    rows = [{"node_name": "Node 1", "name": "Cat 1", "inventory": {"services": [b, a]}},
+            {"node_name": "Node 2", "name": "Cat 2", "inventory": {"services": [c]}},
+            {"node_name": "Node 3", "name": "Cat 3", "inventory": None}]
+    grouped = domains(rows)
+    assert list(grouped) == ["Generic", "No domain given", "Other"]
+    assert [e["name"] for e in grouped["Generic"]] == ["A", "B"]
+    assert grouped["No domain given"][0]["node_name"] == "Node 2"

@@ -1,5 +1,5 @@
 {
-  "source": "docs/README.md, section \"The 23 tests\"",
+  "source": "docs/README.md, section \"The 24 tests\"",
   "note": "Tests 8 to 11 are cases of one parametrized test; each writes a small invalid file to a temporary directory and expects a ConfigError with the given message.",
   "tests": {
     "test_the_first_catalogues_are_configured": {
@@ -119,7 +119,7 @@
     "test_inventory_reads_a_catalogue_of_one_page": {
       "n": 20,
       "file": "test_inventory.py",
-      "asserts": "A catalogue of 6 services on one page is read in 1 request, with no paging parameters. Each service keeps its id, name, webpage, a plain-text summary (HTML and entities removed) and its scientific domains as labels.",
+      "asserts": "A catalogue of 6 services on one page is read in 1 request, with no paging parameters. Each service keeps its id, name, webpage, a plain-text summary (HTML and entities removed), its scientific domains and categories as labels, and its contact.",
       "why": "The count on each card and the list in the pop-up come from this reduction of each record."
     },
     "test_inventory_pages_with_from_and_quantity": {
@@ -139,6 +139,12 @@
       "file": "test_inventory.py",
       "asserts": "A catalogue that declares 5 services but returns only 3 is reported as incomplete (3 of 5), stops after a page with nothing new, and says so in a note.",
       "why": "A count on a card never hides a gap between what a catalogue declares and what it returns."
+    },
+    "test_contacts_and_domains_of_the_services": {
+      "n": 24,
+      "file": "test_inventory.py",
+      "asserts": "The contact is the helpdesk page, else the helpdesk email (a URL given there counts as a page), else the first public contact; a security contact or main contact alone gives none. Grouping by domain puts a service with two domains under both, one with none under \"No domain given\", orders domains by size with \"Other\" last, and skips catalogues without an inventory.",
+      "why": "The table \"Services by scientific domain\" and its pop-ups are built from exactly this."
     }
   }
 }
