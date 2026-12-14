@@ -166,12 +166,15 @@
   const link = (u, text) => (/^https?:\/\//.test(u || '')
     ? `<a class="svc-web" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(u)}">${esc(text || u)} ↗</a>`
     : '<span class="kd-sub">–</span>');
-  function repoRows(list) {
-    return list.map((x, i) => `<tr data-q="${esc([x.name, x.url, x.base_url, x.source].join(' ').toLowerCase())}">
+  // The nodes whose catalogues found a repository (the all-nodes view).
+  const repoNodes = (x) => [...new Set((x.found_by || []).map((f) => f.node_name).filter(Boolean))];
+  function repoRows(list, withNode) {
+    return list.map((x, i) => `<tr data-q="${esc([x.name, x.url, x.base_url, x.source, withNode ? repoNodes(x).join(' ') : ''].join(' ').toLowerCase())}">
       <td class="kd-i">${i + 1}</td>
       <td data-label="Repository"><b>${esc(x.name)}</b></td>
-      <td data-label="Repository URL">${link(x.url)}</td>
-      <td data-label="OAI-PMH or source URL">${x.base_url ? `<div class="kd-url"><code>${esc(x.base_url)}</code></div>` : '<span class="kd-sub">–</span>'}</td>
+      <td class="rp-url rp-home" data-label="Repository URL">${link(x.url)}</td>${withNode ? `
+      <td class="rp-node" data-label="Contributing node">${repoNodes(x).map(esc).join('<br>') || '<span class="kd-sub">–</span>'}</td>` : ''}
+      <td class="rp-url rp-base" data-label="OAI-PMH or source URL">${x.base_url ? `<div class="kd-url"><code>${esc(x.base_url)}</code></div>` : '<span class="kd-sub">–</span>'}</td>
       <td class="kd-nw" data-label="Records">${x.records != null ? `${x.records.toLocaleString('en')}${RECORDS_HOW[x.records_how] ? `<div class="kd-sub">${RECORDS_HOW[x.records_how]}${x.records_from && x.found_by && x.found_by.length > 1 ? ` · ${esc(x.records_from)}` : ''}</div>` : ''}` : '<span class="kd-sub">–</span>'}</td>
       <td data-label="How found"><span class="kd-sub">${esc(x.source)}</span></td>
     </tr>`).join('');
@@ -184,8 +187,10 @@
     $('#rp-meta').textContent = v.meta;
     $('#rp-notes').innerHTML = v.notes.map((x) => `<li>${esc(x)}</li>`).join('');
     $('#rp-notes').hidden = !v.notes.length;
-    $('#rp-tbody').innerHTML = repoRows(v.rows);
+    $('#rp-thead').innerHTML = `<tr><th>#</th><th>Repository</th><th>Repository URL</th>${v.withNode ? '<th>Contributing node</th>' : ''}<th>OAI-PMH or source URL</th><th>Records</th><th>How found</th></tr>`;
+    $('#rp-tbody').innerHTML = repoRows(v.rows, v.withNode);
     $('#rp-filter').value = '';
+    $('#rp-filter').placeholder = v.withNode ? 'Filter by name, URL or node' : 'Filter by name or URL';
     $('#rp-count').textContent = '';
     const dlg = $('#repo-dialog');
     dlg.returnFocusTo = opener;
@@ -238,7 +243,7 @@
       title: n ? `${n.count} unique ${n.count === 1 ? 'repository' : 'repositories'} · ${n.node_name}` : `${t.count} unique repositories · all ${t.nodes} nodes`,
       endpoint: n ? n.catalogues.join(' · ') : `${t.catalogues} Research Product Catalogues`,
       meta: 'Merged across catalogues: a repository with the same homepage is listed once, with the largest record count found (the catalogues see the same records, so the counts are not added up), and under it the catalogue that gave it. Sorted by number of records.',
-      notes: [], rows,
+      notes: [], rows, withNode: !n,
     }, opener);
   }
   document.addEventListener('click', (ev) => {

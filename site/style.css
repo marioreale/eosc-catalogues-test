@@ -365,7 +365,11 @@ details.note p { margin: 8px 0 0; }
 @media (max-width: 640px) { .dom-table th:nth-child(2), .dom-table td:nth-child(2) { display: none; } }
 #dom-dialog td.dm-url { min-width: 190px; }
 #repo-dialog td .kd-url code, #repo-dialog td a.svc-web { word-break: break-all; white-space: normal; }
-#repo-dialog td:nth-child(3), #repo-dialog td:nth-child(4) { max-width: 300px; }
+#repo-dialog td.rp-url { max-width: 300px; }
+#repo-dialog td.rp-node { min-width: 130px; font-weight: 600; }
+#repo-dialog td.rp-base { min-width: 170px; }
+#repo-dialog td.rp-home { min-width: 160px; }
+#repo-dialog .kd-table td:nth-child(3) { width: auto; }
 #dom-dialog td.dm-hd { min-width: 210px; }
 @media (max-width: 640px) {
   #repo-dialog thead { display: none; }

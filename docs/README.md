@@ -618,7 +618,9 @@ repositories and of contributing nodes, and per node its catalogues and its
 unique repositories. A repository found by more than one catalogue (same
 homepage, scheme, `www.` and trailing slash aside) is counted once, its records
 added up. Each row opens the repositories of the node, or of all nodes, with
-the catalogues that found them. The same table is in `results/README.md`, and
+the catalogues that found them; the pop-up for all nodes adds a **Contributing
+node** column, after the repository URL, naming the node (or nodes) whose
+catalogues found each repository. The same table is in `results/README.md`, and
 the data in `results.json` as `repository_summary`.
 
 | Badge | Meaning |
