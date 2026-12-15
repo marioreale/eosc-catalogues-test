@@ -376,20 +376,20 @@ Why these settings:
   The organization list gives the same providers in 5 requests.
 - The other ten catalogues carry no provenance: each is one repository.
 
-Records of the ten `self` catalogues in this run (as checked on 13 December
-2026; the published results give the counts of each run):
+Records of the ten `self` catalogues in the run of 15 December 2026 (the
+published results give the counts of each run):
 
 | Catalogue | Records | How |
 |---|---|---|
-| Zenodo (EOSC DTO) | 9,336,311 | reported; all of Zenodo, not only the node's community |
+| Zenodo (EOSC DTO) | 9,371,765 | reported; all of Zenodo, not only the node's community |
 | CNR IRIS | 463,006 | reported (`oai_openaire`) |
-| IRIS AperTO (Università di Torino) | 291,431 | reported (`oai_openaire`) |
+| IRIS AperTO (Università di Torino) | 291,474 | reported (`oai_openaire`) |
 | CERN Open Data Portal | 74,646 | reported |
-| Most Wiedzy | 23,992 | reported |
-| RepOD | 4,672 | counted: 47 pages, 20 deleted left out; it reports no total |
-| ROHub | 3,696 | reported (`oai_openaire`) |
-| RODARE | 1,610 | reported |
-| DataverseLV | 93 | counted: one page |
+| Most Wiedzy | 24,000 | reported |
+| RepOD | 4,676 | counted: 47 pages, deleted ones left out; it reports no total |
+| ROHub | 3,703 | reported (`oai_openaire`) |
+| RODARE | 1,611 | reported |
+| DataverseLV | 94 | counted: one page |
 | BBMRI-ERIC | 1 | counted: one page |
 
 #### Unique data providers across catalogues (the summary table)
@@ -405,15 +405,16 @@ catalogues, so that a data provider found by two catalogues is counted once.
   how and with its own record count, and keeps the **largest** record count
   of them (`records_from` names the catalogue that gave it). The counts are not
   added up: catalogues that find the same repository see the same records,
-  and adding would count them twice. Zenodo keeps the 9,336,311 records Zenodo
-  reports, not the 10 the Czech directory harvests; RODARE keeps the 1,610 it
+  and adding would count them twice. Zenodo keeps the 9,371,765 records Zenodo
+  reports, not the 10 the Czech directory harvests; RODARE keeps the 1,611 it
   reports, not the 1,523 B2FIND holds.
 - **Unique data providers** of a node: the merged list of its catalogues.
   **All nodes**: the merged list of every catalogue. **Contributing nodes**:
   the nodes with at least one catalogue whose repositories were listed in this
   run. **Found in all**: the sum of the per-catalogue counts, before merging.
 
-In this run: 112 found, **110 unique**, from **10 contributing nodes**. Zenodo
+In the run of 15 December 2026: 112 found, **110 unique**, from **10
+contributing nodes**. Zenodo
 is found by EOSC DTO (itself) and by the Czech directory (provenance); RODARE
 by PaNOSC (itself) and by B2FIND (a data provider). The data is in
 `results.json`, per catalogue as `repositories` and in all as
@@ -454,8 +455,8 @@ homepage (compared as for data providers); one shared key is enough. The
 largest record count is kept, not the sum. The data is in `results.json`, per
 catalogue as `repositories.hosting` and in all as `hosting_summary`.
 
-In a local run of 15 December 2026 (IRIS AperTO did not answer): **81 hosting
-repositories** from 10 nodes (83 found; Zenodo, named by EOSC DTO and by the
+In the run of 15 December 2026: **82 hosting repositories** from 10 nodes (84
+found; Zenodo, named by EOSC DTO and by the
 Czech directory, and RODARE, named by PaNOSC and by B2FIND, are each counted
 once), 72 of them with a registry identifier. B2FIND: 67 hosting repositories
 for its 95 data providers; 1,033,022 of its 1,477,977 records (70%) name one,

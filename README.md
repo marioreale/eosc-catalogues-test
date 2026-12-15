@@ -54,8 +54,8 @@ a pop-up per domain listing each service, its providing node, its service
 endpoint URL and a helpdesk contact: the record's own, or else the node
 helpdesk found on the node landing page (NLP), from the landing page checks of
 [eosc-basic-compliance](https://github.com/marioreale/eosc-basic-compliance)
-kept in `node-helpdesks.yaml`. In the run of 13
-December 2026 the 12 Service Catalogues listed **134 services**, from 1 (Life
+kept in `node-helpdesks.yaml`. In the run of 15
+December 2026 the 12 Service Catalogues listed **135 services**, from 1 (Life
 Sciences Connect) to 34 (EOSC DTO).
 
 For each Research Product Catalogue, the card shows how many different, unique
@@ -68,21 +68,23 @@ Terra: 4, MTEP, NFDI4Earth, HAL and the Data Terra Service Database), or from
 their list of data providers (B2FIND: 95). A table at the end of the section,
 **Research products: unique data providers**, gives the total of unique data
 providers (one found by two catalogues, such as Zenodo, is counted once) and of
-contributing nodes, with a pop-up per node. In the run of 13 December 2026 the
+contributing nodes, with a pop-up per node. In the run of 15 December 2026 the
 13 Research Product Catalogues had **110 unique data providers** from **10
 contributing nodes** (112 found; Zenodo and RODARE are each found by two
 catalogues and counted once): B2FIND 95, Data Terra 4, the Czech National
-Metadata Directory 3, and one each for the other ten.
+Metadata Directory 3, Poland 3 (three catalogues), Italy 2 (CNR IRIS and IRIS
+AperTO), and one each for the other five nodes.
 
 A data provider is a source the catalogue harvests; for an aggregator it may
 itself gather several repositories (in B2FIND, CESSDA, DANS or GFZ). The same
 table therefore also gives the **hosting repositories**: the repositories that
 hold the records, named by the repository identifier (`repositoryID`: re3data,
 FAIRsharing, OpenDOAR) the records declare, and merged across catalogues by
-identifier or homepage. In a local run of 15 December 2026 (IRIS AperTO did not
-answer, so 109 data providers): **81 hosting repositories**, 72 with a registry
-identifier, B2FIND 67 of them; 444,955 of B2FIND's 1,477,977 records (30%)
-name no identifier, and their repositories are not counted. See
+identifier or homepage. In the same run: **82 hosting repositories** from 10
+nodes (84 found; Zenodo and RODARE are again each counted once), 72 with a
+registry identifier; B2FIND has 67 of them for its 95 data providers. 444,955
+of B2FIND's 1,477,977 records (30%) name no identifier, so their repositories
+are not counted. See
 [Repositories](docs/README.md#5-repositories), which explains how both are found and counted.
 
 > **Note: how data providers are counted.** A data provider is a distinct
