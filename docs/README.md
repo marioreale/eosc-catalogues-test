@@ -8,7 +8,7 @@ runs it and what each test asserts.
 - [The three layers of checks](#the-three-layers-of-checks)
 - [Workflows](#workflows)
 - [Repositories](#5-repositories)
-- [The 36 tests](#the-36-tests)
+- [The 41 tests](#the-41-tests)
 - [What the results page shows](#what-the-results-page-shows)
 - [What is not tested](#what-is-not-tested)
 - [Running it locally](#running-it-locally)
@@ -26,7 +26,7 @@ Three layers act on it:
 | Layer | Where | Network | What it does |
 |---|---|---|---|
 | Validation | `src/catalogue_check/config.py` | no | Rejects a malformed file before anything else runs. |
-| Test suite | `tests/` (pytest) | no | 36 tests: the committed file, the validation rules, the service inventory and the repositories. |
+| Test suite | `tests/` (pytest) | no | 41 tests: the committed file, the validation rules, the service inventory, the data providers and the hosting repositories. |
 | Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded. |
 | Service inventory | `src/catalogue_check/report.py` | yes | Every service of each Service Catalogue that answered, read page by page. |
 
@@ -112,7 +112,7 @@ flowchart TD
 
 ### 2. Test suite
 
-pytest runs 36 tests in four files; they are described [below](#the-36-tests).
+pytest runs 41 tests in four files; they are described [below](#the-41-tests).
 None of them uses the network.
 
 - `tests/test_config.py` checks the committed `catalogues.yaml` and proves that
@@ -234,13 +234,27 @@ same rule. The texts are kept in `site/check-descriptions.json`.
 ### 5. Repositories
 
 For each Research Product Catalogue whose probe answered, `catalogue-check
-report` lists the different, unique **repositories** the catalogue provides,
-and counts them. The code is `src/catalogue_check/repositories.py` (one
-catalogue) and `repository_summary()` in `src/catalogue_check/report.py` (all
-catalogues together). Listing the repositories does not validate them, nor
-their records.
+report` lists and counts two things:
 
-#### What counts as a repository
+- the different, unique **data providers** the catalogue gets its records
+  from: the catalogue itself, the sources named by its records, or the
+  harvesting sources of an aggregator (B2FIND's CKAN organizations);
+- the **hosting repositories** that hold the records: for B2FIND, the
+  repository identifiers (`repositoryID`) its records declare; for a catalogue
+  that holds its own records, the catalogue itself, with the registry
+  identifier set in `catalogues.yaml`. See [Hosting repositories](#hosting-repositories).
+
+The two differ for aggregators of aggregators: in B2FIND, the data provider
+CESSDA is one harvesting source, while its records are held by the UK Data
+Service, GESIS, SND and other archives. The code is
+`src/catalogue_check/repositories.py` (one catalogue) and
+`repository_summary()` and `hosting_summary()` in
+`src/catalogue_check/report.py` (all catalogues together). Listing them does
+not validate them, nor their records. In `results.json` and in this section,
+data providers are still called `repositories` (the key names are kept for
+compatibility); the results page calls them data providers.
+
+#### What counts as a data provider
 
 A **repository** is a source of research products with an identity of its own:
 a server or service that holds records and publishes them, either directly or
@@ -343,7 +357,7 @@ behind it.
 
 #### Settings and counts of this run
 
-| Catalogue | Method and settings | Read | Repositories |
+| Catalogue | Method and settings | Read | Data providers |
 |---|---|---|---|
 | BBMRI-ERIC, CERN Open Data, CNR IRIS, IRIS AperTO, RODARE, Zenodo (EOSC DTO), Most Wiedzy, RepOD, ROHub, DataverseLV | `self` | `ListIdentifiers` for the record count: 1 request each, 3 for the IRIS catalogues and ROHub (`oai_dc` refused, then `oai_openaire`), 47 pages for RepOD | 1 each (10) |
 | Data Terra research products | `provenance`, `prefix: dcat`, `label: {https://w3id.org/earth-data/terms/}source`, `urls` for HAL, NFDI4Earth and the Data Terra Service Database | 387 records (390 declared, 3 deleted), 2 requests | 4: MTEP 146 (provenance `terra-vocabulary.org`), NFDI4Earth 134, HAL 86 (provenance `api.archives-ouvertes.fr`), Data Terra Service Database 21 |
@@ -378,10 +392,10 @@ Records of the ten `self` catalogues in this run (as checked on 13 December
 | DataverseLV | 93 | counted: one page |
 | BBMRI-ERIC | 1 | counted: one page |
 
-#### Unique repositories across catalogues (the summary table)
+#### Unique data providers across catalogues (the summary table)
 
-The table **Research products: unique repositories** merges the lists of all
-catalogues, so that a repository found by two catalogues is counted once.
+The table **Research products: unique data providers** merges the lists of all
+catalogues, so that a data provider found by two catalogues is counted once.
 
 - Two repositories are **the same** when their URL is the same once the scheme
   (`http://`, `https://`), a leading `www.`, the trailing `/` and the letter
@@ -394,7 +408,7 @@ catalogues, so that a repository found by two catalogues is counted once.
   and adding would count them twice. Zenodo keeps the 9,336,311 records Zenodo
   reports, not the 10 the Czech directory harvests; RODARE keeps the 1,610 it
   reports, not the 1,523 B2FIND holds.
-- **Unique repositories** of a node: the merged list of its catalogues.
+- **Unique data providers** of a node: the merged list of its catalogues.
   **All nodes**: the merged list of every catalogue. **Contributing nodes**:
   the nodes with at least one catalogue whose repositories were listed in this
   run. **Found in all**: the sum of the per-catalogue counts, before merging.
@@ -404,6 +418,54 @@ is found by EOSC DTO (itself) and by the Czech directory (provenance); RODARE
 by PaNOSC (itself) and by B2FIND (a data provider). The data is in
 `results.json`, per catalogue as `repositories` and in all as
 `repository_summary`.
+
+#### Hosting repositories
+
+A data provider is not always a repository: an aggregator's harvesting source
+may gather many repositories. The **hosting repositories** are the
+repositories that hold the records, named by a registry identifier.
+
+- **B2FIND** (`ckan-organizations`): its records declare `repositoryID`, an
+  identifier of the repository that holds them, mostly from re3data, also
+  FAIRsharing, OpenDOAR or a ROR URL. One CKAN `package_search` request with
+  `rows=0` and `facet.field=["repositoryID"]`, `facet.limit=-1` gives every
+  identifier with its number of records; then one request per identifier
+  (`fq=repositoryID:"<id>"`, at most 200 identifiers or 120 s) gives its
+  `repositoryName` and the organizations (data providers) that hold it. Each
+  identifier is **one hosting repository**; its homepage is the one of its
+  data provider only when that provider holds this identifier alone. Records
+  without `repositoryID` are not counted, and a note says how many.
+- **A catalogue that holds its own records** (`self`): it is its own hosting
+  repository. Its registry identifier is set in `catalogues.yaml` with
+  `repositories: {method: self, id: re3data:r3d...}`, so that it is matched
+  with the same repository named by another catalogue (RODARE in B2FIND).
+  Set for Zenodo, RODARE, CERN Open Data, RepOD, Most Wiedzy and ROHub.
+- **Provenance** catalogues: each origin is one hosting repository, as for
+  the data providers.
+
+Identifiers link to their registry: `re3data:r3d…` to
+`https://www.re3data.org/repository/r3d…`, `fairsharing:10.…` to
+`https://doi.org/10.…`, `opendoar:N` to `https://v2.sherpa.ac.uk/id/repository/N`,
+an https URL to itself.
+
+Across catalogues, `hosting_summary()` merges two entries into one hosting
+repository when they share a registry identifier (case ignored) **or** a
+homepage (compared as for data providers); one shared key is enough. The
+largest record count is kept, not the sum. The data is in `results.json`, per
+catalogue as `repositories.hosting` and in all as `hosting_summary`.
+
+In a local run of 15 December 2026 (IRIS AperTO did not answer): **81 hosting
+repositories** from 10 nodes (83 found; Zenodo, named by EOSC DTO and by the
+Czech directory, and RODARE, named by PaNOSC and by B2FIND, are each counted
+once), 72 of them with a registry identifier. B2FIND: 67 hosting repositories
+for its 95 data providers; 1,033,022 of its 1,477,977 records (70%) name one,
+444,955 (30%) name none.
+
+```sh
+# B2FIND: the repository identifiers of its records, with their record counts
+curl -s 'https://b2find.eudat.eu/api/3/action/package_search?rows=0&facet.field=%5B%22repositoryID%22%5D&facet.limit=-1' \
+  | jq '.result.facets.repositoryID | length'
+```
 
 #### Counting by hand
 
@@ -434,8 +496,13 @@ reads one page only; the tool counts the innermost level over all pages.
 - The count depends on what each catalogue exposes: records without
   provenance or label are counted as the catalogue's own, even when they come
   from elsewhere.
-- A repository reachable under two different URLs is counted twice in the
-  summary; one hidden behind an aggregating provider is not counted.
+- A data provider reachable under two different URLs is counted twice in the
+  summary; a repository hidden behind an aggregating provider is not a data
+  provider, but is counted among the hosting repositories when its records
+  name it with `repositoryID`.
+- Hosting repositories depend on the identifiers the records declare: for
+  B2FIND, 30% of the records name none, and a repository registered under two
+  identifiers is counted twice.
 - Names and URLs are shown as the sources give them (for example the Czech
   directory's Identify `repositoryName` is `jejej`, so its own records are
   shown under its name in `catalogues.yaml`).
@@ -503,7 +570,7 @@ sequenceDiagram
     end
 ```
 
-## The 36 tests
+## The 41 tests
 
 ### `tests/test_config.py`: the committed file and the validation rules
 
@@ -565,11 +632,16 @@ used.
 | 29 | `test_provenance_groups_records_by_their_innermost_origin` | Records read over two `ListRecords` pages are grouped by the innermost provenance `baseURL`; an origin is named by its Identify answer, else by its host; records without provenance are the catalogue's own; the second page is asked with `resumptionToken` only. | The Czech National Metadata Directory harvests LINDAT and Zenodo; a re-harvested record belongs to its original source. |
 | 30 | `test_a_source_label_names_the_repository_before_the_provenance` | With a `label` element, records are grouped by its value first: one repository per label value, whatever the provenance of its records, with the homepage from `urls` and the most frequent provenance `baseURL`; records without the label fall back on their provenance. | Data Terra tells apart NFDI4Earth and its Service Database only by `earthdata:source`. |
 | 31 | `test_ckan_organizations_are_the_data_providers_of_an_aggregator` | Each CKAN organization with records is one repository, its URL the first link of its description, else its page on the aggregator; empty ones are left out with a note. | B2FIND's data providers are its organizations. |
-| 32 | `test_bad_repositories_settings_are_rejected[…unknown repositories method]` | An unknown method is rejected. | Only the three methods exist. |
-| 33 | `test_bad_repositories_settings_are_rejected[…needs a prefix]` | `provenance` without a `prefix` is rejected. | ListRecords needs a metadataPrefix. |
-| 34 | `test_bad_repositories_settings_are_rejected[…https api URL]` | `ckan-organizations` with an `http://` api is rejected. | HTTPS only. |
-| 35 | `test_bad_repositories_settings_are_rejected[…https URLs]` | A `urls` entry that is not an `https://` URL is rejected. | Homepages set by hand are HTTPS too. |
-| 36 | `test_the_summary_counts_unique_repositories_and_contributing_nodes` | Repositories found by several catalogues are merged on their homepage (scheme, `www.` and trailing slash aside), with the largest record count kept, not their sum, and the catalogue that gave it, and each catalogue kept; the totals count contributing nodes, catalogues, repositories found and unique repositories; a catalogue without repositories is left out. | The table "Research products: unique repositories" never counts Zenodo twice (EOSC DTO, and the harvest of the Czech directory). |
+| 32 | `test_hosting_repositories_are_the_repository_ids_of_the_aggregator_records` | For an aggregator, each repository identifier (`repositoryID`) its records declare is one hosting repository, counted through CKAN facets: its name, its registry identifier and link, its number of records, and the data providers that hold it; the homepage of the provider is taken only when the provider holds that identifier alone; the records without an identifier are counted in a note. | B2FIND's 95 data providers include aggregators (CESSDA, DANS, GFZ); the repositories that hold the records are named by their re3data, FAIRsharing or OpenDOAR identifier. |
+| 33 | `test_a_self_catalogue_is_its_own_hosting_repository_with_its_identifier` | A catalogue that is one data provider is also its own hosting repository, with the registry identifier set in `catalogues.yaml` (`repositories.id`) and its link. | So that RODARE, found by PaNOSC and by B2FIND, is one hosting repository, matched by its re3data identifier. |
+| 34 | `test_bad_repositories_settings_are_rejected[…unknown repositories method]` | An unknown method is rejected. | Only the three methods exist. |
+| 35 | `test_bad_repositories_settings_are_rejected[…needs a prefix]` | `provenance` without a `prefix` is rejected. | ListRecords needs a metadataPrefix. |
+| 36 | `test_bad_repositories_settings_are_rejected[…https api URL]` | `ckan-organizations` with an `http://` api is rejected. | HTTPS only. |
+| 37 | `test_bad_repositories_settings_are_rejected[…https URLs]` | A `urls` entry that is not an `https://` URL is rejected. | Homepages set by hand are HTTPS too. |
+| 38 | `test_bad_repositories_settings_are_rejected[…a registry identifier]` | A repositories `id` that is not a registry identifier (`re3data:r3d...`, `fairsharing:...`, `opendoar:...` or an https URL) is rejected. | Hosting repositories are matched by identifier; a bare r3d number would never match. |
+| 39 | `test_bad_repositories_settings_are_rejected[…of a self catalogue]` | A repositories `id` on a catalogue whose method is not `self` is rejected. | An aggregator holds many repositories; their identifiers come from its records. |
+| 40 | `test_the_summary_counts_unique_repositories_and_contributing_nodes` | Data providers found by several catalogues are merged on their homepage (scheme, `www.` and trailing slash aside), with the largest record count kept, not their sum, and the catalogue that gave it, and each catalogue kept; the totals count contributing nodes, catalogues, data providers found and unique data providers; a catalogue without repositories is left out. | The table "Research products: unique data providers" never counts Zenodo twice (EOSC DTO, and the harvest of the Czech directory). |
+| 41 | `test_the_hosting_summary_merges_by_registry_identifier_or_homepage` | Hosting repositories are merged across catalogues when they share a registry identifier (case aside) or a homepage, one shared key being enough; the largest record count is kept and every catalogue that found them is listed; the totals count nodes, catalogues, repositories found, unique ones and those with an identifier. | Zenodo is named by EOSC DTO, by the Czech directory and possibly by B2FIND under different homepages or identifiers; it is one hosting repository. |
 
 On the [results page](https://marioreale.github.io/eosc-catalogues-test/),
 selecting a test in the Test suite list opens these descriptions. They are kept
@@ -605,23 +677,30 @@ node helpdesk found on the node landing page (NLP, see
 [Node helpdesks](#node-helpdesks-nlp)); each contact says which of the two it
 is. The same grouping is in `results/README.md`.
 
-Each Research Product Catalogue card has a **Repositories** row: the number of
-different, unique repositories the catalogue provides, how they were found
-(see [Repositories](#5-repositories)), and the records and requests read.
-**List all** opens a pop-up with every repository: its name, its homepage, its
-OAI-PMH or source URL, its number of records and how it was found, with a
-filter box. `results/README.md` lists them too, per catalogue.
+Each Research Product Catalogue card has a **Data providers** row: the number
+of different, unique data providers the catalogue gets its records from, how
+they were found (see [Repositories](#5-repositories)), and the records and
+requests read. **List all** opens a pop-up with every data provider: its name,
+its homepage, its OAI-PMH or source URL, its number of records and how it was
+found, with a filter box. Below it, a **Hosting repositories** row gives the
+number of hosting repositories, how many have a registry identifier and how
+many records name one; its **List all** opens them with their homepage, their
+registry identifier (linked to the registry), their number of records and the
+data providers that hold them. `results/README.md` lists both, per catalogue.
 
 At the end of the Research Product Catalogues section, the table **Research
-products: unique repositories** gives the total number of unique data
-repositories and of contributing nodes, and per node its catalogues and its
-unique repositories. A repository found by more than one catalogue (same
-homepage, scheme, `www.` and trailing slash aside) is counted once, its records
-added up. Each row opens the repositories of the node, or of all nodes, with
-the catalogues that found them; the pop-up for all nodes adds a **Contributing
-node** column, after the repository URL, naming the node (or nodes) whose
-catalogues found each repository. The same table is in `results/README.md`, and
-the data in `results.json` as `repository_summary`.
+products: unique data providers** gives the total number of unique data
+providers, of hosting repositories and of contributing nodes, and per node its
+catalogues, its unique data providers and its hosting repositories. A data
+provider found by more than one catalogue (same homepage, scheme, `www.` and
+trailing slash aside) is counted once, with the largest record count found,
+not the sum; a hosting repository, when it has the same registry identifier or
+the same homepage. Each count opens the data providers or the hosting
+repositories of the node, or of all nodes, with the catalogues that found them;
+the pop-ups for all nodes add a **Contributing node** column, after the
+homepage URL, naming the node (or nodes) whose catalogues found each one. The
+same table is in `results/README.md`, and the data in `results.json` as
+`repository_summary` and `hosting_summary`.
 
 | Badge | Meaning |
 |---|---|
@@ -632,17 +711,17 @@ the data in `results.json` as `repository_summary`.
 | CONFIG FAILS | At least one configuration check failed. |
 | NOT PROBED | The JSON was built with `--no-probe`. |
 
-The header counts catalogues, unique repositories, nodes, endpoints that answered, and tests
+The header counts catalogues, unique data providers, nodes, endpoints that answered, and tests
 passed. The test list comes from the JUnit XML of the same run. Selecting one of the boxes
-opens a pop-up listing what it counts, from the same `results.json`; the unique repositories
-box instead goes to the table **Research products: unique repositories** at the end of the
+opens a pop-up listing what it counts, from the same `results.json`; the unique data providers
+box instead goes to the table **Research products: unique data providers** at the end of the
 Research Product Catalogues section:
 
 | Box | Pop-up |
 |---|---|
 | Service Catalogues | Each Service Catalogue, its endpoint, its contributing node and the number of services it lists; selecting the number opens the list of its services. |
-| Research Product Catalogues | Each Research Product Catalogue, its OAI-PMH base URL, its contributing node and the number of repositories it provides; selecting the number opens the list of its repositories. |
-| unique repositories | No pop-up: a link to the table Research products: unique repositories (`#rp-summary`), which lists the unique repositories per node and in all, each row with its own pop-up. The box shows the total and the number of contributing nodes, from `repository_summary` in `results.json`. |
+| Research Product Catalogues | Each Research Product Catalogue, its OAI-PMH base URL, its contributing node and the number of data providers it has; selecting the number opens the list of its data providers. |
+| unique data providers | No pop-up: a link to the table Research products: unique data providers (`#rp-summary`), which lists the unique data providers and hosting repositories per node and in all, each count with its own pop-up. The box shows the total and the number of contributing nodes, from `repository_summary` in `results.json`. |
 | contributing nodes | Each node with the catalogues it contributes, marked Service or Research Product. |
 | endpoints answered the probe | Each endpoint queried, its node and the probe result (HTTP status, time); endpoints that did not answer first. |
 | tests passed | Each test case, its file and its outcome; failed tests first. |
@@ -668,7 +747,7 @@ format at the time of the run.
 ```sh
 uv sync --locked
 uv run ruff check src tests
-uv run pytest -q                                   # the 36 tests, offline
+uv run pytest -q                                   # the 41 tests, offline
 uv run catalogue-check catalogues                  # list and validate catalogues.yaml
 uv run catalogue-check report --no-probe           # results.json without network
 uv run pytest -q --junitxml=junit.xml

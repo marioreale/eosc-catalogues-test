@@ -78,7 +78,8 @@
       <div class="row"><span>Config ${passed}/${row.checks.length}</span><div class="checks">${checks}</div></div>
       <div class="row"><span>Probe</span>${probe}</div>
       ${row.type === 'service-catalogue' ? `<div class="row"><span>Services</span>${servicesRow(row)}</div>` : ''}
-      ${row.type === 'research-product-catalogue' ? `<div class="row"><span>Repositories</span>${reposRow(row)}</div>` : ''}
+      ${row.type === 'research-product-catalogue' ? `<div class="row"><span>Data providers</span>${reposRow(row)}</div>
+      <div class="row"><span>Hosting repositories</span>${hostingRow(row)}</div>` : ''}
       <div class="row"><span>Source</span><div class="quote">${quoted.join('')}</div></div>
       ${row.note ? `<details class="note"><summary>Note</summary><p>${esc(row.note)}</p></details>` : ''}
     </article>`;
@@ -133,8 +134,11 @@
     dlg.showModal();
     $('#sv-body').scrollTop = 0;
   }
-  // Repositories: the distinct repositories a Research Product Catalogue
-  // provides, and a button that opens #repo-dialog with all of them.
+  // Data providers: the distinct sources a Research Product Catalogue gets
+  // its records from (for an aggregator, its harvesting sources), and a
+  // button that opens #repo-dialog with all of them. Hosting repositories:
+  // the repositories that hold the records, named by a registry identifier
+  // (re3data, FAIRsharing, OpenDOAR) where the records give one.
   const REPO_METHOD = {
     self: 'the catalogue is one repository',
     provenance: 'grouped by the records\' OAI-PMH provenance',
@@ -150,7 +154,7 @@
   function reposRow(row) {
     const r = row.repositories;
     if (!r) return `<span class="probe-line">${row.probe ? 'Not listed: the probe did not answer' : 'Not listed in this run'}</span>`;
-    const what = r.count === 1 ? 'unique repository' : 'unique repositories';
+    const what = r.count === 1 ? 'unique data provider' : 'unique data providers';
     const partial = !r.complete && r.records_declared != null ? ` · from ${r.records_read} of ${r.records_declared} records` : '';
     const own = r.method === 'self' && r.repositories[0] ? r.repositories[0] : null;
     const read = r.method === 'self'
@@ -158,8 +162,21 @@
       : `${r.records_read != null ? `${r.records_read.toLocaleString('en')} records · ` : ''}${plural(r.requests, 'request')} · ${r.seconds}s`;
     return `<div class="svc-sum">
         <span class="probe-line"><b class="svc-n">${r.count}</b> ${what}${partial}</span>
-        ${r.count ? `<button type="button" class="svc-open repo-open" data-repo="${esc(row.id)}" aria-haspopup="dialog" title="List the repositories of this catalogue">List all ›</button>` : ''}
+        ${r.count ? `<button type="button" class="svc-open repo-open" data-repo="${esc(row.id)}" aria-haspopup="dialog" title="List the data providers of this catalogue">List all ›</button>` : ''}
         <div class="t">${esc(REPO_METHOD[r.method] || r.method)} · ${read}${r.notes.length ? ` · ${plural(r.notes.length, 'note')}` : ''}</div>
+      </div>`;
+  }
+
+  function hostingRow(row) {
+    const r = row.repositories && row.repositories.hosting;
+    if (!r) return `<span class="probe-line">${row.probe ? 'Not listed: the probe did not answer' : 'Not listed in this run'}</span>`;
+    const what = r.count === 1 ? 'hosting repository' : 'hosting repositories';
+    const ids = r.repositories.filter((x) => x.id).length;
+    const cover = r.records_total ? ` · ${r.records_with_id.toLocaleString('en')} of ${r.records_total.toLocaleString('en')} records name one` : '';
+    return `<div class="svc-sum">
+        <span class="probe-line"><b class="svc-n">${r.count}</b> ${what}</span>
+        ${r.count ? `<button type="button" class="svc-open repo-open" data-repo="${esc(row.id)}" data-kind="hosting" aria-haspopup="dialog" title="List the hosting repositories of this catalogue">List all ›</button>` : ''}
+        <div class="t">${ids} with a registry identifier${cover}${r.notes.length ? ` · ${plural(r.notes.length, 'note')}` : ''}</div>
       </div>`;
   }
 
@@ -168,15 +185,17 @@
     : '<span class="kd-sub">–</span>');
   // The nodes whose catalogues found a repository (the all-nodes view).
   const repoNodes = (x) => [...new Set((x.found_by || []).map((f) => f.node_name).filter(Boolean))];
-  function repoRows(list, withNode) {
-    return list.map((x, i) => `<tr data-q="${esc([x.name, x.url, x.base_url, x.source, withNode ? repoNodes(x).join(' ') : ''].join(' ').toLowerCase())}">
+  function repoRows(list, withNode, hosting) {
+    return list.map((x, i) => `<tr data-q="${esc([x.name, x.url, x.base_url, x.id, x.source, withNode ? repoNodes(x).join(' ') : ''].join(' ').toLowerCase())}">
       <td class="kd-i">${i + 1}</td>
-      <td data-label="Repository"><b>${esc(x.name)}</b></td>
+      <td data-label="${hosting ? 'Hosting repository' : 'Data provider'}"><b>${esc(x.name)}</b></td>
       <td class="rp-url rp-home" data-label="Repository URL">${link(x.url)}</td>${withNode ? `
       <td class="rp-node" data-label="Contributing node">${repoNodes(x).map(esc).join('<br>') || '<span class="kd-sub">–</span>'}</td>` : ''}
-      <td class="rp-url rp-base" data-label="OAI-PMH or source URL">${x.base_url ? `<div class="kd-url"><code>${esc(x.base_url)}</code></div>` : '<span class="kd-sub">–</span>'}</td>
+      ${hosting
+    ? `<td class="rp-url rp-base" data-label="Registry identifier">${x.id ? link(x.id_url || x.id, x.id) : '<span class="kd-sub">–</span>'}</td>`
+    : `<td class="rp-url rp-base" data-label="OAI-PMH or source URL">${x.base_url ? `<div class="kd-url"><code>${esc(x.base_url)}</code></div>` : '<span class="kd-sub">–</span>'}</td>`}
       <td class="kd-nw" data-label="Records">${x.records != null ? `${x.records.toLocaleString('en')}${RECORDS_HOW[x.records_how] ? `<div class="kd-sub">${RECORDS_HOW[x.records_how]}${x.records_from && x.found_by && x.found_by.length > 1 ? ` · ${esc(x.records_from)}` : ''}</div>` : ''}` : '<span class="kd-sub">–</span>'}</td>
-      <td data-label="How found"><span class="kd-sub">${esc(x.source)}</span></td>
+      <td data-label="How found"><span class="kd-sub">${esc(x.source)}${hosting && x.providers && x.providers.length ? `<br>Data provider: ${x.providers.map(esc).join(', ')}` : ''}</span></td>
     </tr>`).join('');
   }
 
@@ -187,15 +206,27 @@
     $('#rp-meta').textContent = v.meta;
     $('#rp-notes').innerHTML = v.notes.map((x) => `<li>${esc(x)}</li>`).join('');
     $('#rp-notes').hidden = !v.notes.length;
-    $('#rp-thead').innerHTML = `<tr><th>#</th><th>Repository</th><th>Repository URL</th>${v.withNode ? '<th>Contributing node</th>' : ''}<th>OAI-PMH or source URL</th><th>Records</th><th>How found</th></tr>`;
-    $('#rp-tbody').innerHTML = repoRows(v.rows, v.withNode);
+    $('#rp-thead').innerHTML = `<tr><th>#</th><th>${v.hosting ? 'Hosting repository' : 'Data provider'}</th><th>${v.hosting ? 'Repository URL' : 'Homepage URL'}</th>${v.withNode ? '<th>Contributing node</th>' : ''}<th>${v.hosting ? 'Registry identifier' : 'OAI-PMH or source URL'}</th><th>Records</th><th>How found</th></tr>`;
+    $('#rp-tbody').innerHTML = repoRows(v.rows, v.withNode, v.hosting);
     $('#rp-filter').value = '';
-    $('#rp-filter').placeholder = v.withNode ? 'Filter by name, URL or node' : 'Filter by name or URL';
+    $('#rp-filter').placeholder = `Filter by name, URL${v.hosting ? ', identifier' : ''}${v.withNode ? ' or node' : ''}`;
     $('#rp-count').textContent = '';
     const dlg = $('#repo-dialog');
     dlg.returnFocusTo = opener;
     dlg.showModal();
     $('#rp-body').scrollTop = 0;
+  }
+  function openHosting(row, opener) {
+    const r = row.repositories.hosting;
+    const meta = r.method === 'repository-id'
+      ? `How found: the repository identifier (repositoryID) that the records declare, one hosting repository per identifier, its records the aggregator's count of records naming it; ${r.records_with_id.toLocaleString('en')} of ${r.records_total.toLocaleString('en')} records name one. Sorted by number of records.`
+      : 'How found: the catalogue holds its own records, so it is its own hosting repository; its registry identifier, where shown, is set in catalogues.yaml.';
+    fillRepoDialog({
+      n: `${row.node_name} · Research Product Catalogue`,
+      title: `${r.count} ${r.count === 1 ? 'hosting repository' : 'hosting repositories'} · ${row.name}`,
+      endpoint: row.display_endpoint || row.endpoint,
+      meta, notes: r.notes, rows: r.repositories, hosting: true,
+    }, opener);
   }
   function openRepos(row, opener) {
     const r = row.repositories;
@@ -204,7 +235,7 @@
     else meta += `${r.records_read != null ? `${r.records_read.toLocaleString('en')} records read` : ''}${r.records_declared != null ? ` of ${r.records_declared.toLocaleString('en')} declared` : ''} in ${plural(r.requests, 'request')} (${r.seconds}s)${r.complete ? '' : ', partial'}. Sorted by number of records.`;
     fillRepoDialog({
       n: `${row.node_name} · Research Product Catalogue`,
-      title: `${r.count} ${r.count === 1 ? 'unique repository' : 'unique repositories'} · ${row.name}`,
+      title: `${r.count} ${r.count === 1 ? 'unique data provider' : 'unique data providers'} · ${row.name}`,
       endpoint: row.display_endpoint || row.endpoint,
       meta, notes: r.notes, rows: r.repositories,
     }, opener);
@@ -213,24 +244,50 @@
     const b = ev.target.closest('button.repo-open');
     if (!b) return;
     const row = rowsById.get(b.dataset.repo);
-    if (row && row.repositories) openRepos(row, b);
+    if (!row || !row.repositories) return;
+    if (b.dataset.kind === 'hosting') { if (row.repositories.hosting) openHosting(row, b); } else openRepos(row, b);
   });
 
   // Summary table at the end of the Research Product Catalogues section
-  // (#rp-summary): unique repositories per node and in all, from
-  // results.json repository_summary. Each row opens #repo-dialog.
+  // (#rp-summary): unique data providers and hosting repositories per node
+  // and in all, from results.json repository_summary and hosting_summary.
+  // Each count opens #repo-dialog.
   let repoSummary = null;
+  let hostSummary = null;
   function renderRepoSummary(data) {
     const box = $('#rp-summary');
     repoSummary = data.repository_summary;
+    hostSummary = data.hosting_summary || null;
     if (!repoSummary || !repoSummary.total.count) { box.hidden = true; return; }
     const t = repoSummary.total;
-    const btn = (key, n) => `<button type="button" class="svc-open repo-sum-open" data-sum="${esc(key)}" aria-haspopup="dialog" title="List these ${n} repositories">List ›</button>`;
-    box.innerHTML = `<h3 id="rps-h">Research products: unique repositories</h3>
-      <p class="dom-intro"><b>${t.count} unique data repositories</b> from <b>${plural(t.nodes, 'contributing node')}</b>, through ${t.catalogues} Research Product Catalogues. A repository found by more than one catalogue is counted once (${t.listed} found in all). The table covers all nodes, whatever the node filter.</p>
-      <div class="dom-wrap"><table class="kd-table dom-table rps-table"><thead><tr><th>Node</th><th>Research Product Catalogues</th><th>Unique repositories</th><th><span class="sr-only">List</span></th></tr></thead><tbody>${
-        repoSummary.nodes.map((n) => `<tr><td><b>${esc(n.node_name)}</b></td><td class="dom-sum">${n.catalogues.map(esc).join(', ')}</td><td class="dom-n">${n.count}</td><td class="kd-nw">${btn(n.node, n.count)}</td></tr>`).join('')
-      }<tr class="rps-total"><td><b>All ${plural(t.nodes, 'node')}</b></td><td class="dom-sum">${t.catalogues} catalogues</td><td class="dom-n">${t.count}</td><td class="kd-nw">${btn('*', t.count)}</td></tr></tbody></table></div>`;
+    const h = hostSummary && hostSummary.total;
+    const hostOf = (node) => (hostSummary ? hostSummary.nodes.find((x) => x.node === node) : null);
+    const btn = (key, n, kind) => (n
+      ? `<button type="button" class="svc-open svc-open-sm repo-sum-open" data-sum="${esc(key)}" data-kind="${kind}" aria-haspopup="dialog" title="List these ${n} ${kind === 'hosting' ? 'hosting repositories' : 'data providers'}">${n} ›</button>`
+      : '<span class="kd-sub">–</span>');
+    const hostCell = (key, x) => (hostSummary ? `<td class="kd-nw dom-n">${btn(key, x ? x.count : 0, 'hosting')}</td>` : '');
+    const hostIntro = h && h.count
+      ? ` They hold their records in <b>${h.count} ${h.count === 1 ? 'hosting repository' : 'hosting repositories'}</b>: the repositories named by the records' repository identifier (re3data, FAIRsharing, OpenDOAR), merged by identifier or homepage across catalogues, ${h.identified} of them with a registry identifier.${h.notes.length ? ` ${h.notes.map(esc).join(' ')}` : ''}`
+      : '';
+    box.innerHTML = `<h3 id="rps-h">Research products: unique data providers</h3>
+      <p class="dom-intro"><b>${plural(t.count, 'unique data provider')}</b> from <b>${plural(t.nodes, 'contributing node')}</b>, through ${t.catalogues} Research Product Catalogues: the sources the catalogues get their records from, a repository or, for an aggregator, a harvesting source that may itself gather several repositories. A data provider found by more than one catalogue is counted once (${t.listed} found in all).${hostIntro} The table covers all nodes, whatever the node filter.</p>
+      <div class="dom-wrap"><table class="kd-table dom-table rps-table"><thead><tr><th>Node</th><th>Research Product Catalogues</th><th>Unique data providers</th>${hostSummary ? '<th>Hosting repositories</th>' : ''}</tr></thead><tbody>${
+        repoSummary.nodes.map((n) => `<tr><td><b>${esc(n.node_name)}</b></td><td class="dom-sum">${n.catalogues.map(esc).join(', ')}</td><td class="kd-nw dom-n">${btn(n.node, n.count, 'providers')}</td>${hostCell(n.node, hostOf(n.node))}</tr>`).join('')
+      }<tr class="rps-total"><td><b>All ${plural(t.nodes, 'node')}</b></td><td class="dom-sum">${t.catalogues} catalogues</td><td class="kd-nw dom-n">${btn('*', t.count, 'providers')}</td>${hostSummary ? hostCell('*', h) : ''}</tr></tbody></table></div>`;
+  }
+  function openHostSummary(key, opener) {
+    const t = hostSummary.total;
+    const n = key === '*' ? null : hostSummary.nodes.find((x) => x.node === key);
+    if (key !== '*' && !n) return;
+    const list = n ? n.repositories : t.repositories;
+    const rows = list.map((m) => ({ ...m, providers: [...new Set(m.found_by.flatMap((f) => f.providers || []))], source: m.found_by.map((f) => `${f.catalogue}${n ? '' : ` (${f.node_name})`}: ${f.source}`).join('; ') }));
+    fillRepoDialog({
+      n: 'Research products · hosting repositories',
+      title: n ? `${n.count} ${n.count === 1 ? 'hosting repository' : 'hosting repositories'} · ${n.node_name}` : `${t.count} hosting repositories · all ${t.nodes} nodes`,
+      endpoint: n ? n.catalogues.join(' · ') : `${t.catalogues} Research Product Catalogues`,
+      meta: 'Merged across catalogues: a hosting repository with the same registry identifier or the same homepage is listed once, with the largest record count found (the counts are not added up), and under it the catalogue that gave it. Sorted by number of records.',
+      notes: t.notes, rows, withNode: !n, hosting: true,
+    }, opener);
   }
   function openRepoSummary(key, opener) {
     const t = repoSummary.total;
@@ -239,16 +296,17 @@
     const list = n ? n.repositories : t.repositories;
     const rows = list.map((m) => ({ ...m, source: m.found_by.map((f) => `${f.catalogue}${n ? '' : ` (${f.node_name})`}: ${f.source}`).join('; ') }));
     fillRepoDialog({
-      n: 'Research products · unique repositories',
-      title: n ? `${n.count} unique ${n.count === 1 ? 'repository' : 'repositories'} · ${n.node_name}` : `${t.count} unique repositories · all ${t.nodes} nodes`,
+      n: 'Research products · unique data providers',
+      title: n ? `${n.count} unique ${n.count === 1 ? 'data provider' : 'data providers'} · ${n.node_name}` : `${t.count} unique data providers · all ${t.nodes} nodes`,
       endpoint: n ? n.catalogues.join(' · ') : `${t.catalogues} Research Product Catalogues`,
-      meta: 'Merged across catalogues: a repository with the same homepage is listed once, with the largest record count found (the catalogues see the same records, so the counts are not added up), and under it the catalogue that gave it. Sorted by number of records.',
+      meta: 'Merged across catalogues: a data provider with the same homepage is listed once, with the largest record count found (the catalogues see the same records, so the counts are not added up), and under it the catalogue that gave it. Sorted by number of records.',
       notes: [], rows, withNode: !n,
     }, opener);
   }
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('button.repo-sum-open');
-    if (b) openRepoSummary(b.dataset.sum, b);
+    if (!b) return;
+    if (b.dataset.kind === 'hosting') { if (hostSummary) openHostSummary(b.dataset.sum, b); } else openRepoSummary(b.dataset.sum, b);
   });
 
   // The filter boxes of #svc-dialog and #dom-dialog and #repo-dialog.
@@ -391,23 +449,23 @@
 
   function catalogueTable(list, withServices, withRepos) {
     const repoCell = (r) => (r.repositories
-      ? `<td class="kd-nw"><button type="button" class="svc-open svc-open-sm repo-open" data-repo="${esc(r.id)}" aria-haspopup="dialog" title="List the repositories of this catalogue">${r.repositories.count} ›</button></td>`
+      ? `<td class="kd-nw"><button type="button" class="svc-open svc-open-sm repo-open" data-repo="${esc(r.id)}" aria-haspopup="dialog" title="List the data providers of this catalogue">${r.repositories.count} ›</button></td>`
       : '<td class="kd-sub">–</td>');
     const svcCell = (r) => (r.inventory
       ? `<td class="kd-nw"><button type="button" class="svc-open svc-open-sm" data-svc="${esc(r.id)}" aria-haspopup="dialog" title="List all the services of this catalogue">${r.inventory.listed} ›</button></td>`
       : '<td class="kd-sub">–</td>');
-    return `<table class="kd-table"><thead><tr><th>#</th><th>Catalogue and endpoint</th><th>Contributing node</th>${withServices ? '<th>Services</th>' : ''}${withRepos ? '<th>Repositories</th>' : ''}</tr></thead><tbody>${
+    return `<table class="kd-table"><thead><tr><th>#</th><th>Catalogue and endpoint</th><th>Contributing node</th>${withServices ? '<th>Services</th>' : ''}${withRepos ? '<th>Data providers</th>' : ''}</tr></thead><tbody>${
       list.map((r, i) => `<tr><td class="kd-i">${i + 1}</td><td><b>${esc(r.name)}</b><div class="kd-url">${plain(endpointOf(r), r.display_endpoint || r.endpoint)}</div></td><td>${esc(r.node_name)}</td>${withServices ? svcCell(r) : ''}${withRepos ? repoCell(r) : ''}</tr>`).join('')
     }</tbody></table>`;
   }
 
-  // The unique-repositories box is a link to the summary table at the end of
+  // The unique-data-providers box is a link to the summary table at the end of
   // the Research Product Catalogues section (#rp-summary), not a pop-up.
   function repoKpi(sum) {
     const t = sum && sum.total;
-    if (!t || !t.count) return kpi('k-rp', '–', 'unique repositories');
-    return `<a class="kpi kpi-btn k-rp" href="#rp-summary" title="Go to the table Research products: unique repositories">
-      <div class="v">${t.count}</div><div class="l">unique repositories · ${plural(t.nodes, 'node')}</div><span class="kpi-more" aria-hidden="true">Table ›</span></a>`;
+    if (!t || !t.count) return kpi('k-rp', '–', 'unique data providers');
+    return `<a class="kpi kpi-btn k-rp" href="#rp-summary" title="Go to the table Research products: unique data providers">
+      <div class="v">${t.count}</div><div class="l">unique data providers · ${plural(t.nodes, 'node')}</div><span class="kpi-more" aria-hidden="true">Table ›</span></a>`;
   }
 
   function kpiContent(key, data) {
@@ -428,7 +486,7 @@
       const read = rp.filter((r) => r.repositories).length;
       return {
         title: `${rp.length} Research Product Catalogues`,
-        sub: `Queried through OAI-PMH (?verb=Identify) on the base URL. ${repos} repositories found in this run, from ${read} of ${rp.length} catalogues; select a number to list them.`,
+        sub: `Queried through OAI-PMH (?verb=Identify) on the base URL. ${repos} data providers found in this run, from ${read} of ${rp.length} catalogues; select a number to list them.`,
         body: catalogueTable(rp, false, true),
       };
     }

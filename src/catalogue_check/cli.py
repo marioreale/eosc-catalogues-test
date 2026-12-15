@@ -53,7 +53,8 @@ def report(
     out: Path = typer.Option(Path("site/results.json"), "--out", help="Where to write the JSON."),
     probe: bool = typer.Option(True, "--probe/--no-probe",
                                help="Contact the catalogues: probe each endpoint, then list "
-                                    "services and repositories. --no-probe uses no network."),
+                                    "services, data providers and hosting repositories. "
+                                    "--no-probe uses no network."),
     junit: Path | None = typer.Option(None, "--junit", help="pytest JUnit XML to include."),
     md: Path | None = typer.Option(None, "--markdown", help="Also write the results as Markdown."),
     helpdesks: Path = typer.Option(Path("node-helpdesks.yaml"), "--helpdesks",
@@ -64,9 +65,10 @@ def report(
     For each catalogue in the configuration: the checks of its entry, then one
     request to its endpoint (the availability probe). For each Service Catalogue
     that answered, every service it lists, read page by page; for each Research
-    Product Catalogue that answered, the unique repositories it provides and their
-    number of records. Then the services by scientific domain and the unique
-    repositories across all catalogues.
+    Product Catalogue that answered, the unique data providers it gets its records
+    from and the hosting repositories that hold them, with their number of
+    records. Then the services by scientific domain, and the unique data providers
+    and hosting repositories across all catalogues.
 
     With --no-probe, only the configuration checks are written and no catalogue is
     contacted. A full run takes a few minutes. The JSON is what the results page

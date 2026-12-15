@@ -139,18 +139,30 @@ def test_a_source_label_names_the_repository_before_the_provenance():
     assert got["Own DB"] == ("https://agg.example/", OAI_ENDPOINT, 1) and got["Repo A"][2] == 1
 
 
+def _ckan_client(orgs: list[dict], search: dict[str, tuple[int, dict]]) -> httpx.Client:
+    """A CKAN aggregator: organization_list pages, and package_search facets
+    looked up by the fq parameter ('' for the query without one)."""
+    def handler(request: httpx.Request) -> httpx.Response:
+        p = request.url.params
+        if request.url.path.endswith("/package_search"):
+            count, facets = search.get(p.get("fq", ""), (0, {}))
+            return httpx.Response(200, json={"result": {"count": count, "search_facets": {
+                k: {"items": [{"name": n, "count": c} for n, c in v]}
+                for k, v in facets.items()}}})
+        off = int(p["offset"])
+        return httpx.Response(200, json={"result": orgs[off:off + 25]})
+
+    return httpx.Client(transport=httpx.MockTransport(handler))
+
+
 def test_ckan_organizations_are_the_data_providers_of_an_aggregator():
     orgs = [{"name": "p1", "title": "Provider 1", "package_count": 7,
              "description": "See [Provider 1](https://p1.example/) for more."},
             {"name": "p2", "title": "Provider 2", "package_count": 3, "description": ""},
             {"name": "p3", "title": "Empty", "package_count": 0}]
 
-    def handler(request: httpx.Request) -> httpx.Response:
-        off = int(request.url.params["offset"])
-        return httpx.Response(200, json={"result": orgs[off:off + 25]})
-
     api = "https://agg.example/api/3/action/organization_list"
-    client = httpx.Client(transport=httpx.MockTransport(handler))
+    client = _ckan_client(orgs, {})
     r = repositories(_rp({"method": "ckan-organizations", "api": api}), {}, client)
     assert r["complete"] and r["count"] == 2 and r["records_read"] == 10
     assert [(x["name"], x["url"]) for x in r["repositories"]] == [
@@ -159,11 +171,53 @@ def test_ckan_organizations_are_the_data_providers_of_an_aggregator():
     assert r["notes"] == ["1 data provider(s) without records left out."]
 
 
+def test_hosting_repositories_are_the_repository_ids_of_the_aggregator_records():
+    orgs = [{"name": "p1", "title": "Provider 1", "package_count": 7,
+             "description": "See [Provider 1](https://p1.example/) for more."},
+            {"name": "p2", "title": "Provider 2", "package_count": 5,
+             "description": "[Provider 2](https://p2.example/)"}]
+    search = {
+        "": (12, {"repositoryID": [("re3data:r3d1", 7), ("re3data:r3d2", 2),
+                                   ("fairsharing:10.25504/FAIRsharing.x", 1)]}),
+        'repositoryID:"re3data:r3d1"': (7, {"organization": [("p1", 7)],
+                                            "repositoryName": [("Repo One", 7)]}),
+        'repositoryID:"re3data:r3d2"': (2, {"organization": [("p2", 2)],
+                                            "repositoryName": [("Archive Two", 2)]}),
+        'repositoryID:"fairsharing:10.25504/FAIRsharing.x"': (
+            1, {"organization": [("p2", 1)], "repositoryName": []}),
+    }
+    api = "https://agg.example/api/3/action/organization_list"
+    r = repositories(_rp({"method": "ckan-organizations", "api": api}), {},
+                     _ckan_client(orgs, search))
+    h = r["hosting"]
+    assert (r["count"], h["count"], h["records_with_id"], h["records_total"]) == (2, 3, 10, 12)
+    got = {x["id"]: (x["name"], x["url"], x["id_url"], x["providers"]) for x in h["repositories"]}
+    # Provider 1 holds one identifier only, so its homepage is the repository's.
+    assert got["re3data:r3d1"] == ("Repo One", "https://p1.example/",
+                                   "https://www.re3data.org/repository/r3d1", ["Provider 1"])
+    # Provider 2 gathers two repositories: neither takes its homepage.
+    assert got["re3data:r3d2"][:2] == ("Archive Two", "")
+    assert got["fairsharing:10.25504/FAIRsharing.x"][:3] == (
+        "fairsharing:10.25504/FAIRsharing.x", "", "https://doi.org/10.25504/FAIRsharing.x")
+    assert h["notes"] == ["2 of 12 records (17%) name no repository identifier; their "
+                          "hosting repositories are not counted."]
+
+
+def test_a_self_catalogue_is_its_own_hosting_repository_with_its_identifier():
+    r = repositories(_rp({"method": "self", "id": "re3data:r3d100012757"},
+                         website="https://agg.example/"), {"repositoryName": "Agg"}, None)
+    (h,) = r["hosting"]["repositories"]
+    assert (h["name"], h["url"], h["id"]) == ("Agg", "https://agg.example/", "re3data:r3d100012757")
+    assert h["id_url"] == "https://www.re3data.org/repository/r3d100012757"
+
+
 @pytest.mark.parametrize("repos, message", [
     ("{method: harvest}", "unknown repositories method"),
     ("{method: provenance}", "needs a prefix"),
     ("{method: ckan-organizations, api: http://x.example/api}", "https api URL"),
     ("{method: provenance, prefix: dcat, urls: {A: http://a.example/}}", "https URLs"),
+    ("{method: self, id: r3d100012757}", "a registry identifier"),
+    ("{method: provenance, prefix: dcat, id: re3data:r3d1}", "of a self catalogue"),
 ])
 def test_bad_repositories_settings_are_rejected(tmp_path, repos, message):
     f = tmp_path / "c.yaml"
@@ -206,3 +260,28 @@ def test_the_summary_counts_unique_repositories_and_contributing_nodes():
     assert lindat["records_from"] == "NMD"  # the largest count, not the sum
     assert (zenodo["name"], zenodo["records"]) == ("Zenodo", 2)
     assert [f["catalogue"] for f in zenodo["found_by"]] == ["Zenodo", "NMD"]
+
+
+def test_the_hosting_summary_merges_by_registry_identifier_or_homepage():
+    from catalogue_check.report import hosting_summary
+
+    def row(node, name, repos):
+        return {"node": node, "node_name": node.upper(), "name": name, "repositories": {
+            "hosting": {"method": "x", "count": len(repos), "complete": True, "notes": [],
+                        "repositories": [{"name": n, "url": u, "id": i, "records": c,
+                                          "source": "s"} for n, u, i, c in repos]}}}
+
+    rows = [row("dto", "Zenodo", [("Zenodo", "https://zenodo.org/", "re3data:r3d100010468", 9)]),
+            # same identifier, other homepage: one repository
+            row("cz", "NMD", [("zenodo", "http://www.zenodo.org", "RE3DATA:r3d100010468", 2),
+                              ("LINDAT", "", "re3data:r3d1", 5)]),
+            # no identifier, same homepage as the first: one repository
+            row("eu", "Agg", [("Zenodo.org", "https://zenodo.org", None, 1),
+                              ("Other", "https://other.example/", None, 3)])]
+    t = hosting_summary(rows)["total"]
+    assert (t["nodes"], t["catalogues"], t["listed"]) == (3, 3, 5)
+    assert (t["count"], t["identified"]) == (3, 2)
+    zenodo = t["repositories"][0]
+    assert (zenodo["name"], zenodo["records"]) == ("Zenodo", 9)
+    assert zenodo["id"] == "re3data:r3d100010468"
+    assert [f["catalogue"] for f in zenodo["found_by"]] == ["Zenodo", "NMD", "Agg"]

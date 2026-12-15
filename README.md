@@ -59,32 +59,42 @@ December 2026 the 12 Service Catalogues listed **134 services**, from 1 (Life
 Sciences Connect) to 34 (EOSC DTO).
 
 For each Research Product Catalogue, the card shows how many different, unique
-repositories it provides, with a **List all** pop-up giving the name and URLs
+data providers it gets its records from, with a **List all** pop-up giving the name and URLs
 of each one (homepage, and OAI-PMH or source URL) and its number of records.
-Ten catalogues are one repository each; the aggregators are counted from their
+Ten catalogues are one data provider each; the aggregators are counted from their
 records' OAI-PMH provenance (Czech National Metadata Directory: 3, with
 LINDAT/CLARIAH-CZ and Zenodo), from a source label of their records (Data
 Terra: 4, MTEP, NFDI4Earth, HAL and the Data Terra Service Database), or from
 their list of data providers (B2FIND: 95). A table at the end of the section,
-**Research products: unique repositories**, gives the total of unique
-repositories (a repository found by two catalogues, such as Zenodo, is counted
-once) and of contributing nodes, with a pop-up per node. In the run of 13
-December 2026 the 13 Research Product Catalogues provided **110 unique data
-repositories** from **10 contributing nodes** (112 found; Zenodo and RODARE
-are each found by two catalogues and counted once): B2FIND 95, Data Terra 4,
-the Czech National Metadata Directory 3, and one each for the other ten. See
-[Repositories](docs/README.md#5-repositories), which explains how the repositories are found and counted.
+**Research products: unique data providers**, gives the total of unique data
+providers (one found by two catalogues, such as Zenodo, is counted once) and of
+contributing nodes, with a pop-up per node. In the run of 13 December 2026 the
+13 Research Product Catalogues had **110 unique data providers** from **10
+contributing nodes** (112 found; Zenodo and RODARE are each found by two
+catalogues and counted once): B2FIND 95, Data Terra 4, the Czech National
+Metadata Directory 3, and one each for the other ten.
 
-> **Note: how repositories are counted.** A repository is a distinct data
-> source behind a Research Product Catalogue. A catalogue that serves only its
+A data provider is a source the catalogue harvests; for an aggregator it may
+itself gather several repositories (in B2FIND, CESSDA, DANS or GFZ). The same
+table therefore also gives the **hosting repositories**: the repositories that
+hold the records, named by the repository identifier (`repositoryID`: re3data,
+FAIRsharing, OpenDOAR) the records declare, and merged across catalogues by
+identifier or homepage. In a local run of 15 December 2026 (IRIS AperTO did not
+answer, so 109 data providers): **81 hosting repositories**, 72 with a registry
+identifier, B2FIND 67 of them; 444,955 of B2FIND's 1,477,977 records (30%)
+name no identifier, and their repositories are not counted. See
+[Repositories](docs/README.md#5-repositories), which explains how both are found and counted.
+
+> **Note: how data providers are counted.** A data provider is a distinct
+> data source behind a Research Product Catalogue. A catalogue that serves only its
 > own records counts as **1**, and its number of records is the total its
 > OAI-PMH `ListIdentifiers` answer reports (`completeListSize`), else the
 > identifiers counted page by page. For an aggregator, the harvested records are
 > grouped by the source they declare: the OAI-PMH `<provenance>` origin
 > (`baseURL`), or a configured source label, which always counts as one
-> repository; for B2FIND, each data-provider organisation with at least one
-> record counts as one. Across catalogues, repository URLs are compared without
-> scheme, `www.` and trailing slash, so a repository found by two catalogues is
+> data provider; for B2FIND, each data-provider organisation with at least one
+> record counts as one. Across catalogues, homepage URLs are compared without
+> scheme, `www.` and trailing slash, so a data provider found by two catalogues is
 > counted once, with the largest record count found (not the sum). Only records
 > actually harvested within the page and time limits are counted. Full rules and commands to repeat the count are in
 > [Repositories](docs/README.md#5-repositories).
@@ -164,7 +174,7 @@ Each run:
    the HTTP status, the time taken and a few facts from the answer; for each
    Service Catalogue that answered, it then reads every service it lists, page
    by page (the service inventory), and for each Research Product Catalogue the
-   repositories it provides;
+   data providers and hosting repositories it provides;
 3. writes the self-contained copy of the page to `results/` (`catalogue-check
    bundle`) and commits it, as `github-actions[bot]`;
 4. publishes `site/` (static HTML reading `results.json`) to GitHub Pages.
@@ -175,8 +185,8 @@ that differs from the endpoint queried) or timed out, and red when it did not
 answer or a configuration check failed. None of this is a compliance verdict.
 Each Service Catalogue card also shows the number of services listed and a
 **List all** button that opens them all in a pop-up; each Research Product
-Catalogue card, the number of unique repositories it provides and a pop-up
-with their names and URLs; see
+Catalogue card, the number of unique data providers and of hosting
+repositories, each with a pop-up giving their names and URLs; see
 [What the results page shows](docs/README.md#what-the-results-page-shows).
 
 ```bash
@@ -196,10 +206,11 @@ and inventories every catalogue, and writes the results as JSON:
   request to its endpoint (the availability probe);
 - for each Service Catalogue that answered: every service it lists, read page
   by page;
-- for each Research Product Catalogue that answered: the unique repositories
-  it provides and their number of records;
-- then the services by scientific domain and the unique repositories across
-  all catalogues.
+- for each Research Product Catalogue that answered: the unique data
+  providers it gets its records from and the hosting repositories that hold
+  them, with their number of records;
+- then the services by scientific domain, and the unique data providers and
+  hosting repositories across all catalogues.
 
 With `--no-probe`, only the configuration checks are written and no catalogue
 is contacted. A full run takes a few minutes. Its other options are `--file`

@@ -13,9 +13,10 @@ Two kinds of result, kept apart:
   paging parameters (from, quantity), with its id, name, webpage, a short
   summary and its scientific domains. It shows what a catalogue contains; it
   does not validate the records;
-- repositories, for Research Product Catalogues whose probe answered: the
-  different, unique repositories the catalogue provides (see
-  catalogue_check.repositories).
+- data providers and hosting repositories, for Research Product Catalogues
+  whose probe answered: the different, unique data providers the catalogue
+  gets its records from, and the hosting repositories that hold the records,
+  by registry identifier (see catalogue_check.repositories).
 """
 
 from __future__ import annotations
@@ -360,6 +361,7 @@ def build(catalogues: list[Catalogue], do_probe: bool, tests: dict | None,
         ),
         "catalogues": rows,
         "repository_summary": repository_summary(rows),
+        "hosting_summary": hosting_summary(rows),
     }
 
 
@@ -424,8 +426,12 @@ def _services_cell(inv: dict | None) -> str:
 def _repos_cell(rep: dict | None) -> str:
     if not rep:
         return ""
-    word = "repository" if rep["count"] == 1 else "repositories"
+    word = "data provider" if rep["count"] == 1 else "data providers"
     partial = "" if rep["complete"] else " (partial)"
+    host = rep.get("hosting")
+    if host:
+        partial += f", {host['count']} hosting " + (
+            "repository" if host["count"] == 1 else "repositories")
     return f"{rep['count']} {word}{partial}"
 
 
@@ -438,7 +444,7 @@ def _repo_key(x: dict) -> str:
 
 
 def repository_summary(rows: list[dict]) -> dict:
-    """The unique repositories of the Research Product Catalogues, per node and
+    """The unique data providers of the Research Product Catalogues, per node and
     in all, merged across catalogues (see _repo_key)."""
     def merge(found: list[tuple[dict, dict]]) -> list[dict]:
         out: dict[str, dict] = {}
@@ -479,22 +485,110 @@ def repository_summary(rows: list[dict]) -> dict:
         "complete": all(r["repositories"]["complete"] for r in found)}}
 
 
-def _repo_summary_lines(summary: dict) -> list[str]:
+def _hosting_keys(x: dict) -> list[str]:
+    """The keys a hosting repository is matched by: its registry identifier and
+    its homepage (see _repo_key), whichever it has."""
+    keys = [f"id:{x['id'].strip().lower()}"] if x.get("id") else []
+    if x.get("url") or not keys:
+        keys.append(_repo_key(x))
+    return keys
+
+
+def hosting_summary(rows: list[dict]) -> dict:
+    """The unique hosting repositories of the Research Product Catalogues, per
+    node and in all. Two entries are one repository when they share a registry
+    identifier or a homepage (one shared key is enough, so a repository known
+    by its identifier in one catalogue and by its homepage in another is merged
+    through a third that gives both)."""
+    def merge(found: list[tuple[dict, dict]]) -> list[dict]:
+        parent = list(range(len(found)))
+
+        def root(i: int) -> int:
+            while parent[i] != i:
+                parent[i] = parent[parent[i]]
+                i = parent[i]
+            return i
+        first: dict[str, int] = {}
+        for i, (_, x) in enumerate(found):
+            for k in _hosting_keys(x):
+                if k in first:
+                    parent[root(i)] = root(first[k])
+                else:
+                    first[k] = i
+        groups: dict[int, list[int]] = {}
+        for i in range(len(found)):
+            groups.setdefault(root(i), []).append(i)
+        out = []
+        for members in groups.values():
+            items = [found[i] for i in members]
+            best = max(items, key=lambda rx: rx[1].get("records") or -1)
+            m = {"name": best[1]["name"],
+                 "url": next((x.get("url") for _, x in items if x.get("url")), ""),
+                 "id": next((x.get("id") for _, x in items if x.get("id")), None),
+                 "records": best[1].get("records"), "records_how": best[1].get("records_how"),
+                 "records_from": best[0]["name"] if best[1].get("records") is not None else None,
+                 "found_by": [{"catalogue": r["name"], "node_name": r["node_name"],
+                               "source": x.get("source") or "", "records": x.get("records"),
+                               "records_how": x.get("records_how"),
+                               "providers": x.get("providers") or []} for r, x in items]}
+            m["id_url"] = next((x.get("id_url") for _, x in items if x.get("id") == m["id"]), "")
+            # The catalogues that find the same repository see the same records,
+            # so the largest count is kept, not their sum.
+            out.append(m)
+        return sorted(out, key=lambda m: (-(m["records"] or 0), m["name"].casefold()))
+
+    found = [r for r in rows if (r.get("repositories") or {}).get("hosting")]
+    nodes: dict[str, dict] = {}
+    for r in found:
+        n = nodes.setdefault(r["node"], {"node": r["node"], "node_name": r["node_name"],
+                                         "catalogues": [], "pairs": []})
+        n["catalogues"].append(r["name"])
+        n["pairs"] += [(r, x) for x in r["repositories"]["hosting"]["repositories"]]
+    per_node = []
+    for n in nodes.values():
+        repos = merge(n.pop("pairs"))
+        per_node.append({**n, "count": len(repos), "repositories": repos})
+    per_node.sort(key=lambda n: (-n["count"], n["node_name"].casefold()))
+    every = merge([(r, x) for r in found for x in r["repositories"]["hosting"]["repositories"]])
+    hs = [r["repositories"]["hosting"] for r in found]
+    return {"nodes": per_node, "total": {
+        "nodes": sum(1 for n in per_node if n["count"]), "catalogues": len(found),
+        "listed": sum(h["count"] for h in hs), "count": len(every),
+        "identified": sum(1 for m in every if m["id"]), "repositories": every,
+        "notes": [f"{r['name']}: {note}" for r in found
+                  for note in r["repositories"]["hosting"]["notes"]],
+        "complete": all(h["complete"] for h in hs)}}
+
+
+def _repo_summary_lines(summary: dict, hosting: dict | None = None) -> list[str]:
     t = summary["total"]
-    lines = ["", "## Research products: unique repositories", "",
-             f"**{t['count']} unique data repositories** from **{t['nodes']} contributing "
-             f"nodes** ({t['catalogues']} Research Product Catalogues). A repository found",
-             f"by more than one catalogue is counted once ({t['listed']} found in all).", "",
-             "| Node | Research Product Catalogues | Unique repositories |", "|---|---|---|"]
+    h = (hosting or {}).get("total")
+    lines = ["", "## Research products: unique data providers", "",
+             f"**{t['count']} unique data providers** from **{t['nodes']} contributing "
+             f"nodes** ({t['catalogues']} Research Product Catalogues): the sources the",
+             "catalogues get their records from, a repository or, for an aggregator, a",
+             "harvesting source that may gather several repositories. A data provider",
+             f"found by more than one catalogue is counted once ({t['listed']} found in all)."]
+    if h:
+        lines += [f"They hold their records in **{h['count']} hosting repositories**, named by",
+                  "the records' repository identifier and merged by identifier or homepage",
+                  f"across catalogues ({h['identified']} with a registry identifier)."]
+        if h["notes"]:
+            lines += [""] + [f"- {n}" for n in h["notes"]]
+    by_node = {n["node"]: n["count"] for n in (hosting or {}).get("nodes", [])}
+    lines += ["", "| Node | Research Product Catalogues | Unique data providers"
+              + (" | Hosting repositories |" if h else " |"),
+              "|---|---|---|" + ("---|" if h else "")]
     for n in summary["nodes"]:
         lines.append(f"| {_cell(n['node_name'])} | {_cell(', '.join(n['catalogues']))} "
-                     f"| {n['count']} |")
-    lines.append(f"| **All {t['nodes']} nodes** | {t['catalogues']} | **{t['count']}** |")
+                     f"| {n['count']} |" + (f" {by_node.get(n['node'], '')} |" if h else ""))
+    lines.append(f"| **All {t['nodes']} nodes** | {t['catalogues']} | **{t['count']}** |"
+                 + (f" **{h['count']}** |" if h else ""))
     return lines
 
 
 def _repo_lines(rows: list[dict]) -> list[str]:
-    lines = ["", "## Repositories provided by each Research Product Catalogue", "",
+    lines = ["", "## Data providers of each Research Product Catalogue", "",
              "Found in this run by the method set in `catalogues.yaml` (`repositories`):",
              "the catalogue itself, the OAI-PMH provenance or source label of its",
              "records, or the aggregator's data providers. Sorted by number of records.",
@@ -510,7 +604,7 @@ def _repo_lines(rows: list[dict]) -> list[str]:
         lines += [f"- {n}" for n in rep["notes"]]
         if rep["notes"]:
             lines.append("")
-        lines += ["| # | Repository | Repository URL | OAI-PMH or source URL | Records"
+        lines += ["| # | Data provider | Homepage URL | OAI-PMH or source URL | Records"
                   " | How found |", "|---|---|---|---|---|---|"]
         for i, x in enumerate(rep["repositories"], 1):
             url = x.get("url") or ""
@@ -521,6 +615,23 @@ def _repo_lines(rows: list[dict]) -> list[str]:
                 n += f" ({x['records_how']})"
             lines.append(f"| {i} | {_cell(x['name'])} | {url} | {base} | {n} "
                          f"| {_cell(x['source'])} |")
+        host = rep.get("hosting")
+        if host and host["method"] != "self":
+            lines += ["", f"Hosting repositories: {host['count']}, by the repository identifier"
+                      " of the records.", ""]
+            lines += [f"- {n}" for n in host["notes"]]
+            if host["notes"]:
+                lines.append("")
+            lines += ["| # | Hosting repository | Repository URL | Registry identifier"
+                      " | Records | Data provider |", "|---|---|---|---|---|---|"]
+            for i, x in enumerate(host["repositories"], 1):
+                url = x.get("url") or ""
+                url = f"<{url}>" if url.startswith(("https://", "http://")) else ""
+                rid = (f"[{_cell(x['id'])}]({x['id_url']})" if x.get("id_url")
+                       else _cell(x.get("id") or ""))
+                n = "" if x.get("records") is None else f"{x['records']:,}"
+                lines.append(f"| {i} | {_cell(x['name'])} | {url} | {rid} | {n} "
+                             f"| {_cell(', '.join(x.get('providers') or []))} |")
         lines += ["", "</details>", ""]
     return lines
 
@@ -635,9 +746,10 @@ def markdown(data: dict) -> str:
                      f" from {len(inventories)} Service Catalogues")
     with_repos = [r for r in rows if r.get("repositories")]
     if with_repos:
-        lines.append(f"- Repositories: {sum(r['repositories']['count'] for r in with_repos)}"
+        lines.append(f"- Data providers: {sum(r['repositories']['count'] for r in with_repos)}"
                      f" from {len(with_repos)} Research Product Catalogues")
-    lines += ["", "| Node | Catalogue | Type | Checks | Probe | Services or repositories | Notes |",
+    lines += ["", "| Node | Catalogue | Type | Checks | Probe | Services or data providers"
+              " | Notes |",
               "|---|---|---|---|---|---|---|"]
     for r in rows:
         ok = sum(c["passed"] for c in r["checks"])
@@ -671,7 +783,7 @@ def markdown(data: dict) -> str:
                              f"{_cell(', '.join(sv['domains']))} |")
             lines += ["", "</details>", ""]
     if with_repos:
-        lines += _repo_summary_lines(repository_summary(rows))
+        lines += _repo_summary_lines(repository_summary(rows), hosting_summary(rows))
         lines += _repo_lines(with_repos)
     lines += ["", "A green probe only means the endpoint is up and speaks the expected format;",
               "none of this is a compliance verdict.", ""]

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -27,6 +28,10 @@ REQUIRED = ("id", "node", "name", "type", "protocol", "endpoint", "source")
 # default), the records name their source in OAI-PMH provenance, or the
 # aggregator lists its data providers as CKAN organizations.
 REPOSITORY_METHODS = {"self", "provenance", "ckan-organizations"}
+# A registry identifier of a repository: re3data, FAIRsharing, OpenDOAR or a URL
+# (ROR). Set as repositories.id on a self catalogue, it matches the catalogue
+# with the same repository declared by another catalogue.
+REPOSITORY_ID = re.compile(r"^(re3data:r3d\d+|fairsharing:\S+|opendoar:\d+|https://\S+)$")
 
 
 class ConfigError(ValueError):
@@ -97,6 +102,11 @@ def load(path: Path) -> list[Catalogue]:
             if not isinstance(urls, dict) or any(
                     not str(u).startswith("https://") for u in urls.values()):
                 raise ConfigError(f"{where}: repositories urls must map labels to https URLs")
+            if repos.get("id") is not None and (method != "self" or not REPOSITORY_ID.match(
+                    str(repos["id"]))):
+                raise ConfigError(f"{where}: repositories id must be a registry identifier "
+                                  "(re3data:r3d..., fairsharing:..., opendoar:... or an https "
+                                  "URL) of a self catalogue")
             if repos.get("label") and not str(repos["label"]).startswith("{"):
                 raise ConfigError(f"{where}: repositories label must be {{namespace}}local")
         out.append(

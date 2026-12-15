@@ -33,6 +33,20 @@ Each repository has `records` and `records_how`: "reported" or "counted"
 (self), "read" (provenance: the records read), "provider" (ckan-organizations:
 the aggregator's package_count), or None when no count was obtained.
 
+What this lists are the catalogue's data providers: the sources it collects
+records from. A data provider can itself gather several repositories (B2FIND's
+CESSDA gathers the national social science archives). The result also has
+`hosting`: the hosting repositories, the services where the records are kept,
+as far as the catalogue declares them:
+
+- ckan-organizations: the repositoryID of the records (a re3data, FAIRsharing,
+  OpenDOAR or ROR identifier), counted with one facet query; each identifier is
+  one hosting repository, named by the repositoryName of its records. Records
+  without a repositoryID are left out, and the coverage says how many.
+- self: the catalogue itself, with the registry identifier set in
+  catalogues.yaml (`repositories.id`), if any.
+- provenance: the same list as the data providers; the records name no other.
+
 Listing the repositories does not validate them.
 """
 
@@ -58,6 +72,23 @@ MAX_COUNT_PAGES = 100    # ListIdentifiers pages read at most to count records (
 MAX_COUNT_SECONDS = 90   # time budget of that count
 COUNT_TIMEOUT = 60.0     # per request: Zenodo takes ~25 s for its first page
 LINK = re.compile(r"\]\((https?://[^\s)\"]+)")
+MAX_HOSTING_IDS = 200    # repository identifiers looked up at most (ckan-organizations)
+MAX_HOSTING_SECONDS = 120
+
+
+def id_url(rid: str | None) -> str:
+    """The registry page of a repository identifier."""
+    if not rid:
+        return ""
+    scheme, _, value = rid.partition(":")
+    if scheme == "re3data":
+        return f"https://www.re3data.org/repository/{value}"
+    if scheme == "fairsharing":
+        return (f"https://doi.org/{value}" if value.startswith("10.")
+                else f"https://fairsharing.org/{value}")
+    if scheme == "opendoar":
+        return f"https://v2.sherpa.ac.uk/id/repository/{value}"
+    return rid if rid.startswith(("https://", "http://")) else ""
 
 
 def site_of(url: str) -> str:
@@ -275,15 +306,102 @@ def _ckan(c: Catalogue, client: httpx.Client) -> dict:
                       "data provider (no link given; its page on the aggregator)"})
     if empty:
         notes.append(f"{empty} data provider(s) without records left out.")
-    return _result("ckan-organizations", repos, complete=complete,
-                   records_read=sum(r["records"] for r in repos), requests=requests,
-                   seconds=round(time.monotonic() - started, 1), notes=notes)
+    result = _result("ckan-organizations", repos, complete=complete,
+                     records_read=sum(r["records"] for r in repos), requests=requests,
+                     seconds=round(time.monotonic() - started, 1), notes=notes)
+    providers = {}
+    for o in orgs:
+        m = LINK.search(o.get("description") or "")
+        providers[o.get("name")] = (o.get("title") or o.get("name") or "",
+                                    m.group(1) if m else "")
+    result["hosting"] = _ckan_hosting(api, providers, client)
+    return result
+
+
+def _facets(client: httpx.Client, url: str, params: dict) -> tuple[int, dict[str, list]]:
+    r = client.get(url, params={"rows": 0, **params})
+    res = r.json().get("result") or {}
+    facets = {k: [(i.get("name"), i.get("count") or 0) for i in (v.get("items") or [])]
+              for k, v in (res.get("search_facets") or {}).items()}
+    return int(res.get("count") or 0), facets
+
+
+def _ckan_hosting(api: str, providers: dict[str, tuple[str, str]], client: httpx.Client) -> dict:
+    """Hosting repositories of a CKAN aggregator, from the repositoryID of its records."""
+    started = time.monotonic()
+    search = api.rsplit("/", 1)[0] + "/package_search"
+    notes: list[str] = []
+    try:
+        total, f = _facets(client, search, {"facet.field": '["repositoryID"]', "facet.limit": -1})
+    except (httpx.HTTPError, ValueError) as exc:
+        return {**_result("repository-id", [], complete=False, requests=1,
+                          notes=[f"Repository identifiers not read ({type(exc).__name__})."]),
+                "records_with_id": None, "records_total": None}
+    requests = 1
+    ids = sorted(((n, rid) for rid, n in f.get("repositoryID", []) if rid and n),
+                 key=lambda t: (-t[0], t[1]))
+    found: list[dict] = []
+    complete = True
+    for n, rid in ids:
+        if len(found) >= MAX_HOSTING_IDS or time.monotonic() - started > MAX_HOSTING_SECONDS:
+            complete = False
+            notes.append(f"Stopped after {len(found)} of {len(ids)} identifiers; the list is "
+                         "partial.")
+            break
+        orgs, names = [], []
+        try:
+            _, g = _facets(client, search, {"fq": f'repositoryID:"{rid}"', "facet.limit": 5,
+                                            "facet.field": '["organization","repositoryName"]'})
+            orgs = [o for o, _ in g.get("organization", []) if o]
+            names = [x for x, _ in g.get("repositoryName", []) if x]
+        except (httpx.HTTPError, ValueError):
+            pass
+        requests += 1
+        found.append({"id": rid, "records": n, "orgs": orgs, "name": names[0] if names else None})
+    ids_of: dict[str, set[str]] = {}
+    for x in found:
+        for o in x["orgs"]:
+            ids_of.setdefault(o, set()).add(x["id"])
+    repos = []
+    for x in found:
+        # The data provider's homepage is the repository's only when the two
+        # are one: one provider holds the identifier, and only this one.
+        one = x["orgs"][0] if len(x["orgs"]) == 1 and len(ids_of[x["orgs"][0]]) == 1 else None
+        home = providers.get(one, ("", ""))[1] if one else ""
+        repos.append({"name": x["name"] or x["id"], "url": home, "base_url": None,
+                      "id": x["id"], "id_url": id_url(x["id"]), "records": x["records"],
+                      "records_how": "declared",
+                      "providers": [providers.get(o, (o, ""))[0] or o for o in x["orgs"]],
+                      "source": "repositoryID of the records"
+                      + (", homepage of its data provider" if home else "")})
+    with_id = sum(r["records"] for r in repos)
+    if total and with_id < total:
+        share = 100 * (total - with_id) / total
+        notes.append(f"{total - with_id:,} of {total:,} records ({share:.0f}%) name no "
+                     "repository identifier; their hosting repositories are not counted.")
+    return {**_result("repository-id", repos, complete=complete, records_read=with_id,
+                      records_declared=total, requests=requests,
+                      seconds=round(time.monotonic() - started, 1), notes=notes),
+            "records_with_id": with_id, "records_total": total}
+
+
+def _same_hosting(method: str, result: dict, rid: str | None) -> dict:
+    """The hosting repositories of a catalogue whose records name no other source
+    than its data providers: the same list, with the identifier set for a self
+    catalogue."""
+    rid = rid if method == "self" else None
+    repos = [{**x, "id": rid, "id_url": id_url(rid)} for x in result["repositories"]]
+    with_id = sum(x["records"] or 0 for x in repos) if rid else None
+    return {**result, "repositories": repos, "notes": [],
+            "records_with_id": with_id, "records_total": None}
 
 
 def repositories(c: Catalogue, facts: dict, client: httpx.Client) -> dict:
     method = (c.repositories or {}).get("method", "self")
     if method == "provenance":
-        return _provenance(c, facts, client)
+        r = _provenance(c, facts, client)
+        r["hosting"] = _same_hosting("provenance", r, None)
+        return r
     if method == "ckan-organizations":
         return _ckan(c, client)
     started = time.monotonic()
@@ -292,5 +410,7 @@ def repositories(c: Catalogue, facts: dict, client: httpx.Client) -> dict:
         repo["records"], repo["records_how"], requests, notes = _count(c, client)
     else:
         requests, notes = 0, []
-    return _result("self", [repo], records_read=None, requests=requests,
-                   seconds=round(time.monotonic() - started, 1), notes=notes)
+    r = _result("self", [repo], records_read=None, requests=requests,
+                seconds=round(time.monotonic() - started, 1), notes=notes)
+    r["hosting"] = _same_hosting("self", r, (c.repositories or {}).get("id"))
+    return r
