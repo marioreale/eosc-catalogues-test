@@ -253,13 +253,13 @@ Then update the same numbers where they are described:
 
 - `site/test-descriptions.json` (pop-ups of tests 1, 16 and 19);
 - `docs/README.md` (configuration section, diagrams, "The 36 tests");
-- `docs/img/overview.svg` (the three sources, "25 entries · 16 nodes" and the two type counts);
+- `docs/img/overview.svg` (the three sources, "23 entries · 16 nodes" and the two type counts);
 - `README.md` ("Status": the counts and the table of nodes and catalogues).
 
 With the current numbers, this lists every place to change:
 
 ```bash
-git grep -n -i -E "\b25\b|16 nodes|12 service|13 research|18 known" -- . ':!uv.lock' ':!*.png' ':!*.css' ':!results/'
+git grep -n -i -E "\b23\b|16 nodes|12 service|11 research|18 known" -- . ':!uv.lock' ':!*.png' ':!*.css' ':!results/'
 ```
 
 ### Check, commit and push

@@ -20,7 +20,7 @@ KNOWN_NODES = {
 
 
 def test_the_first_catalogues_are_configured():
-    assert len(CATALOGUES) == 25
+    assert len(CATALOGUES) == 23
     assert sum(c.type == "service-catalogue" for c in CATALOGUES) == 12
     assert len({c.node for c in CATALOGUES}) == 16
 
@@ -64,7 +64,7 @@ def test_every_entry_comes_from_the_production_sheet_but_known_exceptions():
 
 def test_resource_hub_entries_quote_nothing_and_name_their_record():
     hub = [c for c in CATALOGUES if c.source == "resource-hub"]
-    assert len(hub) == 3
+    assert len(hub) == 1
     for c in hub:
         assert c.listed == {}, c.id
         assert "Hub record 21.11166/" in c.note, c.id

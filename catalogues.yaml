@@ -311,22 +311,8 @@ catalogues:
       prefix: oai_datacite
 
   # Poland: not in the production sheet, whose only Poland row
-  # (https://odis.ecudo.pl/) is a web page; these three come from the Resource Hub.
-  - id: eosc-pl-mostwiedzy-oai
-    node: eosc-pl
-    name: Most Wiedzy Open Research Data Catalog
-    type: research-product-catalogue
-    protocol: oai-pmh
-    endpoint: https://mostwiedzy.pl/en/oai-pmh
-    website: https://mostwiedzy.pl/
-    source: resource-hub
-    repositories: {method: self, id: "re3data:r3d100013366"}
-    note: >-
-      Hub record 21.11166/kFNSMX (registered 5 October 2026), re3data
-      r3d100013366. The Hub records it as not OpenAIRE-compliant ("Not
-      compatible / Not relevant"). Identify reports its baseURL with a
-      trailing slash.
-
+  # (https://odis.ecudo.pl/) is a web page; this one comes from the Resource Hub.
+  # Most Wiedzy and ROHub, also in the Hub, were removed on 17 December 2026.
   - id: eosc-pl-repod-oai
     node: eosc-pl
     name: RepOD Repository for Open Data
@@ -341,21 +327,6 @@ catalogues:
       declares https://repod.icm.edu.pl/oai?verb=Identify; the base URL is
       used here, as Identify confirms (a Dataverse OAI server). The Hub records
       it as not OpenAIRE-compliant.
-
-  - id: eosc-pl-rohub-oai
-    node: eosc-pl
-    name: ROHub
-    type: research-product-catalogue
-    protocol: oai-pmh
-    endpoint: https://api.rohub.org/api/oai2d/
-    website: https://reliance.rohub.org/
-    source: resource-hub
-    repositories: {method: self, id: "re3data:r3d100013832"}
-    note: >-
-      Hub record 21.11166/l9sqU5 (registered 7 October 2026), re3data
-      r3d100013832, declared OpenAIRE 4.0 compatible. Its Identify response
-      gives a broken baseURL ("https://<arguments.base.Str object at …>/api/oai2d/"),
-      which a harvester that trusts Identify would follow.
 
   # Latvia: not in the production sheet; the endpoint was given by the maintainer.
   - id: eosc-lv-dataverse-oai

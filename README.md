@@ -42,8 +42,8 @@ the [deployment guide](docs/deployment-guide.md).
 
 ## Status
 
-`catalogues.yaml` lists **25 catalogues of 16 nodes**: 12 Service Catalogues
-queried through the EOSC EU Node services API (`GET /services`) and 13 Research
+`catalogues.yaml` lists **23 catalogues of 16 nodes**: 12 Service Catalogues
+queried through the EOSC EU Node services API (`GET /services`) and 11 Research
 Product Catalogues queried through OAI-PMH.
 
 For each Service Catalogue, the results page also shows how many services it
@@ -109,11 +109,13 @@ Catalogue registered" column (tab "Research product catalogues"). Where the
 sheet comments on a catalogue ("Comments", "Evaluation / EOSC-A"), the entry
 quotes it in `listed`, without judging it.
 
-Poland's three research product catalogues (Most Wiedzy, RepOD, ROHub) are
-not in the production sheet; they come from the EOSC EU Node Resource Hub's
+Poland's research product catalogue (RepOD) is not in the production sheet;
+it comes from the EOSC EU Node Resource Hub's
 [Data Sources](https://open-science-cloud.ec.europa.eu/resources/datasources),
 read through its public catalogue API on 4 November 2026. The Hub has no
-comment column, so they quote nothing; each note gives the Hub record PID.
+comment column, so it quotes nothing; its note gives the Hub record PID. Most
+Wiedzy and ROHub, two more Hub entries for Poland, were removed from the suite
+on 17 December 2026.
 
 Latvia's research product catalogue (DataverseLV, `dv.dataverse.lv/oai`) is
 not in the production sheet either; the maintainer added it on 3 December
@@ -144,7 +146,7 @@ endpoints (Finland's `metax.fairdata.fi`, Poland's `odis.ecudo.pl`).
 | PaNOSC | `pan-training.eu/service-catalogue/api/v3/services` | RODARE (`rodare.hzdr.de/oai2d`) |
 | Latvia | | DataverseLV (`dv.dataverse.lv/oai`) (maintainer) |
 | Scholarly Commons | `eosc.scholarlycommons.eu/api/eosc/v1/services` (maintainer) | |
-| Poland | | Most Wiedzy (`mostwiedzy.pl/en/oai-pmh`), RepOD (`repod.icm.edu.pl/oai`), ROHub (`api.rohub.org/api/oai2d/`) (Resource Hub) |
+| Poland | | RepOD (`repod.icm.edu.pl/oai`) (Resource Hub) |
 | Slovakia | `sc.eosc.sk/api/v1/services` | |
 
 Czechia: the page shows the intended production address

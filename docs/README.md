@@ -51,19 +51,19 @@ Both are rebuilt by every run of the "results page" workflow.
 
 ## The configuration file
 
-`catalogues.yaml` holds 25 catalogues from 16 EOSC Nodes:
+`catalogues.yaml` holds 23 catalogues from 16 EOSC Nodes:
 
 - 12 Service Catalogues, queried through the EOSC EU Node services API.
-- 13 Research Product Catalogues, queried through OAI-PMH.
+- 11 Research Product Catalogues, queried through OAI-PMH.
 
 ```mermaid
 flowchart LR
     PS["Production sheet<br/>production_env_node_services.xlsx<br/>19 catalogues, 12 nodes"] --> Y
     RH["EOSC EU Node Resource Hub<br/>Data Sources<br/>3 catalogues, Poland"] --> Y
     MT["Given by the maintainer<br/>3 and 13 December 2026<br/>3 catalogues: Latvia,<br/>Scholarly Commons, Life Sciences Connect"] --> Y
-    Y[("catalogues.yaml<br/>25 entries, 16 nodes")]
+    Y[("catalogues.yaml<br/>23 entries, 16 nodes")]
     Y --> S["12 service-catalogue<br/>protocol: een-services-api"]
-    Y --> R["13 research-product-catalogue<br/>protocol: oai-pmh"]
+    Y --> R["11 research-product-catalogue<br/>protocol: oai-pmh"]
 ```
 
 Each entry has these fields:
@@ -292,7 +292,7 @@ How the records of a `self` catalogue are counted:
    catalogue answers with an OAI-PMH error (`cannotDisseminateFormat`,
    `badArgument`, …), `ListMetadataFormats` is asked once and the request is
    repeated with the first other format it lists (`oai_openaire` for the IRIS
-   catalogues and ROHub). `noRecordsMatch` means 0 records.
+   catalogues). `noRecordsMatch` means 0 records.
 2. **Reported**: if the first page carries a `resumptionToken` with a
    `completeListSize`, that number is the count, in one request. The
    OAI-PMH standard defines it as the size of the complete list, so it may
@@ -359,7 +359,7 @@ behind it.
 
 | Catalogue | Method and settings | Read | Data providers |
 |---|---|---|---|
-| BBMRI-ERIC, CERN Open Data, CNR IRIS, IRIS AperTO, RODARE, Zenodo (EOSC DTO), Most Wiedzy, RepOD, ROHub, DataverseLV | `self` | `ListIdentifiers` for the record count: 1 request each, 3 for the IRIS catalogues and ROHub (`oai_dc` refused, then `oai_openaire`), 47 pages for RepOD | 1 each (10) |
+| BBMRI-ERIC, CERN Open Data, CNR IRIS, IRIS AperTO, RODARE, Zenodo (EOSC DTO), RepOD, DataverseLV | `self` | `ListIdentifiers` for the record count: 1 request each, 3 for the IRIS catalogues (`oai_dc` refused, then `oai_openaire`), 47 pages for RepOD | 1 each (8) |
 | Data Terra research products | `provenance`, `prefix: dcat`, `label: {https://w3id.org/earth-data/terms/}source`, `urls` for HAL, NFDI4Earth and the Data Terra Service Database | 387 records (390 declared, 3 deleted), 2 requests | 4: MTEP 146 (provenance `terra-vocabulary.org`), NFDI4Earth 134, HAL 86 (provenance `api.archives-ouvertes.fr`), Data Terra Service Database 21 |
 | National Metadata Directory (Czechia) | `provenance`, `prefix: oai_datacite` | 1,205 of 1,205 records, 121 pages and 2 Identify requests | 3: LINDAT/CLARIAH-CZ 1,174, the directory's own records 21, Zenodo 10 (named by its host, since `https://zenodo.org` does not answer Identify) |
 | B2FIND | `ckan-organizations`, `api: https://b2find.eudat.eu/api/3/action/organization_list` | 96 organizations, 5 requests | 95 (one without records left out); 9 have no link in their description |
@@ -440,7 +440,7 @@ repositories that hold the records, named by a registry identifier.
   repository. Its registry identifier is set in `catalogues.yaml` with
   `repositories: {method: self, id: re3data:r3d...}`, so that it is matched
   with the same repository named by another catalogue (RODARE in B2FIND).
-  Set for Zenodo, RODARE, CERN Open Data, RepOD, Most Wiedzy and ROHub.
+  Set for Zenodo, RODARE, CERN Open Data and RepOD.
 - **Provenance** catalogues: each origin is one hosting repository, as for
   the data providers.
 
@@ -553,7 +553,7 @@ new publication. A run whose results are unchanged commits nothing.
 sequenceDiagram
     participant Dev as Commit on main
     participant GH as GitHub Actions
-    participant Ep as Catalogue endpoints (25)
+    participant Ep as Catalogue endpoints (23)
     participant Rp as results/ in the repository
     participant Pg as GitHub Pages
     Dev->>GH: push
@@ -577,7 +577,7 @@ sequenceDiagram
 
 | # | Test | What it asserts | Why |
 |---|---|---|---|
-| 1 | `test_the_first_catalogues_are_configured` | There are 25 entries; 12 are Service Catalogues; there are 16 distinct nodes. | Any entry added or removed by mistake shows up as a failing count. |
+| 1 | `test_the_first_catalogues_are_configured` | There are 23 entries; 12 are Service Catalogues; there are 16 distinct nodes. | Any entry added or removed by mistake shows up as a failing count. |
 | 2 | `test_ids_are_unique_and_nodes_are_known` | No `id` appears twice, and every `node` is one of the 18 known node ids: the 16 of `eosc-basic-compliance`, plus Latvia and Scholarly Commons. | Results from the two projects can be joined by node. |
 | 3 | `test_type_and_protocol_agree` | Each entry's `protocol` is the one its `type` requires. | A Service Catalogue is never probed with OAI-PMH, and the reverse. |
 | 4 | `test_endpoints_are_https_and_oai_bases_have_no_verb` | Every endpoint starts with `https://`; no OAI-PMH endpoint contains `verb=`. | The probe adds `?verb=Identify` itself; a copied request URL would break it. |
@@ -601,10 +601,10 @@ case writes a small invalid file to a temporary directory and expects a
 | # | Test | What it asserts | Why |
 |---|---|---|---|
 | 15 | `test_version` | `catalogue-check version` exits 0 and prints the package version. | The command-line tool installs and starts. |
-| 16 | `test_catalogues_lists_the_configured_ones` | `catalogue-check catalogues` exits 0, lists `bbmri-eric-services`, and ends with `25 catalogue(s): 12 service, 13 research product.` | The listing command reads the committed file and counts it correctly. |
+| 16 | `test_catalogues_lists_the_configured_ones` | `catalogue-check catalogues` exits 0, lists `bbmri-eric-services`, and ends with `23 catalogue(s): 12 service, 11 research product.` | The listing command reads the committed file and counts it correctly. |
 | 17 | `test_an_empty_list_is_reported` | An empty `catalogues: []` file prints `No catalogues configured yet.` and exits 0. | An empty file is reported, not treated as an error. |
 | 18 | `test_a_bad_file_is_a_configuration_error` | An entry with only an `id` makes the command exit with status 2. | A malformed file stops the tool with a distinct exit code. |
-| 19 | `test_report_without_probe_writes_per_catalogue_checks` | `catalogue-check report --no-probe` writes JSON with 25 catalogues. Each has a node name, no probe result, no service inventory, and all its configuration checks passing. | The results page's data file is built correctly, without using the network. |
+| 19 | `test_report_without_probe_writes_per_catalogue_checks` | `catalogue-check report --no-probe` writes JSON with 23 catalogues. Each has a node name, no probe result, no service inventory, and all its configuration checks passing. | The results page's data file is built correctly, without using the network. |
 
 ### `tests/test_inventory.py`: the service inventory
 
@@ -627,9 +627,9 @@ used.
 
 | # | Test | What it asserts | Why |
 |---|---|---|---|
-| 26 | `test_a_single_repository_is_the_catalogue_itself` | Without a `repositories` field, the catalogue is one repository, named by its Identify `repositoryName`, with its website and endpoint; without a client, no request is sent and its records are not counted. | Ten of the thirteen catalogues are one repository each. |
-| 27 | `test_a_single_repository_takes_the_record_total_its_catalogue_reports` | A catalogue that is one repository is asked `ListIdentifiers` with `oai_dc`; the `completeListSize` of its first `resumptionToken` is its number of records, marked reported, in 1 request. | CERN Open Data, the two IRIS catalogues, RODARE, Zenodo, MOST Wiedzy and ROHub report their total. |
-| 28 | `test_without_a_reported_total_the_identifiers_are_counted_in_another_format` | A catalogue that cannot answer in `oai_dc` is asked again in the first format of `ListMetadataFormats`; without a reported total, the identifiers of every page are counted, deleted ones left out, and marked counted. | The IRIS catalogues and ROHub only serve `oai_openaire`; RepOD gives no total, BBMRI-ERIC and DataverseLV return their whole list in one page. |
+| 26 | `test_a_single_repository_is_the_catalogue_itself` | Without a `repositories` field, the catalogue is one repository, named by its Identify `repositoryName`, with its website and endpoint; without a client, no request is sent and its records are not counted. | Eight of the eleven catalogues are one repository each. |
+| 27 | `test_a_single_repository_takes_the_record_total_its_catalogue_reports` | A catalogue that is one repository is asked `ListIdentifiers` with `oai_dc`; the `completeListSize` of its first `resumptionToken` is its number of records, marked reported, in 1 request. | CERN Open Data, the two IRIS catalogues, RODARE and Zenodo report their total. |
+| 28 | `test_without_a_reported_total_the_identifiers_are_counted_in_another_format` | A catalogue that cannot answer in `oai_dc` is asked again in the first format of `ListMetadataFormats`; without a reported total, the identifiers of every page are counted, deleted ones left out, and marked counted. | The IRIS catalogues only serve `oai_openaire`; RepOD gives no total, BBMRI-ERIC and DataverseLV return their whole list in one page. |
 | 29 | `test_provenance_groups_records_by_their_innermost_origin` | Records read over two `ListRecords` pages are grouped by the innermost provenance `baseURL`; an origin is named by its Identify answer, else by its host; records without provenance are the catalogue's own; the second page is asked with `resumptionToken` only. | The Czech National Metadata Directory harvests LINDAT and Zenodo; a re-harvested record belongs to its original source. |
 | 30 | `test_a_source_label_names_the_repository_before_the_provenance` | With a `label` element, records are grouped by its value first: one repository per label value, whatever the provenance of its records, with the homepage from `urls` and the most frequent provenance `baseURL`; records without the label fall back on their provenance. | Data Terra tells apart NFDI4Earth and its Service Database only by `earthdata:source`. |
 | 31 | `test_ckan_organizations_are_the_data_providers_of_an_aggregator` | Each CKAN organization with records is one repository, its URL the first link of its description, else its page on the aggregator; empty ones are left out with a note. | B2FIND's data providers are its organizations. |
