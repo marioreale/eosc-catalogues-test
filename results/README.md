@@ -13,7 +13,7 @@ The same results as the [results page](https://marioreale.github.io/eosc-catalog
 - `results.json`: the data of the run.
 - `README.md`: this summary.
 
-Generated 2026-12-17T16:39:28Z from commit `de684ed` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/50103003312)).
+Generated 17 December 2026, 17:39 CET from commit `de684ed` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/50103003312)).
 
 - Catalogues: 23 from 16 nodes
 - Configuration checks passed: 126 of 126

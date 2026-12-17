@@ -1,5 +1,5 @@
 {
-  "source": "docs/README.md, section \"The 41 tests\"",
+  "source": "docs/README.md, section \"The 43 tests\"",
   "note": "Tests 8 to 11 are cases of one parametrized test; each writes a small invalid file to a temporary directory and expects a ConfigError with the given message. Tests 34 to 39 are cases of another parametrized test, on the repositories field.",
   "tests": {
     "test_the_first_catalogues_are_configured": {
@@ -247,6 +247,18 @@
       "file": "test_repositories.py",
       "asserts": "Hosting repositories are merged across catalogues when they share a registry identifier (case aside) or a homepage, one shared key being enough; the largest record count is kept and every catalogue that found them is listed; the totals count nodes, catalogues, repositories found, unique ones and those with an identifier.",
       "why": "Zenodo is named by EOSC DTO, by the Czech directory and possibly by B2FIND under different homepages or identifiers; it is one hosting repository."
+    },
+    "test_rome_time_uses_cet_in_winter_and_cest_in_summer": {
+      "n": 42,
+      "file": "test_rome.py",
+      "asserts": "A UTC timestamp is shown in Rome time: 17 December 2026, 17:27 CET for 16:27 UTC, 20 October 2026, 22:13 CEST for 20:13 UTC, with summer time starting and ending at 01:00 UTC on the last Sunday of March and of October.",
+      "why": "Every date and time on the results page and in the reports is shown in Rome time, while results.json keeps UTC."
+    },
+    "test_rome_date_moves_past_midnight_and_keeps_bad_values": {
+      "n": 43,
+      "file": "test_rome.py",
+      "asserts": "The Rome date of 22:53 UTC on 7 October 2026 is 8 October; a value that is not a timestamp is shown unchanged, and an empty one as nothing.",
+      "why": "A run late in the evening (UTC) belongs to the next day in Rome; a malformed timestamp must not stop a report."
     }
   }
 }

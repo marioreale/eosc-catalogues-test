@@ -37,6 +37,7 @@ import httpx
 from catalogue_check import __version__
 from catalogue_check.config import PROTOCOL_FOR_TYPE, Catalogue
 from catalogue_check.repositories import repositories
+from catalogue_check.rome import rome_time
 
 # Node ids and names of eosc-basic-compliance's nodes.yaml (16 nodes), plus Latvia
 # and Scholarly Commons.
@@ -728,7 +729,7 @@ def markdown(data: dict) -> str:
         "- `results.json`: the data of the run.",
         "- `README.md`: this summary.",
         "",
-        f"Generated {data['generated']}"
+        f"Generated {rome_time(data['generated'])}"
         + (f" from commit `{data['commit'][:7]}`" if data.get("commit") else "")
         + (f" ([CI run]({data['run_url']}))" if data.get("run_url") else "") + ".",
         "",

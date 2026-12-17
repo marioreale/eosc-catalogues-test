@@ -2,7 +2,7 @@
 #
 # Written by `catalogue-check helpdesks`; do not edit by hand. Source: checklist
 # point 6, "Means of contacting the node helpdesk", of the eosc-basic-compliance
-# results (https://raw.githubusercontent.com/marioreale/eosc-basic-compliance/main/results/results.json), run of 2026-12-10T17:41:58+00:00.
+# results (https://raw.githubusercontent.com/marioreale/eosc-basic-compliance/main/results/results.json), run of 10 December 2026, 18:41 CET.
 #
 # The results page shows a node's helpdesk for the services whose record gives
 # no contact. url is the first route the landing page gives, kept when the

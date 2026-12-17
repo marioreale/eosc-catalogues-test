@@ -15,6 +15,8 @@ from pathlib import Path
 import httpx
 import yaml
 
+from catalogue_check.rome import rome_time
+
 SOURCE = ("https://raw.githubusercontent.com/marioreale/eosc-basic-compliance/main/"
           "results/results.json")
 POINT = "6"
@@ -87,7 +89,7 @@ HEADER = """\
 def dump(entries: list[dict], source: str, run: str) -> str:
     body = yaml.safe_dump({"run": run, "source": source, "nodes": entries},
                           sort_keys=False, allow_unicode=True, width=100)
-    return HEADER.format(source=source, run=run) + body
+    return HEADER.format(source=source, run=rome_time(run)) + body
 
 
 def load(path: Path) -> dict[str, dict]:

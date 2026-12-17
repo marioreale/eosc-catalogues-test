@@ -559,7 +559,10 @@
     const t = data.tests;
 
     const when = new Date(data.generated);
-    const whenTxt = isNaN(when) ? data.generated : when.toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }) + ' UTC';
+    // Shown in Rome time, CET or CEST in summer; results.json keeps UTC.
+    const romeHour = Number(when.toLocaleString('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Rome' }));
+    const whenTxt = isNaN(when) ? data.generated : when.toLocaleString('en-GB', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Rome' }).replace(' at ', ', ') +
+      ((romeHour - when.getUTCHours() + 24) % 24 === 2 ? ' CEST' : ' CET');
     const run = data.run_url ? ` · <a href="${esc(data.run_url)}">CI run</a>` : '';
     const commit = data.commit ? ` · commit <a href="https://github.com/marioreale/eosc-catalogues-test/commit/${esc(data.commit)}"><code>${esc(data.commit.slice(0, 7))}</code></a>` : '';
     $('#meta').innerHTML = `Generated ${esc(whenTxt)}`;

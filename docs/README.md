@@ -8,7 +8,7 @@ runs it and what each test asserts.
 - [The three layers of checks](#the-three-layers-of-checks)
 - [Workflows](#workflows)
 - [Repositories](#5-repositories)
-- [The 41 tests](#the-41-tests)
+- [The 43 tests](#the-43-tests)
 - [What the results page shows](#what-the-results-page-shows)
 - [What is not tested](#what-is-not-tested)
 - [Running it locally](#running-it-locally)
@@ -26,7 +26,7 @@ Three layers act on it:
 | Layer | Where | Network | What it does |
 |---|---|---|---|
 | Validation | `src/catalogue_check/config.py` | no | Rejects a malformed file before anything else runs. |
-| Test suite | `tests/` (pytest) | no | 41 tests: the committed file, the validation rules, the service inventory, the data providers and the hosting repositories. |
+| Test suite | `tests/` (pytest) | no | 43 tests: the committed file, the validation rules, the service inventory, the data providers and the hosting repositories. |
 | Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded. |
 | Service inventory | `src/catalogue_check/report.py` | yes | Every service of each Service Catalogue that answered, read page by page. |
 
@@ -112,7 +112,7 @@ flowchart TD
 
 ### 2. Test suite
 
-pytest runs 41 tests in four files; they are described [below](#the-41-tests).
+pytest runs 43 tests in five files; they are described [below](#the-43-tests).
 None of them uses the network.
 
 - `tests/test_config.py` checks the committed `catalogues.yaml` and proves that
@@ -571,7 +571,7 @@ sequenceDiagram
     end
 ```
 
-## The 41 tests
+## The 43 tests
 
 ### `tests/test_config.py`: the committed file and the validation rules
 
@@ -643,6 +643,8 @@ used.
 | 39 | `test_bad_repositories_settings_are_rejected[…of a self catalogue]` | A repositories `id` on a catalogue whose method is not `self` is rejected. | An aggregator holds many repositories; their identifiers come from its records. |
 | 40 | `test_the_summary_counts_unique_repositories_and_contributing_nodes` | Data providers found by several catalogues are merged on their homepage (scheme, `www.` and trailing slash aside), with the largest record count kept, not their sum, and the catalogue that gave it, and each catalogue kept; the totals count contributing nodes, catalogues, data providers found and unique data providers; a catalogue without repositories is left out. | The table "Research products: unique data providers" never counts Zenodo twice (EOSC DTO, and the harvest of the Czech directory). |
 | 41 | `test_the_hosting_summary_merges_by_registry_identifier_or_homepage` | Hosting repositories are merged across catalogues when they share a registry identifier (case aside) or a homepage, one shared key being enough; the largest record count is kept and every catalogue that found them is listed; the totals count nodes, catalogues, repositories found, unique ones and those with an identifier. | Zenodo is named by EOSC DTO, by the Czech directory and possibly by B2FIND under different homepages or identifiers; it is one hosting repository. |
+| 42 | `test_rome_time_uses_cet_in_winter_and_cest_in_summer` | A UTC timestamp is shown in Rome time: 17 December 2026, 17:27 CET for 16:27 UTC, 20 October 2026, 22:13 CEST for 20:13 UTC; summer time starts and ends at 01:00 UTC on the last Sunday of March and of October. | Every date and time on the results page and in the reports is shown in Rome time, while results.json keeps UTC. |
+| 43 | `test_rome_date_moves_past_midnight_and_keeps_bad_values` | The Rome date of 22:53 UTC on 7 October 2026 is 8 October; a value that is not a timestamp is shown unchanged, an empty one as nothing. | A run late in the evening (UTC) belongs to the next day in Rome; a malformed timestamp must not stop a report. |
 
 On the [results page](https://marioreale.github.io/eosc-catalogues-test/),
 selecting a test in the Test suite list opens these descriptions. They are kept
@@ -748,7 +750,7 @@ format at the time of the run.
 ```sh
 uv sync --locked
 uv run ruff check src tests
-uv run pytest -q                                   # the 41 tests, offline
+uv run pytest -q                                   # the 43 tests, offline
 uv run catalogue-check catalogues                  # list and validate catalogues.yaml
 uv run catalogue-check report --no-probe           # results.json without network
 uv run pytest -q --junitxml=junit.xml
