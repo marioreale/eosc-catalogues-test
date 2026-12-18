@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T12:29:44Z",
+  "generated": "2026-12-18T12:33:44Z",
   "version": "0.1.0",
   "tests": {
     "total": 43,
@@ -224,8 +224,8 @@
       }
     ]
   },
-  "commit": "3de828e319ab974fc3f94a5c6dba197509537e5e",
-  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/50294608282",
+  "commit": "2c61591e86a101f0140c0809bf23f1f69624581e",
+  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/50295671612",
   "catalogues": [
     {
       "id": "bbmri-eric-services",
@@ -276,7 +276,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/services",
         "http_status": 200,
-        "seconds": 1.01,
+        "seconds": 0.69,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -291,7 +291,7 @@
         "listed": 6,
         "complete": true,
         "requests": 1,
-        "seconds": 0.15,
+        "seconds": 0.18,
         "notes": [],
         "services": [
           {
@@ -446,7 +446,7 @@
       "probe": {
         "url": "https://data.eosc.fi/v1/services",
         "http_status": 200,
-        "seconds": 1.28,
+        "seconds": 1.29,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -461,7 +461,7 @@
         "listed": 8,
         "complete": true,
         "requests": 1,
-        "seconds": 0.15,
+        "seconds": 0.19,
         "notes": [],
         "services": [
           {
@@ -672,7 +672,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services",
         "http_status": 200,
-        "seconds": 2.52,
+        "seconds": 1.84,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -687,7 +687,7 @@
         "listed": 34,
         "complete": true,
         "requests": 2,
-        "seconds": 1.6,
+        "seconds": 0.96,
         "notes": [
           "The server ignored the from parameter; the listing relied on quantity"
         ],
@@ -1340,7 +1340,7 @@
       "probe": {
         "url": "https://sc.eosc.sk/api/v1/services",
         "http_status": 200,
-        "seconds": 0.65,
+        "seconds": 0.74,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1355,7 +1355,7 @@
         "listed": 3,
         "complete": true,
         "requests": 1,
-        "seconds": 0.15,
+        "seconds": 0.17,
         "notes": [],
         "services": [
           {
@@ -1475,14 +1475,329 @@
       ],
       "probe": {
         "url": "https://services.earth-data.eu/services",
-        "outcome": "timeout",
-        "summary": "No answer within 20 s",
-        "http_status": null,
-        "seconds": 20.32,
-        "facts": {},
+        "http_status": 200,
+        "seconds": 0.75,
+        "content_type": "application/json",
+        "outcome": "pass",
+        "summary": "Answered with JSON",
+        "facts": {
+          "total declared": 21,
+          "items on first page": 10
+        },
         "observations": []
       },
-      "inventory": null,
+      "inventory": {
+        "total_declared": 21,
+        "listed": 21,
+        "complete": true,
+        "requests": 2,
+        "seconds": 0.29,
+        "notes": [],
+        "services": [
+          {
+            "id": "d14b71d1-c2c6-4115-ba94-1259cc71d828",
+            "name": "AAI & SSO Earth-Data",
+            "abbreviation": "",
+            "webpage": "https://sso.earth-data.fr",
+            "summary": "Our platform provides centralized Authentication and Authorization Infrastructure (AAI) and Single Sign-On (SSO) services based on Keycloak. Keycloak acts as the central identity provider, enabling users to authenticate once and securely …",
+            "domains": [
+              "Generic"
+            ],
+            "categories": [
+              "Infrastructure operations services"
+            ],
+            "contact": null
+          },
+          {
+            "id": "f990057f-d665-4611-ba68-f715229a8b19",
+            "name": "ACMCC Network Visualisation Tool",
+            "abbreviation": "",
+            "webpage": "https://dataviz.icare.univ-lille.fr/acsm_dataviz",
+            "summary": "The ACMCC Network Visualization Tool allows users to visualise ACSM and aethalometer data from stations belonging to the ACMCC network. MODIS data can be overlaid on the map.",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data processing analysis"
+            ],
+            "contact": null
+          },
+          {
+            "id": "4f41b6e4-c4c2-45f3-9652-65bd509e4678",
+            "name": "ACTRIS-FR Lidar Panel",
+            "abbreviation": "",
+            "webpage": "https://dataviz.icare.univ-lille.fr/lidar_panel/",
+            "summary": "The LIDAR Panel is a web application that displays quicklooks corresponding to daily LIDAR L1 products generated and hosted at AERIS/ICARE from raw data sent by a variety of stations. For a given date, users can choose to display RCS or …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data processing analysis"
+            ],
+            "contact": null
+          },
+          {
+            "id": "8b3bb343-b5e2-4555-92ea-0b04c23d3328",
+            "name": "AERIS/ICARE Co-location and extraction tool",
+            "abbreviation": "",
+            "webpage": "https://dataviz.icare.univ-lille.fr/colocation/",
+            "summary": "The colocation service allows users to directly find satellite product files or extract their data matching arbitrary temporal and spatial criteria.",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data processing analysis"
+            ],
+            "contact": null
+          },
+          {
+            "id": "596ee687-3464-4d72-b4a6-f46a523b42ba",
+            "name": "AERIS/ICARE Stations Hub",
+            "abbreviation": "",
+            "webpage": "https://dataviz.icare.univ-lille.fr/stations-hub",
+            "summary": "Stations Hub is a web visualisation tool for ground-based in-situ and remote sensing measurements of atmospheric properties hosted at AERIS/ICARE. The referenced database encompasses data from a list of supported fixed and mobile platforms …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data processing analysis"
+            ],
+            "contact": null
+          },
+          {
+            "id": "1e7dbaad-0ba2-4305-9edc-f73b89f7624e",
+            "name": "Catalogue AERIS",
+            "abbreviation": "",
+            "webpage": "https://www.aeris-data.fr/catalogue/",
+            "summary": "The AERIS catalogue contains all data available from the AERIS Data and Services Centre. It consists of: - A common metadata database fed by its constituent data and service centres - A user interface with full-text or multi-criteria …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management curation"
+            ],
+            "contact": null
+          },
+          {
+            "id": "f2bbdb9c-59ea-441a-a90f-0dc03b2c546b",
+            "name": "Catalogue THEIA",
+            "abbreviation": "",
+            "webpage": "https://catalogue.theia.data-terra.org/",
+            "summary": "The THEIA catalogue provides access to all collections and datasets (satellite, airborne, drone, in situ) used by the Land Surfaces scientific community (biosphere and hydrosphere). It informs as well on their links with national and …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management curation"
+            ],
+            "contact": null
+          },
+          {
+            "id": "406c61a9-99d8-493b-9b45-59c0c02617b7",
+            "name": "DAALIA",
+            "abbreviation": "",
+            "webpage": "https://ap.icare.univ-lille.fr/daalia/",
+            "summary": "Data access API for the discovery and retrieval of 1D and 2D data hosted at AERIS/ICARE. Users can request file metadata and extract data using a variety of filters. Supported products include all ground-based data, coming from several …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Other",
+              "Publishing discovery"
+            ],
+            "contact": null
+          },
+          {
+            "id": "9d8f7fcc-1244-441e-ac75-b0684f923762",
+            "name": "Digital Surface Models from Optical stereoscopic very-high resolution imagery",
+            "abbreviation": "",
+            "webpage": "https://en.poleterresolide.fr/on-demand-processing/#/mns",
+            "summary": "The on-demand computation service DSM-OPT (Digital Surface Models from OPTical stereoscopic very-high resolution imagery) is a DataTerra service operated jointly by Dinamis, FormaTerre and THEIA and operated by the CDS-EOST-A2S (Unistra) …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data processing analysis"
+            ],
+            "contact": null
+          },
+          {
+            "id": "7d8d4912-270d-4902-89ce-1aea90ad3d6d",
+            "name": "Emissions of atmospheric Compounds and Compilation of Ancillary Data",
+            "abbreviation": "",
+            "webpage": "https://eccad.sedoo.fr/#/catalogue",
+            "summary": "The main goal of ECCAD (Emissions of atmospheric Compounds and Compilation of Ancillary Data) is to provide scientific and policy users with datasets of surface emissions of atmospheric compounds, and ancillary data needed to estimate or …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management curation"
+            ],
+            "contact": null
+          },
+          {
+            "id": "058f8a6a-fd57-42d4-b0fc-7c8296af5153",
+            "name": "Galaxy Ecology",
+            "abbreviation": "",
+            "webpage": "https://ecology.usegalaxy.eu/",
+            "summary": "Galaxy Ecology initiative is a community effort to coordinate developments of Galaxy tools, workflows and tutorials dedicated to Biodiversity data access, management, visualization and analysis. Users can access Galaxy Ecology tools on …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Science gateways",
+              "Compute services"
+            ],
+            "contact": null
+          },
+          {
+            "id": "baf92fec-79b2-42d6-be4f-3a524bc074f1",
+            "name": "Galaxy for Earth System Sciences",
+            "abbreviation": "",
+            "webpage": "https://earth-system.usegalaxy.eu/",
+            "summary": "GESS is an open-source, web based, platform for scientific data process. It comes from Galaxy Project, specifically designed to support research in Earth system sciences. It enables researchers to integrate, analyze, and visualize diverse …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Science gateways",
+              "Compute services"
+            ],
+            "contact": null
+          },
+          {
+            "id": "f262cf89-ea79-408c-8ced-cfa63f85c4de",
+            "name": "GEODES",
+            "abbreviation": "",
+            "webpage": "https://geodes-portal.cnes.fr",
+            "summary": "The GEODES portal has been developed by the French space agency, CNES, with the objective of centralising the distribution of past, present and future CNES EO data. GEODES consolidates the national Copernicus Ground Segment services along …",
+            "domains": [
+              "Generic",
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management curation"
+            ],
+            "contact": null
+          },
+          {
+            "id": "0f38021c-32c7-446c-abfb-5c090f21affb",
+            "name": "Geodesy Plotter",
+            "abbreviation": "",
+            "webpage": "https://www.poleterresolide.fr/geodesy-plotter",
+            "summary": "The Geodesy Plotter is an online visualization and access service for geodetic products developed by the French Solid Earth community. It provides interactive exploration, comparison, download, and API-based access to GNSS time series and …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data processing analysis"
+            ],
+            "contact": null
+          },
+          {
+            "id": "6edfc640-70e4-4937-a6a6-b9f2958a8653",
+            "name": "IAGOS Footprint Viewer",
+            "abbreviation": "",
+            "webpage": "http://iagos.aeris-data.fr/atmo-access-iagos-footprints-service-user-guide/",
+            "summary": "The IAGOS Footprints Service allows a user to explore tropospheric vertical profiles of carbon monoxide mixing ratios (measured by IAGOS) in conjunction with source attribution data (calculated using the SOFT-IO model, cf. Sauvage et al …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data processing analysis",
+              "Compute services"
+            ],
+            "contact": null
+          },
+          {
+            "id": "319e4e87-4346-4d35-9e85-692caa78ffbe",
+            "name": "ODATIS Data Catalogue",
+            "abbreviation": "",
+            "webpage": "https://www.odatis-ocean.fr/en/data-and-services/data-access/direct-access-to-the-data-catalogue#/search?from=1&to=30",
+            "summary": "The ODATIS data and product catalog enables users to discover datasets provided by the national community and their links to international programs. This catalog offers several data access service tools: a search service with selection …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management curation"
+            ],
+            "contact": null
+          },
+          {
+            "id": "53356f1e-ddc5-4a43-ae98-fb23cf6479ca",
+            "name": "ODATIS Resource Catalog",
+            "abbreviation": "",
+            "webpage": "https://www.odatis-ocean.fr/en/donnees-et-services/acces-aux-donnees/catalogue-de-ressources#/search?from=1&to=30",
+            "summary": "The ODATIS Cluster resource catalog brings together the software, code, tools, applications, materials, training courses, and other resources offered by the French marine scientific community.",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management curation"
+            ],
+            "contact": null
+          },
+          {
+            "id": "c7547ed9-2844-4dc1-9412-3924072fa5a1",
+            "name": "SEANOE Images: Open Repository of Marine Science Images and Videos",
+            "abbreviation": "",
+            "webpage": "https://images.seanoe.org/",
+            "summary": "SEANOE Images is a platform for the storage, dissemination and promotion of scientific images and videos dedicated to marine sciences. It hosts, in particular, imagery collected from underwater vehicles, drones, seabed observatories and …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management curation",
+              "Other"
+            ],
+            "contact": null
+          },
+          {
+            "id": "bd1d748f-4f23-4fb2-9db7-9f0ba2a1e1db",
+            "name": "SEANOE: Sea scientific open data publication",
+            "abbreviation": "",
+            "webpage": "https://www.seanoe.org/",
+            "summary": "Seanoe (SEA scieNtific Open data Edition) is a publisher of scientific data in the field of marine sciences. It is operated by Ifremer (http://wwz.ifremer.fr/). Data published by SEANOE are available free. They can be used in accordance …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Publishing discovery"
+            ],
+            "contact": null
+          },
+          {
+            "id": "bd3d9830-0688-4fe2-9581-61e885e82307",
+            "name": "Volcano Space Observatory",
+            "abbreviation": "",
+            "webpage": "https://vso.icare.univ-lille.fr/",
+            "summary": "The Volcano Space Observatory Portal hosts several open-access services for the near-real time monitoring of volcanic activity and multi-scale impacts of volcanic activity on atmospheric composition, air quality, aviation safety, volcanic …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Other",
+              "Compute services"
+            ],
+            "contact": null
+          },
+          {
+            "id": "e157f34b-bbf8-4780-adcd-f61ecb392035",
+            "name": "VolcPlume Portal",
+            "abbreviation": "",
+            "webpage": "https://volcplume.aeris-data.fr",
+            "summary": "The portal allows for jointly analysing a broad panel of satellite and ground-based active and passive remote sensing observations of both volcanic gas and particles, as well as in-situ ground air quality monitoring measurements to detect …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Publishing discovery",
+              "Compute services"
+            ],
+            "contact": null
+          }
+        ]
+      },
       "node_helpdesk": {
         "node": "data-terra",
         "name": "Data Terra",
@@ -1543,7 +1858,7 @@
       "probe": {
         "url": "https://portal.eudat.eu/api/services",
         "http_status": 200,
-        "seconds": 0.77,
+        "seconds": 0.66,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1558,7 +1873,7 @@
         "listed": 7,
         "complete": true,
         "requests": 1,
-        "seconds": 0.14,
+        "seconds": 0.16,
         "notes": [],
         "services": [
           {
@@ -1746,7 +2061,7 @@
       "probe": {
         "url": "https://geant-node-catalogue.geant.org/services",
         "http_status": 200,
-        "seconds": 0.53,
+        "seconds": 0.61,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1761,7 +2076,7 @@
         "listed": 4,
         "complete": true,
         "requests": 1,
-        "seconds": 0.12,
+        "seconds": 0.15,
         "notes": [],
         "services": [
           {
@@ -1896,7 +2211,7 @@
         "outcome": "error",
         "summary": "ConnectError",
         "http_status": null,
-        "seconds": 21.25,
+        "seconds": 20.78,
         "facts": {},
         "observations": []
       },
@@ -1961,7 +2276,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services",
         "http_status": 200,
-        "seconds": 1.32,
+        "seconds": 1.6,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1976,7 +2291,7 @@
         "listed": 6,
         "complete": true,
         "requests": 1,
-        "seconds": 0.48,
+        "seconds": 0.71,
         "notes": [],
         "services": [
           {
@@ -2149,14 +2464,372 @@
       ],
       "probe": {
         "url": "https://pan-training.eu/service-catalogue/api/v3/services",
-        "outcome": "timeout",
-        "summary": "No answer within 20 s",
-        "http_status": null,
-        "seconds": 20.1,
-        "facts": {},
+        "http_status": 200,
+        "seconds": 0.55,
+        "content_type": "application/json",
+        "outcome": "pass",
+        "summary": "Answered with JSON",
+        "facts": {
+          "total declared": 19,
+          "items on first page": 10
+        },
         "observations": []
       },
-      "inventory": null,
+      "inventory": {
+        "total_declared": 19,
+        "listed": 19,
+        "complete": true,
+        "requests": 2,
+        "seconds": 0.32,
+        "notes": [],
+        "services": [
+          {
+            "id": "panosc-node:services:alba-synchrotron-data-portal",
+            "name": "ALBA synchrotron Data Portal",
+            "abbreviation": "",
+            "webpage": "https://data.cells.es/",
+            "summary": "Find, access, interact and reuse data acquired at ALBA",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management",
+              "Applications",
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:daphne-public-data-portal",
+            "name": "DAPHNE Public Data Portal",
+            "abbreviation": "",
+            "webpage": "https://public-data.desy.de/",
+            "summary": "This catalogue allows users to access publicly available data and metadata from experiments and simulations provided by members of the scientific community. All data available has been curated to the best effort and knowledge but is …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:desy-public-data-repository",
+            "name": "DESY Public Data Repository",
+            "abbreviation": "",
+            "webpage": "https://public-doi.desy.de/",
+            "summary": "Opendata Portal for data at DESY.",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:esrf-data-repository",
+            "name": "ESRF data repository",
+            "abbreviation": "",
+            "webpage": "https://data.esrf.fr",
+            "summary": "The ESRF FAIR data catalog contains all raw data and processed data (for certain techniques)",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management",
+              "Applications",
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:esrf-visa-service",
+            "name": "ESRF VISA Service",
+            "abbreviation": "",
+            "webpage": "https://visa.esrf.fr",
+            "summary": "The ESRF VISA (Virtual Infrastructure for Scientific Analysis) service makes it simple to create compute instances on the data analysis infrastructure to analyse experimental data at the ESRF using just your web browser.",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Compute",
+              "Data analysis",
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:human-organ-atlas",
+            "name": "Human Organ Atlas",
+            "abbreviation": "",
+            "webpage": "https://human-organ-atlas.esrf.fr/",
+            "summary": "The Human Organ Atlas provides Hierarchical Phase-Contrast Tomography images of human anatomy from the micron to whole organ scale. Human tissue is inherently hierarchical and multiscale with cells, tissues and organs organised into …",
+            "domains": [
+              "Natural sciences",
+              "Medical and health sciences"
+            ],
+            "categories": [
+              "Data management",
+              "Applications",
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:hzdr-data-repository-rodare",
+            "name": "HZDR Data Repository RODARE",
+            "abbreviation": "",
+            "webpage": "https://rodare.hzdr.de",
+            "summary": "RODARE is the Helmholtz-Zentrum Dresden-Rossendorf’s data repository for publishing, sharing, and preserving research data, software, and related materials. It provides persistent identifiers (DOIs), supports FAIR principles, and enables …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management",
+              "Applications",
+              "Data"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:hzdr-metadata-catalogue-scicat",
+            "name": "HZDR Metadata Catalogue SciCat",
+            "abbreviation": "",
+            "webpage": "https://scicat.hzdr.de",
+            "summary": "SciCat is HZDR’s metadata catalogue for managing and discovering experimental and simulation datasets. It captures detailed metadata throughout the research lifecycle, enabling efficient search, linking to raw and processed data, and …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:materials-cloud-archive",
+            "name": "Materials Cloud Archive",
+            "abbreviation": "",
+            "webpage": "https://archive.materialscloud.org/",
+            "summary": "Open repository for research data relevant to computational materials science.",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:max-iv-metadata-catalogue-scicat",
+            "name": "MAX IV Metadata Catalogue SciCat",
+            "abbreviation": "",
+            "webpage": "https://scicat.maxiv.lu.se",
+            "summary": "MAX IV SciCat is the metadata catalogue for managing and discovering scientific data from MAX IV Laboratory at the Lund University. It captures detailed metadata throughout the research lifecycle, enabling efficient search, linking to raw …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:max-iv-open-data-repository",
+            "name": "MAX IV Open Data Repository",
+            "abbreviation": "",
+            "webpage": "https://doi.maxiv.lu.se",
+            "summary": "The MAX IV Open Data Repository provides access to scientific data generated at MAX IV Laboratory. It links datasets with domain-specific metadata for experiments using photons and neutrons, assigns persistent identifiers (DOIs), and …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:paleontology-data-portal",
+            "name": "Paleontology data portal",
+            "abbreviation": "",
+            "webpage": "https://paleo.esrf.fr",
+            "summary": "The Paleontology database hosts data obtained from X-ray Computed Tomography experiments at ESRF. Started in 2011, it has helped the ESRF user community share their data upon publication.",
+            "domains": [
+              "Natural sciences",
+              "Medical and health sciences"
+            ],
+            "categories": [
+              "Data",
+              "Applications",
+              "Data management"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:pan-finder",
+            "name": "PaN-Finder",
+            "abbreviation": "",
+            "webpage": "https://pan-finder.panosc.ess.eu",
+            "summary": "The PaN-Finder is a discovery portal that helps researchers locate and access data from European photon and neutron facilities. By connecting metadata from multiple sources, it enables users to easily find FAIR datasets, publications, and …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:pan-space",
+            "name": "PaN-Space",
+            "abbreviation": "",
+            "webpage": "https://pan-space.hzdr.de",
+            "summary": "The PaNOSC User Space is an integrated online environment where researchers can access, analyze, and share data from photon and neutron facilities. It connects users to FAIR datasets, remote computing resources, and training materials, all …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:pan-training",
+            "name": "PaN-Training",
+            "abbreviation": "",
+            "webpage": "https://pan-training.eu",
+            "summary": "PaN-Training.eu is the central training catalogue for the Photon and Neutron (PaN) research community, providing descriptive metadata on courses, tutorials, and learning materials across facilities and disciplines. It supports researchers …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Education and training"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:panosc-data-portal",
+            "name": "PaNOSC Data Portal",
+            "abbreviation": "",
+            "webpage": "https://data.panosc.eu",
+            "summary": "The PaNOSC Data Portal provides unified access to experimental data from Europe’s major photon and neutron facilities. It enables users to search, view, and retrieve datasets across institutions, supporting FAIR principles and facilitating …",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:petra-iii-public-data-repository",
+            "name": "PETRA III Public Data Repository",
+            "abbreviation": "",
+            "webpage": "https://doi.desy.de/",
+            "summary": "Opendata Portal for experimental data produced at PETRA III, DESY.",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:psi-data-portal",
+            "name": "PSI Data Portal",
+            "abbreviation": "",
+            "webpage": "https://doi.psi.ch",
+            "summary": "Find, access, and reuse public data acquired at PSI",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Data management",
+              "Applications"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          },
+          {
+            "id": "panosc-node:services:tesshub4eosc",
+            "name": "TeSSHub4EOSC",
+            "abbreviation": "",
+            "webpage": "https://tesshub4eosc.hzdr.de/",
+            "summary": "TeSSHub4EOSC is a hub of community-managed training catalogues. Discover training relevant to you. Provided by PaNOSC for all interested EOSC nodes.",
+            "domains": [
+              "Natural sciences"
+            ],
+            "categories": [
+              "Education and training"
+            ],
+            "contact": {
+              "url": "mailto:helpdesk@panosc.eu",
+              "kind": "helpdesk email"
+            }
+          }
+        ]
+      },
       "node_helpdesk": {
         "node": "panosc",
         "name": "PaNOSC",
@@ -2217,7 +2890,7 @@
       "probe": {
         "url": "https://eosc.scholarlycommons.eu/api/eosc/v1/services",
         "http_status": 200,
-        "seconds": 0.68,
+        "seconds": 0.75,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2232,7 +2905,7 @@
         "listed": 10,
         "complete": true,
         "requests": 1,
-        "seconds": 0.2,
+        "seconds": 0.21,
         "notes": [],
         "services": [
           {
@@ -2469,14 +3142,41 @@
       ],
       "probe": {
         "url": "https://node.eosc-lifesciences-connect.eu/catalogue/services",
-        "outcome": "timeout",
-        "summary": "No answer within 20 s",
-        "http_status": null,
-        "seconds": 20.29,
-        "facts": {},
+        "http_status": 200,
+        "seconds": 0.97,
+        "content_type": "application/json; charset=utf-8",
+        "outcome": "pass",
+        "summary": "Answered with JSON",
+        "facts": {
+          "total declared": 1,
+          "items on first page": 1
+        },
         "observations": []
       },
-      "inventory": null,
+      "inventory": {
+        "total_declared": 1,
+        "listed": 1,
+        "complete": true,
+        "requests": 1,
+        "seconds": 0.19,
+        "notes": [],
+        "services": [
+          {
+            "id": "eosc-life-sciences-connect:servicebundle:16412",
+            "name": "Galaxy Europe",
+            "abbreviation": "",
+            "webpage": "https://catalogue.eosc-lifesciences-connect.eu/platform/galaxy-europe",
+            "summary": "Galaxy is an open-source platform for FAIR data analysis. It gives researchers a graphical web interface for complex analysis while keeping workflows, histories, and results shareable and reproducible. The European Galaxy server …",
+            "domains": [
+              "Generic"
+            ],
+            "categories": [
+              "Other"
+            ],
+            "contact": null
+          }
+        ]
+      },
       "node_helpdesk": {
         "node": "life-sciences-connect",
         "name": "Life Sciences Connect",
@@ -2588,7 +3288,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.75,
+        "seconds": 0.69,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -2641,7 +3341,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 1,
-        "seconds": 3.0,
+        "seconds": 1.9,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -2662,7 +3362,7 @@
           "records_read": null,
           "records_declared": null,
           "requests": 1,
-          "seconds": 3.0,
+          "seconds": 1.9,
           "notes": [],
           "records_with_id": 74647,
           "records_total": null
@@ -2710,7 +3410,7 @@
       "probe": {
         "url": "https://opendata.cern/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 1.14,
+        "seconds": 1.28,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -2763,7 +3463,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 3,
-        "seconds": 0.5,
+        "seconds": 0.6,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -2784,7 +3484,7 @@
           "records_read": null,
           "records_declared": null,
           "requests": 3,
-          "seconds": 0.5,
+          "seconds": 0.6,
           "notes": [],
           "records_with_id": null,
           "records_total": null
@@ -2832,7 +3532,7 @@
       "probe": {
         "url": "https://iris.cnr.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 0.84,
+        "seconds": 0.74,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -2876,7 +3576,7 @@
             "name": "IRIS - UNITO - prod",
             "url": "https://iris.unito.it/",
             "base_url": "https://iris.unito.it/oai/openaire4",
-            "records": 291431,
+            "records": 291834,
             "records_how": "reported",
             "source": "the catalogue itself"
           }
@@ -2885,7 +3585,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 3,
-        "seconds": 0.5,
+        "seconds": 0.7,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -2895,7 +3595,7 @@
               "name": "IRIS - UNITO - prod",
               "url": "https://iris.unito.it/",
               "base_url": "https://iris.unito.it/oai/openaire4",
-              "records": 291431,
+              "records": 291834,
               "records_how": "reported",
               "source": "the catalogue itself",
               "id": null,
@@ -2906,7 +3606,7 @@
           "records_read": null,
           "records_declared": null,
           "requests": 3,
-          "seconds": 0.5,
+          "seconds": 0.7,
           "notes": [],
           "records_with_id": null,
           "records_total": null
@@ -2954,7 +3654,7 @@
       "probe": {
         "url": "https://iris.unito.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 0.95,
+        "seconds": 0.7,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -2992,7 +3692,104 @@
       "listed": {
         "comment": "Improvement requested"
       },
-      "repositories": null,
+      "repositories": {
+        "method": "provenance",
+        "count": 4,
+        "repositories": [
+          {
+            "name": "MTEP",
+            "url": "https://terra-vocabulary.org/",
+            "base_url": "https://terra-vocabulary.org/api/prez/sparql",
+            "records": 146,
+            "records_how": "read",
+            "source": "source label of the records, OAI-PMH provenance"
+          },
+          {
+            "name": "NFDI4Earth",
+            "url": "https://onestop4all.nfdi4earth.de/",
+            "base_url": "https://resources.earth-data.eu/oai",
+            "records": 134,
+            "records_how": "read",
+            "source": "source label of the records"
+          },
+          {
+            "name": "HAL",
+            "url": "https://hal.science/",
+            "base_url": "https://api.archives-ouvertes.fr/search/",
+            "records": 86,
+            "records_how": "read",
+            "source": "source label of the records, OAI-PMH provenance"
+          },
+          {
+            "name": "Data Terra Service Database",
+            "url": "https://services.earth-data.eu/",
+            "base_url": "https://resources.earth-data.eu/oai",
+            "records": 21,
+            "records_how": "read",
+            "source": "source label of the records"
+          }
+        ],
+        "complete": true,
+        "records_read": 387,
+        "records_declared": 390,
+        "requests": 2,
+        "seconds": 4.0,
+        "notes": [],
+        "hosting": {
+          "method": "provenance",
+          "count": 4,
+          "repositories": [
+            {
+              "name": "MTEP",
+              "url": "https://terra-vocabulary.org/",
+              "base_url": "https://terra-vocabulary.org/api/prez/sparql",
+              "records": 146,
+              "records_how": "read",
+              "source": "source label of the records, OAI-PMH provenance",
+              "id": null,
+              "id_url": ""
+            },
+            {
+              "name": "NFDI4Earth",
+              "url": "https://onestop4all.nfdi4earth.de/",
+              "base_url": "https://resources.earth-data.eu/oai",
+              "records": 134,
+              "records_how": "read",
+              "source": "source label of the records",
+              "id": null,
+              "id_url": ""
+            },
+            {
+              "name": "HAL",
+              "url": "https://hal.science/",
+              "base_url": "https://api.archives-ouvertes.fr/search/",
+              "records": 86,
+              "records_how": "read",
+              "source": "source label of the records, OAI-PMH provenance",
+              "id": null,
+              "id_url": ""
+            },
+            {
+              "name": "Data Terra Service Database",
+              "url": "https://services.earth-data.eu/",
+              "base_url": "https://resources.earth-data.eu/oai",
+              "records": 21,
+              "records_how": "read",
+              "source": "source label of the records",
+              "id": null,
+              "id_url": ""
+            }
+          ],
+          "complete": true,
+          "records_read": 387,
+          "records_declared": 390,
+          "requests": 2,
+          "seconds": 4.0,
+          "notes": [],
+          "records_with_id": null,
+          "records_total": null
+        }
+      },
       "node_name": "Data Terra",
       "checks": [
         {
@@ -3034,11 +3831,17 @@
       ],
       "probe": {
         "url": "https://resources.earth-data.eu/oai?verb=Identify",
-        "outcome": "timeout",
-        "summary": "No answer within 20 s",
-        "http_status": null,
-        "seconds": 20.27,
-        "facts": {},
+        "http_status": 200,
+        "seconds": 0.6,
+        "content_type": "text/xml; charset=UTF-8",
+        "outcome": "pass",
+        "summary": "Answered Identify",
+        "facts": {
+          "repositoryName": "Data Terra EOSC Node",
+          "protocolVersion": "2.0",
+          "baseURL": "https://resources.earth-data.eu/oai",
+          "earliestDatestamp": "2026-05-03T00:00:00Z"
+        },
         "observations": []
       },
       "inventory": null,
@@ -3065,7 +3868,50 @@
       "display_endpoint": "",
       "note": "The sheet gives https://rodare.hzdr.de/oai2d?verb=Identify; the base URL is used here.",
       "listed": {},
-      "repositories": null,
+      "repositories": {
+        "method": "self",
+        "count": 1,
+        "repositories": [
+          {
+            "name": "RODARE",
+            "url": "https://rodare.hzdr.de/",
+            "base_url": "https://rodare.hzdr.de/oai2d",
+            "records": 1619,
+            "records_how": "reported",
+            "source": "the catalogue itself"
+          }
+        ],
+        "complete": true,
+        "records_read": null,
+        "records_declared": null,
+        "requests": 1,
+        "seconds": 0.2,
+        "notes": [],
+        "hosting": {
+          "method": "self",
+          "count": 1,
+          "repositories": [
+            {
+              "name": "RODARE",
+              "url": "https://rodare.hzdr.de/",
+              "base_url": "https://rodare.hzdr.de/oai2d",
+              "records": 1619,
+              "records_how": "reported",
+              "source": "the catalogue itself",
+              "id": "re3data:r3d100012757",
+              "id_url": "https://www.re3data.org/repository/r3d100012757"
+            }
+          ],
+          "complete": true,
+          "records_read": null,
+          "records_declared": null,
+          "requests": 1,
+          "seconds": 0.2,
+          "notes": [],
+          "records_with_id": 1619,
+          "records_total": null
+        }
+      },
       "node_name": "PaNOSC",
       "checks": [
         {
@@ -3107,11 +3953,17 @@
       ],
       "probe": {
         "url": "https://rodare.hzdr.de/oai2d?verb=Identify",
-        "outcome": "timeout",
-        "summary": "No answer within 20 s",
-        "http_status": null,
-        "seconds": 20.41,
-        "facts": {},
+        "http_status": 200,
+        "seconds": 0.85,
+        "content_type": "text/xml; charset=utf-8",
+        "outcome": "pass",
+        "summary": "Answered Identify",
+        "facts": {
+          "repositoryName": "RODARE",
+          "protocolVersion": "2.0",
+          "baseURL": "https://rodare.hzdr.de/oai2d",
+          "earliestDatestamp": "2018-02-28T12:52:32Z"
+        },
         "observations": []
       },
       "inventory": null,
@@ -3909,7 +4761,7 @@
         "records_read": 1477977,
         "records_declared": null,
         "requests": 5,
-        "seconds": 7.9,
+        "seconds": 6.4,
         "notes": [
           "1 data provider(s) without records left out."
         ],
@@ -4809,7 +5661,7 @@
           "records_read": 1033022,
           "records_declared": 1477977,
           "requests": 68,
-          "seconds": 52.0,
+          "seconds": 32.1,
           "notes": [
             "444,955 of 1,477,977 records (30%) name no repository identifier; their hosting repositories are not counted."
           ],
@@ -4859,7 +5711,7 @@
       "probe": {
         "url": "https://b2find.eudat.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 3.19,
+        "seconds": 2.72,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4905,7 +5757,7 @@
             "name": "Zenodo",
             "url": "https://zenodo.org/",
             "base_url": "https://zenodo.org/oai2d",
-            "records": 9418953,
+            "records": 9418999,
             "records_how": "reported",
             "source": "the catalogue itself"
           }
@@ -4924,7 +5776,7 @@
               "name": "Zenodo",
               "url": "https://zenodo.org/",
               "base_url": "https://zenodo.org/oai2d",
-              "records": 9418953,
+              "records": 9418999,
               "records_how": "reported",
               "source": "the catalogue itself",
               "id": "re3data:r3d100010468",
@@ -4937,7 +5789,7 @@
           "requests": 1,
           "seconds": 0.6,
           "notes": [],
-          "records_with_id": 9418953,
+          "records_with_id": 9418999,
           "records_total": null
         }
       },
@@ -4983,7 +5835,7 @@
       "probe": {
         "url": "https://zenodo.org/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 1.01,
+        "seconds": 0.69,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5026,12 +5878,12 @@
         "count": 3,
         "repositories": [
           {
-            "name": "lindat.mff.cuni.cz",
+            "name": "LINDAT/CLARIAH-CZ digital library at the Institute of Formal and Applied Linguistics (ÚFAL)",
             "url": "https://lindat.mff.cuni.cz/",
             "base_url": "https://lindat.mff.cuni.cz/repository/server/oai/request",
             "records": 1174,
             "records_how": "read",
-            "source": "OAI-PMH provenance, named by its host"
+            "source": "OAI-PMH provenance"
           },
           {
             "name": "National Metadata Directory",
@@ -5054,19 +5906,19 @@
         "records_read": 1205,
         "records_declared": 1205,
         "requests": 123,
-        "seconds": 57.2,
+        "seconds": 45.7,
         "notes": [],
         "hosting": {
           "method": "provenance",
           "count": 3,
           "repositories": [
             {
-              "name": "lindat.mff.cuni.cz",
+              "name": "LINDAT/CLARIAH-CZ digital library at the Institute of Formal and Applied Linguistics (ÚFAL)",
               "url": "https://lindat.mff.cuni.cz/",
               "base_url": "https://lindat.mff.cuni.cz/repository/server/oai/request",
               "records": 1174,
               "records_how": "read",
-              "source": "OAI-PMH provenance, named by its host",
+              "source": "OAI-PMH provenance",
               "id": null,
               "id_url": ""
             },
@@ -5095,7 +5947,7 @@
           "records_read": 1205,
           "records_declared": 1205,
           "requests": 123,
-          "seconds": 57.2,
+          "seconds": 45.7,
           "notes": [],
           "records_with_id": null,
           "records_total": null
@@ -5143,7 +5995,7 @@
       "probe": {
         "url": "https://test1.nma.du.cesnet.cz/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 2.3,
+        "seconds": 1.45,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5196,7 +6048,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 48,
-        "seconds": 36.4,
+        "seconds": 31.4,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -5217,7 +6069,7 @@
           "records_read": null,
           "records_declared": null,
           "requests": 48,
-          "seconds": 36.4,
+          "seconds": 31.4,
           "notes": [],
           "records_with_id": 4696,
           "records_total": null
@@ -5265,7 +6117,7 @@
       "probe": {
         "url": "https://repod.icm.edu.pl/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 1.15,
+        "seconds": 0.97,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5301,7 +6153,50 @@
       "display_endpoint": "",
       "note": "Added on 3 December 2026 at the maintainer's request; not in the production sheet. Identify answered the same day (a Dataverse OAI server, repositoryName \"DataverseLV Dataverse OAI Archive\") with a baseURL equal to the endpoint.",
       "listed": {},
-      "repositories": null,
+      "repositories": {
+        "method": "self",
+        "count": 1,
+        "repositories": [
+          {
+            "name": "DataverseLV Dataverse OAI Archive",
+            "url": "https://dv.dataverse.lv/",
+            "base_url": "https://dv.dataverse.lv/oai",
+            "records": 97,
+            "records_how": "counted",
+            "source": "the catalogue itself"
+          }
+        ],
+        "complete": true,
+        "records_read": null,
+        "records_declared": null,
+        "requests": 1,
+        "seconds": 0.3,
+        "notes": [],
+        "hosting": {
+          "method": "self",
+          "count": 1,
+          "repositories": [
+            {
+              "name": "DataverseLV Dataverse OAI Archive",
+              "url": "https://dv.dataverse.lv/",
+              "base_url": "https://dv.dataverse.lv/oai",
+              "records": 97,
+              "records_how": "counted",
+              "source": "the catalogue itself",
+              "id": null,
+              "id_url": ""
+            }
+          ],
+          "complete": true,
+          "records_read": null,
+          "records_declared": null,
+          "requests": 1,
+          "seconds": 0.3,
+          "notes": [],
+          "records_with_id": null,
+          "records_total": null
+        }
+      },
       "node_name": "EOSC Node Latvia",
       "checks": [
         {
@@ -5343,11 +6238,17 @@
       ],
       "probe": {
         "url": "https://dv.dataverse.lv/oai?verb=Identify",
-        "outcome": "timeout",
-        "summary": "No answer within 20 s",
-        "http_status": null,
-        "seconds": 20.24,
-        "facts": {},
+        "http_status": 200,
+        "seconds": 0.83,
+        "content_type": "text/xml;charset=UTF-8",
+        "outcome": "pass",
+        "summary": "Answered Identify",
+        "facts": {
+          "repositoryName": "DataverseLV Dataverse OAI Archive",
+          "protocolVersion": "2.0",
+          "baseURL": "https://dv.dataverse.lv/oai",
+          "earliestDatestamp": "2026-07-23T23:00:00Z"
+        },
         "observations": []
       },
       "inventory": null,
@@ -6991,6 +7892,84 @@
         ]
       },
       {
+        "node": "data-terra",
+        "node_name": "Data Terra",
+        "catalogues": [
+          "Data Terra research products"
+        ],
+        "count": 4,
+        "repositories": [
+          {
+            "name": "MTEP",
+            "url": "https://terra-vocabulary.org/",
+            "base_url": "https://terra-vocabulary.org/api/prez/sparql",
+            "records": 146,
+            "records_how": "read",
+            "records_from": "Data Terra research products",
+            "found_by": [
+              {
+                "catalogue": "Data Terra research products",
+                "node_name": "Data Terra",
+                "source": "source label of the records, OAI-PMH provenance",
+                "records": 146,
+                "records_how": "read"
+              }
+            ]
+          },
+          {
+            "name": "NFDI4Earth",
+            "url": "https://onestop4all.nfdi4earth.de/",
+            "base_url": "https://resources.earth-data.eu/oai",
+            "records": 134,
+            "records_how": "read",
+            "records_from": "Data Terra research products",
+            "found_by": [
+              {
+                "catalogue": "Data Terra research products",
+                "node_name": "Data Terra",
+                "source": "source label of the records",
+                "records": 134,
+                "records_how": "read"
+              }
+            ]
+          },
+          {
+            "name": "HAL",
+            "url": "https://hal.science/",
+            "base_url": "https://api.archives-ouvertes.fr/search/",
+            "records": 86,
+            "records_how": "read",
+            "records_from": "Data Terra research products",
+            "found_by": [
+              {
+                "catalogue": "Data Terra research products",
+                "node_name": "Data Terra",
+                "source": "source label of the records, OAI-PMH provenance",
+                "records": 86,
+                "records_how": "read"
+              }
+            ]
+          },
+          {
+            "name": "Data Terra Service Database",
+            "url": "https://services.earth-data.eu/",
+            "base_url": "https://resources.earth-data.eu/oai",
+            "records": 21,
+            "records_how": "read",
+            "records_from": "Data Terra research products",
+            "found_by": [
+              {
+                "catalogue": "Data Terra research products",
+                "node_name": "Data Terra",
+                "source": "source label of the records",
+                "records": 21,
+                "records_how": "read"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "node": "eosc-cz",
         "node_name": "EOSC Node Czechia",
         "catalogues": [
@@ -6999,7 +7978,7 @@
         "count": 3,
         "repositories": [
           {
-            "name": "lindat.mff.cuni.cz",
+            "name": "LINDAT/CLARIAH-CZ digital library at the Institute of Formal and Applied Linguistics (ÚFAL)",
             "url": "https://lindat.mff.cuni.cz/",
             "base_url": "https://lindat.mff.cuni.cz/repository/server/oai/request",
             "records": 1174,
@@ -7009,7 +7988,7 @@
               {
                 "catalogue": "National Metadata Directory",
                 "node_name": "EOSC Node Czechia",
-                "source": "OAI-PMH provenance, named by its host",
+                "source": "OAI-PMH provenance",
                 "records": 1174,
                 "records_how": "read"
               }
@@ -7081,7 +8060,7 @@
             "name": "IRIS - UNITO - prod",
             "url": "https://iris.unito.it/",
             "base_url": "https://iris.unito.it/oai/openaire4",
-            "records": 291431,
+            "records": 291834,
             "records_how": "reported",
             "records_from": "IRIS AperTO (Università di Torino)",
             "found_by": [
@@ -7089,7 +8068,7 @@
                 "catalogue": "IRIS AperTO (Università di Torino)",
                 "node_name": "EOSC Node Italy",
                 "source": "the catalogue itself",
-                "records": 291431,
+                "records": 291834,
                 "records_how": "reported"
               }
             ]
@@ -7162,7 +8141,7 @@
             "name": "Zenodo",
             "url": "https://zenodo.org/",
             "base_url": "https://zenodo.org/oai2d",
-            "records": 9418953,
+            "records": 9418999,
             "records_how": "reported",
             "records_from": "EOSC Node | EU DTO Zenodo Community",
             "found_by": [
@@ -7170,8 +8149,35 @@
                 "catalogue": "EOSC Node | EU DTO Zenodo Community",
                 "node_name": "EOSC DTO (D4Science)",
                 "source": "the catalogue itself",
-                "records": 9418953,
+                "records": 9418999,
                 "records_how": "reported"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "node": "eosc-lv",
+        "node_name": "EOSC Node Latvia",
+        "catalogues": [
+          "DataverseLV Dataverse OAI Archive"
+        ],
+        "count": 1,
+        "repositories": [
+          {
+            "name": "DataverseLV Dataverse OAI Archive",
+            "url": "https://dv.dataverse.lv/",
+            "base_url": "https://dv.dataverse.lv/oai",
+            "records": 97,
+            "records_how": "counted",
+            "records_from": "DataverseLV Dataverse OAI Archive",
+            "found_by": [
+              {
+                "catalogue": "DataverseLV Dataverse OAI Archive",
+                "node_name": "EOSC Node Latvia",
+                "source": "the catalogue itself",
+                "records": 97,
+                "records_how": "counted"
               }
             ]
           }
@@ -7203,19 +8209,46 @@
             ]
           }
         ]
+      },
+      {
+        "node": "panosc",
+        "node_name": "PaNOSC",
+        "catalogues": [
+          "RODARE (Rossendorf Data Repository)"
+        ],
+        "count": 1,
+        "repositories": [
+          {
+            "name": "RODARE",
+            "url": "https://rodare.hzdr.de/",
+            "base_url": "https://rodare.hzdr.de/oai2d",
+            "records": 1619,
+            "records_how": "reported",
+            "records_from": "RODARE (Rossendorf Data Repository)",
+            "found_by": [
+              {
+                "catalogue": "RODARE (Rossendorf Data Repository)",
+                "node_name": "PaNOSC",
+                "source": "the catalogue itself",
+                "records": 1619,
+                "records_how": "reported"
+              }
+            ]
+          }
+        ]
       }
     ],
     "total": {
-      "nodes": 7,
-      "catalogues": 8,
-      "listed": 104,
-      "count": 103,
+      "nodes": 10,
+      "catalogues": 11,
+      "listed": 110,
+      "count": 108,
       "repositories": [
         {
           "name": "Zenodo",
           "url": "https://zenodo.org/",
           "base_url": "https://zenodo.org/oai2d",
-          "records": 9418953,
+          "records": 9418999,
           "records_how": "reported",
           "records_from": "EOSC Node | EU DTO Zenodo Community",
           "found_by": [
@@ -7223,7 +8256,7 @@
               "catalogue": "EOSC Node | EU DTO Zenodo Community",
               "node_name": "EOSC DTO (D4Science)",
               "source": "the catalogue itself",
-              "records": 9418953,
+              "records": 9418999,
               "records_how": "reported"
             },
             {
@@ -7273,7 +8306,7 @@
           "name": "IRIS - UNITO - prod",
           "url": "https://iris.unito.it/",
           "base_url": "https://iris.unito.it/oai/openaire4",
-          "records": 291431,
+          "records": 291834,
           "records_how": "reported",
           "records_from": "IRIS AperTO (Università di Torino)",
           "found_by": [
@@ -7281,7 +8314,7 @@
               "catalogue": "IRIS AperTO (Università di Torino)",
               "node_name": "EOSC Node Italy",
               "source": "the catalogue itself",
-              "records": 291431,
+              "records": 291834,
               "records_how": "reported"
             }
           ]
@@ -7797,6 +8830,30 @@
           ]
         },
         {
+          "name": "RODARE",
+          "url": "https://rodare.hzdr.de/",
+          "base_url": "https://rodare.hzdr.de/oai2d",
+          "records": 1619,
+          "records_how": "reported",
+          "records_from": "RODARE (Rossendorf Data Repository)",
+          "found_by": [
+            {
+              "catalogue": "RODARE (Rossendorf Data Repository)",
+              "node_name": "PaNOSC",
+              "source": "the catalogue itself",
+              "records": 1619,
+              "records_how": "reported"
+            },
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "data provider",
+              "records": 1523,
+              "records_how": "provider"
+            }
+          ]
+        },
+        {
           "name": "SURF Data Repository",
           "url": "https://repository.surfsara.nl/",
           "base_url": null,
@@ -7843,23 +8900,6 @@
               "node_name": "EUDAT",
               "source": "data provider",
               "records": 1536,
-              "records_how": "provider"
-            }
-          ]
-        },
-        {
-          "name": "RODARE",
-          "url": "https://rodare.hzdr.de/",
-          "base_url": null,
-          "records": 1523,
-          "records_how": "provider",
-          "records_from": "B2FIND",
-          "found_by": [
-            {
-              "catalogue": "B2FIND",
-              "node_name": "EUDAT",
-              "source": "data provider",
-              "records": 1523,
               "records_how": "provider"
             }
           ]
@@ -7950,7 +8990,7 @@
           ]
         },
         {
-          "name": "lindat.mff.cuni.cz",
+          "name": "LINDAT/CLARIAH-CZ digital library at the Institute of Formal and Applied Linguistics (ÚFAL)",
           "url": "https://lindat.mff.cuni.cz/",
           "base_url": "https://lindat.mff.cuni.cz/repository/server/oai/request",
           "records": 1174,
@@ -7960,7 +9000,7 @@
             {
               "catalogue": "National Metadata Directory",
               "node_name": "EOSC Node Czechia",
-              "source": "OAI-PMH provenance, named by its host",
+              "source": "OAI-PMH provenance",
               "records": 1174,
               "records_how": "read"
             }
@@ -8222,6 +9262,23 @@
           ]
         },
         {
+          "name": "MTEP",
+          "url": "https://terra-vocabulary.org/",
+          "base_url": "https://terra-vocabulary.org/api/prez/sparql",
+          "records": 146,
+          "records_how": "read",
+          "records_from": "Data Terra research products",
+          "found_by": [
+            {
+              "catalogue": "Data Terra research products",
+              "node_name": "Data Terra",
+              "source": "source label of the records, OAI-PMH provenance",
+              "records": 146,
+              "records_how": "read"
+            }
+          ]
+        },
+        {
           "name": "TERENO",
           "url": "http://teodoor.icg.kfa-juelich.de/",
           "base_url": null,
@@ -8235,6 +9292,23 @@
               "source": "data provider",
               "records": 135,
               "records_how": "provider"
+            }
+          ]
+        },
+        {
+          "name": "NFDI4Earth",
+          "url": "https://onestop4all.nfdi4earth.de/",
+          "base_url": "https://resources.earth-data.eu/oai",
+          "records": 134,
+          "records_how": "read",
+          "records_from": "Data Terra research products",
+          "found_by": [
+            {
+              "catalogue": "Data Terra research products",
+              "node_name": "Data Terra",
+              "source": "source label of the records",
+              "records": 134,
+              "records_how": "read"
             }
           ]
         },
@@ -8307,6 +9381,23 @@
           ]
         },
         {
+          "name": "DataverseLV Dataverse OAI Archive",
+          "url": "https://dv.dataverse.lv/",
+          "base_url": "https://dv.dataverse.lv/oai",
+          "records": 97,
+          "records_how": "counted",
+          "records_from": "DataverseLV Dataverse OAI Archive",
+          "found_by": [
+            {
+              "catalogue": "DataverseLV Dataverse OAI Archive",
+              "node_name": "EOSC Node Latvia",
+              "source": "the catalogue itself",
+              "records": 97,
+              "records_how": "counted"
+            }
+          ]
+        },
+        {
           "name": "DATICE",
           "url": "https://ssri.is/",
           "base_url": null,
@@ -8337,6 +9428,23 @@
               "source": "data provider",
               "records": 88,
               "records_how": "provider"
+            }
+          ]
+        },
+        {
+          "name": "HAL",
+          "url": "https://hal.science/",
+          "base_url": "https://api.archives-ouvertes.fr/search/",
+          "records": 86,
+          "records_how": "read",
+          "records_from": "Data Terra research products",
+          "found_by": [
+            {
+              "catalogue": "Data Terra research products",
+              "node_name": "Data Terra",
+              "source": "source label of the records, OAI-PMH provenance",
+              "records": 86,
+              "records_how": "read"
             }
           ]
         },
@@ -8694,6 +9802,23 @@
               "source": "data provider",
               "records": 21,
               "records_how": "provider"
+            }
+          ]
+        },
+        {
+          "name": "Data Terra Service Database",
+          "url": "https://services.earth-data.eu/",
+          "base_url": "https://resources.earth-data.eu/oai",
+          "records": 21,
+          "records_how": "read",
+          "records_from": "Data Terra research products",
+          "found_by": [
+            {
+              "catalogue": "Data Terra research products",
+              "node_name": "Data Terra",
+              "source": "source label of the records",
+              "records": 21,
+              "records_how": "read"
             }
           ]
         },
@@ -10409,6 +11534,92 @@
         ]
       },
       {
+        "node": "data-terra",
+        "node_name": "Data Terra",
+        "catalogues": [
+          "Data Terra research products"
+        ],
+        "count": 4,
+        "repositories": [
+          {
+            "name": "MTEP",
+            "url": "https://terra-vocabulary.org/",
+            "id": null,
+            "records": 146,
+            "records_how": "read",
+            "records_from": "Data Terra research products",
+            "found_by": [
+              {
+                "catalogue": "Data Terra research products",
+                "node_name": "Data Terra",
+                "source": "source label of the records, OAI-PMH provenance",
+                "records": 146,
+                "records_how": "read",
+                "providers": []
+              }
+            ],
+            "id_url": ""
+          },
+          {
+            "name": "NFDI4Earth",
+            "url": "https://onestop4all.nfdi4earth.de/",
+            "id": null,
+            "records": 134,
+            "records_how": "read",
+            "records_from": "Data Terra research products",
+            "found_by": [
+              {
+                "catalogue": "Data Terra research products",
+                "node_name": "Data Terra",
+                "source": "source label of the records",
+                "records": 134,
+                "records_how": "read",
+                "providers": []
+              }
+            ],
+            "id_url": ""
+          },
+          {
+            "name": "HAL",
+            "url": "https://hal.science/",
+            "id": null,
+            "records": 86,
+            "records_how": "read",
+            "records_from": "Data Terra research products",
+            "found_by": [
+              {
+                "catalogue": "Data Terra research products",
+                "node_name": "Data Terra",
+                "source": "source label of the records, OAI-PMH provenance",
+                "records": 86,
+                "records_how": "read",
+                "providers": []
+              }
+            ],
+            "id_url": ""
+          },
+          {
+            "name": "Data Terra Service Database",
+            "url": "https://services.earth-data.eu/",
+            "id": null,
+            "records": 21,
+            "records_how": "read",
+            "records_from": "Data Terra research products",
+            "found_by": [
+              {
+                "catalogue": "Data Terra research products",
+                "node_name": "Data Terra",
+                "source": "source label of the records",
+                "records": 21,
+                "records_how": "read",
+                "providers": []
+              }
+            ],
+            "id_url": ""
+          }
+        ]
+      },
+      {
         "node": "eosc-cz",
         "node_name": "EOSC Node Czechia",
         "catalogues": [
@@ -10417,7 +11628,7 @@
         "count": 3,
         "repositories": [
           {
-            "name": "lindat.mff.cuni.cz",
+            "name": "LINDAT/CLARIAH-CZ digital library at the Institute of Formal and Applied Linguistics (ÚFAL)",
             "url": "https://lindat.mff.cuni.cz/",
             "id": null,
             "records": 1174,
@@ -10427,7 +11638,7 @@
               {
                 "catalogue": "National Metadata Directory",
                 "node_name": "EOSC Node Czechia",
-                "source": "OAI-PMH provenance, named by its host",
+                "source": "OAI-PMH provenance",
                 "records": 1174,
                 "records_how": "read",
                 "providers": []
@@ -10507,7 +11718,7 @@
             "name": "IRIS - UNITO - prod",
             "url": "https://iris.unito.it/",
             "id": null,
-            "records": 291431,
+            "records": 291834,
             "records_how": "reported",
             "records_from": "IRIS AperTO (Università di Torino)",
             "found_by": [
@@ -10515,7 +11726,7 @@
                 "catalogue": "IRIS AperTO (Università di Torino)",
                 "node_name": "EOSC Node Italy",
                 "source": "the catalogue itself",
-                "records": 291431,
+                "records": 291834,
                 "records_how": "reported",
                 "providers": []
               }
@@ -10594,7 +11805,7 @@
             "name": "Zenodo",
             "url": "https://zenodo.org/",
             "id": "re3data:r3d100010468",
-            "records": 9418953,
+            "records": 9418999,
             "records_how": "reported",
             "records_from": "EOSC Node | EU DTO Zenodo Community",
             "found_by": [
@@ -10602,12 +11813,41 @@
                 "catalogue": "EOSC Node | EU DTO Zenodo Community",
                 "node_name": "EOSC DTO (D4Science)",
                 "source": "the catalogue itself",
-                "records": 9418953,
+                "records": 9418999,
                 "records_how": "reported",
                 "providers": []
               }
             ],
             "id_url": "https://www.re3data.org/repository/r3d100010468"
+          }
+        ]
+      },
+      {
+        "node": "eosc-lv",
+        "node_name": "EOSC Node Latvia",
+        "catalogues": [
+          "DataverseLV Dataverse OAI Archive"
+        ],
+        "count": 1,
+        "repositories": [
+          {
+            "name": "DataverseLV Dataverse OAI Archive",
+            "url": "https://dv.dataverse.lv/",
+            "id": null,
+            "records": 97,
+            "records_how": "counted",
+            "records_from": "DataverseLV Dataverse OAI Archive",
+            "found_by": [
+              {
+                "catalogue": "DataverseLV Dataverse OAI Archive",
+                "node_name": "EOSC Node Latvia",
+                "source": "the catalogue itself",
+                "records": 97,
+                "records_how": "counted",
+                "providers": []
+              }
+            ],
+            "id_url": ""
           }
         ]
       },
@@ -10639,20 +11879,49 @@
             "id_url": "https://www.re3data.org/repository/r3d100011903"
           }
         ]
+      },
+      {
+        "node": "panosc",
+        "node_name": "PaNOSC",
+        "catalogues": [
+          "RODARE (Rossendorf Data Repository)"
+        ],
+        "count": 1,
+        "repositories": [
+          {
+            "name": "RODARE",
+            "url": "https://rodare.hzdr.de/",
+            "id": "re3data:r3d100012757",
+            "records": 1619,
+            "records_how": "reported",
+            "records_from": "RODARE (Rossendorf Data Repository)",
+            "found_by": [
+              {
+                "catalogue": "RODARE (Rossendorf Data Repository)",
+                "node_name": "PaNOSC",
+                "source": "the catalogue itself",
+                "records": 1619,
+                "records_how": "reported",
+                "providers": []
+              }
+            ],
+            "id_url": "https://www.re3data.org/repository/r3d100012757"
+          }
+        ]
       }
     ],
     "total": {
-      "nodes": 7,
-      "catalogues": 8,
-      "listed": 76,
-      "count": 75,
+      "nodes": 10,
+      "catalogues": 11,
+      "listed": 82,
+      "count": 80,
       "identified": 70,
       "repositories": [
         {
           "name": "Zenodo",
           "url": "https://zenodo.org/",
           "id": "re3data:r3d100010468",
-          "records": 9418953,
+          "records": 9418999,
           "records_how": "reported",
           "records_from": "EOSC Node | EU DTO Zenodo Community",
           "found_by": [
@@ -10660,7 +11929,7 @@
               "catalogue": "EOSC Node | EU DTO Zenodo Community",
               "node_name": "EOSC DTO (D4Science)",
               "source": "the catalogue itself",
-              "records": 9418953,
+              "records": 9418999,
               "records_how": "reported",
               "providers": []
             },
@@ -10719,7 +11988,7 @@
           "name": "IRIS - UNITO - prod",
           "url": "https://iris.unito.it/",
           "id": null,
-          "records": 291431,
+          "records": 291834,
           "records_how": "reported",
           "records_from": "IRIS AperTO (Università di Torino)",
           "found_by": [
@@ -10727,7 +11996,7 @@
               "catalogue": "IRIS AperTO (Università di Torino)",
               "node_name": "EOSC Node Italy",
               "source": "the catalogue itself",
-              "records": 291431,
+              "records": 291834,
               "records_how": "reported",
               "providers": []
             }
@@ -11239,6 +12508,35 @@
           "id_url": "https://www.re3data.org/repository/r3d100011867"
         },
         {
+          "name": "RODARE",
+          "url": "https://rodare.hzdr.de/",
+          "id": "re3data:r3d100012757",
+          "records": 1619,
+          "records_how": "reported",
+          "records_from": "RODARE (Rossendorf Data Repository)",
+          "found_by": [
+            {
+              "catalogue": "RODARE (Rossendorf Data Repository)",
+              "node_name": "PaNOSC",
+              "source": "the catalogue itself",
+              "records": 1619,
+              "records_how": "reported",
+              "providers": []
+            },
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "repositoryID of the records, homepage of its data provider",
+              "records": 1523,
+              "records_how": "declared",
+              "providers": [
+                "RODARE"
+              ]
+            }
+          ],
+          "id_url": "https://www.re3data.org/repository/r3d100012757"
+        },
+        {
           "name": "SURF Data Repository",
           "url": "https://repository.surfsara.nl/",
           "id": "re3data:r3d100013084",
@@ -11279,27 +12577,6 @@
             }
           ],
           "id_url": "https://www.re3data.org/repository/r3d100012611"
-        },
-        {
-          "name": "RODARE",
-          "url": "https://rodare.hzdr.de/",
-          "id": "re3data:r3d100012757",
-          "records": 1523,
-          "records_how": "declared",
-          "records_from": "B2FIND",
-          "found_by": [
-            {
-              "catalogue": "B2FIND",
-              "node_name": "EUDAT",
-              "source": "repositoryID of the records, homepage of its data provider",
-              "records": 1523,
-              "records_how": "declared",
-              "providers": [
-                "RODARE"
-              ]
-            }
-          ],
-          "id_url": "https://www.re3data.org/repository/r3d100012757"
         },
         {
           "name": "UCL",
@@ -11453,7 +12730,7 @@
           "id_url": "https://www.re3data.org/repository/r3d100012335"
         },
         {
-          "name": "lindat.mff.cuni.cz",
+          "name": "LINDAT/CLARIAH-CZ digital library at the Institute of Formal and Applied Linguistics (ÚFAL)",
           "url": "https://lindat.mff.cuni.cz/",
           "id": null,
           "records": 1174,
@@ -11463,7 +12740,7 @@
             {
               "catalogue": "National Metadata Directory",
               "node_name": "EOSC Node Czechia",
-              "source": "OAI-PMH provenance, named by its host",
+              "source": "OAI-PMH provenance",
               "records": 1174,
               "records_how": "read",
               "providers": []
@@ -11816,6 +13093,44 @@
           "id_url": "https://www.re3data.org/repository/r3d100011326"
         },
         {
+          "name": "MTEP",
+          "url": "https://terra-vocabulary.org/",
+          "id": null,
+          "records": 146,
+          "records_how": "read",
+          "records_from": "Data Terra research products",
+          "found_by": [
+            {
+              "catalogue": "Data Terra research products",
+              "node_name": "Data Terra",
+              "source": "source label of the records, OAI-PMH provenance",
+              "records": 146,
+              "records_how": "read",
+              "providers": []
+            }
+          ],
+          "id_url": ""
+        },
+        {
+          "name": "NFDI4Earth",
+          "url": "https://onestop4all.nfdi4earth.de/",
+          "id": null,
+          "records": 134,
+          "records_how": "read",
+          "records_from": "Data Terra research products",
+          "found_by": [
+            {
+              "catalogue": "Data Terra research products",
+              "node_name": "Data Terra",
+              "source": "source label of the records",
+              "records": 134,
+              "records_how": "read",
+              "providers": []
+            }
+          ],
+          "id_url": ""
+        },
+        {
           "name": "MIDAS - National Open Access Research Data Archive",
           "url": "https://midas.lt/public-app.html#/midas?lang=en",
           "id": "re3data:r3d100012447",
@@ -11835,6 +13150,25 @@
             }
           ],
           "id_url": "https://www.re3data.org/repository/r3d100012447"
+        },
+        {
+          "name": "DataverseLV Dataverse OAI Archive",
+          "url": "https://dv.dataverse.lv/",
+          "id": null,
+          "records": 97,
+          "records_how": "counted",
+          "records_from": "DataverseLV Dataverse OAI Archive",
+          "found_by": [
+            {
+              "catalogue": "DataverseLV Dataverse OAI Archive",
+              "node_name": "EOSC Node Latvia",
+              "source": "the catalogue itself",
+              "records": 97,
+              "records_how": "counted",
+              "providers": []
+            }
+          ],
+          "id_url": ""
         },
         {
           "name": "DATICE",
@@ -11877,6 +13211,25 @@
             }
           ],
           "id_url": "https://www.re3data.org/repository/r3d100011289"
+        },
+        {
+          "name": "HAL",
+          "url": "https://hal.science/",
+          "id": null,
+          "records": 86,
+          "records_how": "read",
+          "records_from": "Data Terra research products",
+          "found_by": [
+            {
+              "catalogue": "Data Terra research products",
+              "node_name": "Data Terra",
+              "source": "source label of the records, OAI-PMH provenance",
+              "records": 86,
+              "records_how": "read",
+              "providers": []
+            }
+          ],
+          "id_url": ""
         },
         {
           "name": "CRC 1211 Database",
@@ -12108,6 +13461,25 @@
             }
           ],
           "id_url": "https://www.re3data.org/repository/r3d100010300"
+        },
+        {
+          "name": "Data Terra Service Database",
+          "url": "https://services.earth-data.eu/",
+          "id": null,
+          "records": 21,
+          "records_how": "read",
+          "records_from": "Data Terra research products",
+          "found_by": [
+            {
+              "catalogue": "Data Terra research products",
+              "node_name": "Data Terra",
+              "source": "source label of the records",
+              "records": 21,
+              "records_how": "read",
+              "providers": []
+            }
+          ],
+          "id_url": ""
         },
         {
           "name": "National Metadata Directory",
