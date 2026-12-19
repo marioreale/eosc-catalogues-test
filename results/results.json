@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-19T04:35:50Z",
+  "generated": "2026-12-19T22:37:41Z",
   "version": "0.1.0",
   "tests": {
-    "total": 43,
-    "passed": 43,
+    "total": 47,
+    "passed": 47,
     "failed": 0,
     "skipped": 0,
     "cases": [
@@ -213,6 +213,26 @@
         "outcome": "passed"
       },
       {
+        "name": "test_a_timeout_is_probed_again_and_the_second_answer_counts",
+        "file": "tests.test_retry",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_an_http_5xx_is_probed_again",
+        "file": "tests.test_retry",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_an_answer_is_not_probed_again",
+        "file": "tests.test_retry",
+        "outcome": "passed"
+      },
+      {
+        "name": "test_the_markdown_cell_names_the_first_attempt",
+        "file": "tests.test_retry",
+        "outcome": "passed"
+      },
+      {
         "name": "test_rome_time_uses_cet_in_winter_and_cest_in_summer",
         "file": "tests.test_rome",
         "outcome": "passed"
@@ -224,8 +244,8 @@
       }
     ]
   },
-  "commit": "160762d3b18130d61176455dfd06a8c39bf0628f",
-  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/50443708591",
+  "commit": "8f77a3a05906976dfa80d2ba38d09b053a888ff1",
+  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/50548437398",
   "catalogues": [
     {
       "id": "bbmri-eric-services",
@@ -276,7 +296,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/services",
         "http_status": 200,
-        "seconds": 0.62,
+        "seconds": 1.13,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -291,7 +311,7 @@
         "listed": 6,
         "complete": true,
         "requests": 1,
-        "seconds": 0.15,
+        "seconds": 0.17,
         "notes": [],
         "services": [
           {
@@ -446,7 +466,7 @@
       "probe": {
         "url": "https://data.eosc.fi/v1/services",
         "http_status": 200,
-        "seconds": 1.59,
+        "seconds": 1.31,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -461,7 +481,7 @@
         "listed": 8,
         "complete": true,
         "requests": 1,
-        "seconds": 0.19,
+        "seconds": 0.18,
         "notes": [],
         "services": [
           {
@@ -672,7 +692,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services",
         "http_status": 200,
-        "seconds": 1.84,
+        "seconds": 2.12,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -687,7 +707,7 @@
         "listed": 34,
         "complete": true,
         "requests": 2,
-        "seconds": 1.15,
+        "seconds": 1.13,
         "notes": [
           "The server ignored the from parameter; the listing relied on quantity"
         ],
@@ -1340,7 +1360,7 @@
       "probe": {
         "url": "https://sc.eosc.sk/api/v1/services",
         "http_status": 200,
-        "seconds": 0.67,
+        "seconds": 0.7,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1355,7 +1375,7 @@
         "listed": 3,
         "complete": true,
         "requests": 1,
-        "seconds": 0.15,
+        "seconds": 0.16,
         "notes": [],
         "services": [
           {
@@ -1476,7 +1496,7 @@
       "probe": {
         "url": "https://services.earth-data.eu/services",
         "http_status": 200,
-        "seconds": 0.61,
+        "seconds": 0.74,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1491,7 +1511,7 @@
         "listed": 21,
         "complete": true,
         "requests": 2,
-        "seconds": 0.29,
+        "seconds": 0.31,
         "notes": [],
         "services": [
           {
@@ -1858,7 +1878,7 @@
       "probe": {
         "url": "https://portal.eudat.eu/api/services",
         "http_status": 200,
-        "seconds": 0.56,
+        "seconds": 1.02,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2061,7 +2081,7 @@
       "probe": {
         "url": "https://geant-node-catalogue.geant.org/services",
         "http_status": 200,
-        "seconds": 0.55,
+        "seconds": 0.59,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2076,7 +2096,7 @@
         "listed": 4,
         "complete": true,
         "requests": 1,
-        "seconds": 0.13,
+        "seconds": 0.14,
         "notes": [],
         "services": [
           {
@@ -2209,7 +2229,7 @@
       "probe": {
         "url": "https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services",
         "http_status": 200,
-        "seconds": 1.79,
+        "seconds": 1.3,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2224,7 +2244,7 @@
         "listed": 16,
         "complete": true,
         "requests": 1,
-        "seconds": 0.15,
+        "seconds": 0.17,
         "notes": [],
         "services": [
           {
@@ -2516,7 +2536,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services",
         "http_status": 200,
-        "seconds": 1.25,
+        "seconds": 0.95,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2531,7 +2551,7 @@
         "listed": 6,
         "complete": true,
         "requests": 1,
-        "seconds": 0.44,
+        "seconds": 0.45,
         "notes": [],
         "services": [
           {
@@ -2705,7 +2725,7 @@
       "probe": {
         "url": "https://pan-training.eu/service-catalogue/api/v3/services",
         "http_status": 200,
-        "seconds": 0.5,
+        "seconds": 0.94,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2720,7 +2740,7 @@
         "listed": 19,
         "complete": true,
         "requests": 2,
-        "seconds": 0.31,
+        "seconds": 0.33,
         "notes": [],
         "services": [
           {
@@ -3130,7 +3150,7 @@
       "probe": {
         "url": "https://eosc.scholarlycommons.eu/api/eosc/v1/services",
         "http_status": 200,
-        "seconds": 0.61,
+        "seconds": 0.63,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -3383,7 +3403,7 @@
       "probe": {
         "url": "https://node.eosc-lifesciences-connect.eu/catalogue/services",
         "http_status": 200,
-        "seconds": 0.85,
+        "seconds": 1.07,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -3398,7 +3418,7 @@
         "listed": 1,
         "complete": true,
         "requests": 1,
-        "seconds": 0.19,
+        "seconds": 0.18,
         "notes": [],
         "services": [
           {
@@ -3459,7 +3479,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 1,
-        "seconds": 0.1,
+        "seconds": 0.2,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -3480,7 +3500,7 @@
           "records_read": null,
           "records_declared": null,
           "requests": 1,
-          "seconds": 0.1,
+          "seconds": 0.2,
           "notes": [],
           "records_with_id": null,
           "records_total": null
@@ -3528,7 +3548,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.57,
+        "seconds": 1.2,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3572,7 +3592,7 @@
             "name": "CERN Open Data Portal",
             "url": "https://opendata.cern/",
             "base_url": "https://opendata.cern/oai2d",
-            "records": 74647,
+            "records": 74648,
             "records_how": "reported",
             "source": "the catalogue itself"
           }
@@ -3581,7 +3601,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 1,
-        "seconds": 1.8,
+        "seconds": 2.4,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -3591,7 +3611,7 @@
               "name": "CERN Open Data Portal",
               "url": "https://opendata.cern/",
               "base_url": "https://opendata.cern/oai2d",
-              "records": 74647,
+              "records": 74648,
               "records_how": "reported",
               "source": "the catalogue itself",
               "id": "re3data:r3d100011381",
@@ -3602,9 +3622,9 @@
           "records_read": null,
           "records_declared": null,
           "requests": 1,
-          "seconds": 1.8,
+          "seconds": 2.4,
           "notes": [],
-          "records_with_id": 74647,
+          "records_with_id": 74648,
           "records_total": null
         }
       },
@@ -3650,7 +3670,7 @@
       "probe": {
         "url": "https://opendata.cern/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.96,
+        "seconds": 1.21,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3703,7 +3723,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 3,
-        "seconds": 0.7,
+        "seconds": 0.6,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -3724,7 +3744,7 @@
           "records_read": null,
           "records_declared": null,
           "requests": 3,
-          "seconds": 0.7,
+          "seconds": 0.6,
           "notes": [],
           "records_with_id": null,
           "records_total": null
@@ -3772,7 +3792,7 @@
       "probe": {
         "url": "https://iris.cnr.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 1.2,
+        "seconds": 0.83,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3825,7 +3845,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 3,
-        "seconds": 0.6,
+        "seconds": 0.7,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -3846,7 +3866,7 @@
           "records_read": null,
           "records_declared": null,
           "requests": 3,
-          "seconds": 0.6,
+          "seconds": 0.7,
           "notes": [],
           "records_with_id": null,
           "records_total": null
@@ -3894,7 +3914,7 @@
       "probe": {
         "url": "https://iris.unito.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 1.02,
+        "seconds": 0.95,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4072,7 +4092,7 @@
       "probe": {
         "url": "https://resources.earth-data.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.71,
+        "seconds": 0.74,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4116,7 +4136,7 @@
             "name": "RODARE",
             "url": "https://rodare.hzdr.de/",
             "base_url": "https://rodare.hzdr.de/oai2d",
-            "records": 1620,
+            "records": 1621,
             "records_how": "reported",
             "source": "the catalogue itself"
           }
@@ -4135,7 +4155,7 @@
               "name": "RODARE",
               "url": "https://rodare.hzdr.de/",
               "base_url": "https://rodare.hzdr.de/oai2d",
-              "records": 1620,
+              "records": 1621,
               "records_how": "reported",
               "source": "the catalogue itself",
               "id": "re3data:r3d100012757",
@@ -4148,7 +4168,7 @@
           "requests": 1,
           "seconds": 0.2,
           "notes": [],
-          "records_with_id": 1620,
+          "records_with_id": 1621,
           "records_total": null
         }
       },
@@ -4194,7 +4214,7 @@
       "probe": {
         "url": "https://rodare.hzdr.de/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.92,
+        "seconds": 0.78,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5001,13 +5021,13 @@
         "records_read": 1477977,
         "records_declared": null,
         "requests": 5,
-        "seconds": 19.8,
+        "seconds": 12.9,
         "notes": [
           "1 data provider(s) without records left out."
         ],
         "hosting": {
           "method": "repository-id",
-          "count": 32,
+          "count": 38,
           "repositories": [
             {
               "name": "PANGAEA",
@@ -5049,17 +5069,15 @@
               "source": "repositoryID of the records, homepage of its data provider"
             },
             {
-              "name": "DA|RA",
-              "url": "https://www.da-ra.de/search",
+              "name": "fairsharing:10.25504/FAIRsharing.58wjha",
+              "url": "",
               "base_url": null,
               "id": "fairsharing:10.25504/FAIRsharing.58wjha",
               "id_url": "https://doi.org/10.25504/FAIRsharing.58wjha",
               "records": 41729,
               "records_how": "declared",
-              "providers": [
-                "da|ra"
-              ],
-              "source": "repositoryID of the records, homepage of its data provider"
+              "providers": [],
+              "source": "repositoryID of the records"
             },
             {
               "name": "CESSDA",
@@ -5352,15 +5370,17 @@
               "source": "repositoryID of the records, homepage of its data provider"
             },
             {
-              "name": "re3data:r3d100013090",
-              "url": "",
+              "name": "UCL",
+              "url": "https://www.ucl.ac.uk/",
               "base_url": null,
               "id": "re3data:r3d100013090",
               "id_url": "https://www.re3data.org/repository/r3d100013090",
               "records": 1479,
               "records_how": "declared",
-              "providers": [],
-              "source": "repositoryID of the records"
+              "providers": [
+                "UCL"
+              ],
+              "source": "repositoryID of the records, homepage of its data provider"
             },
             {
               "name": "LINDAT/CLARIAH-CZ repository",
@@ -5426,18 +5446,100 @@
                 "CLARIN"
               ],
               "source": "repositoryID of the records"
+            },
+            {
+              "name": "GFZ Data Services",
+              "url": "",
+              "base_url": null,
+              "id": "re3data:r3d100012335",
+              "id_url": "https://www.re3data.org/repository/r3d100012335",
+              "records": 1190,
+              "records_how": "declared",
+              "providers": [
+                "TERENO",
+                "PIK - Potsdam Institute for Climate Impact Research",
+                "GIPP - Geophysical Instrument Pool Potsdam ",
+                "GFZ Data Services",
+                "FID GEO"
+              ],
+              "source": "repositoryID of the records"
+            },
+            {
+              "name": "ICOS Carbon Portal",
+              "url": "https://www.icos-cp.eu/",
+              "base_url": null,
+              "id": "re3data:r3d100012203",
+              "id_url": "https://www.re3data.org/repository/r3d100012203",
+              "records": 952,
+              "records_how": "declared",
+              "providers": [
+                "ICOS"
+              ],
+              "source": "repositoryID of the records, homepage of its data provider"
+            },
+            {
+              "name": "ILC-CNR for CLARIN-IT repository",
+              "url": "",
+              "base_url": null,
+              "id": "re3data:r3d100012262",
+              "id_url": "https://www.re3data.org/repository/r3d100012262",
+              "records": 951,
+              "records_how": "declared",
+              "providers": [
+                "CLARIN"
+              ],
+              "source": "repositoryID of the records"
+            },
+            {
+              "name": "Språkbanken Text",
+              "url": "",
+              "base_url": null,
+              "id": "re3data:r3d100011013",
+              "id_url": "https://www.re3data.org/repository/r3d100011013",
+              "records": 909,
+              "records_how": "declared",
+              "providers": [
+                "CLARIN"
+              ],
+              "source": "repositoryID of the records"
+            },
+            {
+              "name": "EnviDat",
+              "url": "https://www.envidat.ch",
+              "base_url": null,
+              "id": "re3data:r3d100012587",
+              "id_url": "https://www.re3data.org/repository/r3d100012587",
+              "records": 885,
+              "records_how": "declared",
+              "providers": [
+                "EnviDat"
+              ],
+              "source": "repositoryID of the records, homepage of its data provider"
+            },
+            {
+              "name": "TU Wien Research Data",
+              "url": "https://researchdata.tuwien.ac.at/",
+              "base_url": null,
+              "id": "re3data:r3d100013557",
+              "id_url": "https://www.re3data.org/repository/r3d100013557",
+              "records": 854,
+              "records_how": "declared",
+              "providers": [
+                "TU Wien"
+              ],
+              "source": "repositoryID of the records, homepage of its data provider"
             }
           ],
           "complete": false,
-          "records_read": 1023187,
+          "records_read": 1028928,
           "records_declared": 1477977,
-          "requests": 33,
-          "seconds": 121.0,
+          "requests": 39,
+          "seconds": 121.7,
           "notes": [
-            "Stopped after 32 of 67 identifiers; the list is partial.",
-            "454,790 of 1,477,977 records (31%) name no repository identifier; their hosting repositories are not counted."
+            "Stopped after 38 of 67 identifiers; the list is partial.",
+            "449,049 of 1,477,977 records (30%) name no repository identifier; their hosting repositories are not counted."
           ],
-          "records_with_id": 1023187,
+          "records_with_id": 1028928,
           "records_total": 1477977
         }
       },
@@ -5483,7 +5585,7 @@
       "probe": {
         "url": "https://b2find.eudat.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 3.7,
+        "seconds": 4.63,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5529,7 +5631,7 @@
             "name": "Zenodo",
             "url": "https://zenodo.org/",
             "base_url": "https://zenodo.org/oai2d",
-            "records": 9430294,
+            "records": 9445158,
             "records_how": "reported",
             "source": "the catalogue itself"
           }
@@ -5538,7 +5640,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 1,
-        "seconds": 1.2,
+        "seconds": 0.5,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -5548,7 +5650,7 @@
               "name": "Zenodo",
               "url": "https://zenodo.org/",
               "base_url": "https://zenodo.org/oai2d",
-              "records": 9430294,
+              "records": 9445158,
               "records_how": "reported",
               "source": "the catalogue itself",
               "id": "re3data:r3d100010468",
@@ -5559,9 +5661,9 @@
           "records_read": null,
           "records_declared": null,
           "requests": 1,
-          "seconds": 1.2,
+          "seconds": 0.5,
           "notes": [],
-          "records_with_id": 9430294,
+          "records_with_id": 9445158,
           "records_total": null
         }
       },
@@ -5607,7 +5709,7 @@
       "probe": {
         "url": "https://zenodo.org/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.49,
+        "seconds": 0.51,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5678,7 +5780,7 @@
         "records_read": 1205,
         "records_declared": 1205,
         "requests": 123,
-        "seconds": 42.4,
+        "seconds": 43.3,
         "notes": [],
         "hosting": {
           "method": "provenance",
@@ -5719,7 +5821,7 @@
           "records_read": 1205,
           "records_declared": 1205,
           "requests": 123,
-          "seconds": 42.4,
+          "seconds": 43.3,
           "notes": [],
           "records_with_id": null,
           "records_total": null
@@ -5767,7 +5869,7 @@
       "probe": {
         "url": "https://test1.nma.du.cesnet.cz/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 1.69,
+        "seconds": 1.09,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5820,7 +5922,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 48,
-        "seconds": 38.2,
+        "seconds": 31.3,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -5841,7 +5943,7 @@
           "records_read": null,
           "records_declared": null,
           "requests": 48,
-          "seconds": 38.2,
+          "seconds": 31.3,
           "notes": [],
           "records_with_id": 4702,
           "records_total": null
@@ -5889,7 +5991,7 @@
       "probe": {
         "url": "https://repod.icm.edu.pl/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.94,
+        "seconds": 1.14,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -5942,7 +6044,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 1,
-        "seconds": 0.4,
+        "seconds": 0.3,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -5963,7 +6065,7 @@
           "records_read": null,
           "records_declared": null,
           "requests": 1,
-          "seconds": 0.4,
+          "seconds": 0.3,
           "notes": [],
           "records_with_id": null,
           "records_total": null
@@ -6011,7 +6113,7 @@
       "probe": {
         "url": "https://dv.dataverse.lv/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.46,
+        "seconds": 0.38,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -7886,7 +7988,7 @@
             "name": "CERN Open Data Portal",
             "url": "https://opendata.cern/",
             "base_url": "https://opendata.cern/oai2d",
-            "records": 74647,
+            "records": 74648,
             "records_how": "reported",
             "records_from": "CERN Open Data Portal",
             "found_by": [
@@ -7894,7 +7996,7 @@
                 "catalogue": "CERN Open Data Portal",
                 "node_name": "CERN",
                 "source": "the catalogue itself",
-                "records": 74647,
+                "records": 74648,
                 "records_how": "reported"
               }
             ]
@@ -7913,7 +8015,7 @@
             "name": "Zenodo",
             "url": "https://zenodo.org/",
             "base_url": "https://zenodo.org/oai2d",
-            "records": 9430294,
+            "records": 9445158,
             "records_how": "reported",
             "records_from": "EOSC Node | EU DTO Zenodo Community",
             "found_by": [
@@ -7921,7 +8023,7 @@
                 "catalogue": "EOSC Node | EU DTO Zenodo Community",
                 "node_name": "EOSC DTO (D4Science)",
                 "source": "the catalogue itself",
-                "records": 9430294,
+                "records": 9445158,
                 "records_how": "reported"
               }
             ]
@@ -7994,7 +8096,7 @@
             "name": "RODARE",
             "url": "https://rodare.hzdr.de/",
             "base_url": "https://rodare.hzdr.de/oai2d",
-            "records": 1620,
+            "records": 1621,
             "records_how": "reported",
             "records_from": "RODARE (Rossendorf Data Repository)",
             "found_by": [
@@ -8002,7 +8104,7 @@
                 "catalogue": "RODARE (Rossendorf Data Repository)",
                 "node_name": "PaNOSC",
                 "source": "the catalogue itself",
-                "records": 1620,
+                "records": 1621,
                 "records_how": "reported"
               }
             ]
@@ -8020,7 +8122,7 @@
           "name": "Zenodo",
           "url": "https://zenodo.org/",
           "base_url": "https://zenodo.org/oai2d",
-          "records": 9430294,
+          "records": 9445158,
           "records_how": "reported",
           "records_from": "EOSC Node | EU DTO Zenodo Community",
           "found_by": [
@@ -8028,7 +8130,7 @@
               "catalogue": "EOSC Node | EU DTO Zenodo Community",
               "node_name": "EOSC DTO (D4Science)",
               "source": "the catalogue itself",
-              "records": 9430294,
+              "records": 9445158,
               "records_how": "reported"
             },
             {
@@ -8163,7 +8265,7 @@
           "name": "CERN Open Data Portal",
           "url": "https://opendata.cern/",
           "base_url": "https://opendata.cern/oai2d",
-          "records": 74647,
+          "records": 74648,
           "records_how": "reported",
           "records_from": "CERN Open Data Portal",
           "found_by": [
@@ -8171,7 +8273,7 @@
               "catalogue": "CERN Open Data Portal",
               "node_name": "CERN",
               "source": "the catalogue itself",
-              "records": 74647,
+              "records": 74648,
               "records_how": "reported"
             }
           ]
@@ -8605,7 +8707,7 @@
           "name": "RODARE",
           "url": "https://rodare.hzdr.de/",
           "base_url": "https://rodare.hzdr.de/oai2d",
-          "records": 1620,
+          "records": 1621,
           "records_how": "reported",
           "records_from": "RODARE (Rossendorf Data Repository)",
           "found_by": [
@@ -8613,7 +8715,7 @@
               "catalogue": "RODARE (Rossendorf Data Repository)",
               "node_name": "PaNOSC",
               "source": "the catalogue itself",
-              "records": 1620,
+              "records": 1621,
               "records_how": "reported"
             },
             {
@@ -9878,7 +9980,7 @@
         "catalogues": [
           "B2FIND"
         ],
-        "count": 32,
+        "count": 38,
         "repositories": [
           {
             "name": "PANGAEA",
@@ -9944,8 +10046,8 @@
             "id_url": "https://www.re3data.org/repository/r3d100011365"
           },
           {
-            "name": "DA|RA",
-            "url": "https://www.da-ra.de/search",
+            "name": "fairsharing:10.25504/FAIRsharing.58wjha",
+            "url": "",
             "id": "fairsharing:10.25504/FAIRsharing.58wjha",
             "records": 41729,
             "records_how": "declared",
@@ -9954,12 +10056,10 @@
               {
                 "catalogue": "B2FIND",
                 "node_name": "EUDAT",
-                "source": "repositoryID of the records, homepage of its data provider",
+                "source": "repositoryID of the records",
                 "records": 41729,
                 "records_how": "declared",
-                "providers": [
-                  "da|ra"
-                ]
+                "providers": []
               }
             ],
             "id_url": "https://doi.org/10.25504/FAIRsharing.58wjha"
@@ -10431,8 +10531,8 @@
             "id_url": "https://www.re3data.org/repository/r3d100012757"
           },
           {
-            "name": "re3data:r3d100013090",
-            "url": "",
+            "name": "UCL",
+            "url": "https://www.ucl.ac.uk/",
             "id": "re3data:r3d100013090",
             "records": 1479,
             "records_how": "declared",
@@ -10441,10 +10541,12 @@
               {
                 "catalogue": "B2FIND",
                 "node_name": "EUDAT",
-                "source": "repositoryID of the records",
+                "source": "repositoryID of the records, homepage of its data provider",
                 "records": 1479,
                 "records_how": "declared",
-                "providers": []
+                "providers": [
+                  "UCL"
+                ]
               }
             ],
             "id_url": "https://www.re3data.org/repository/r3d100013090"
@@ -10553,6 +10655,136 @@
               }
             ],
             "id_url": "https://www.re3data.org/repository/r3d100011922"
+          },
+          {
+            "name": "GFZ Data Services",
+            "url": "",
+            "id": "re3data:r3d100012335",
+            "records": 1190,
+            "records_how": "declared",
+            "records_from": "B2FIND",
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "repositoryID of the records",
+                "records": 1190,
+                "records_how": "declared",
+                "providers": [
+                  "TERENO",
+                  "PIK - Potsdam Institute for Climate Impact Research",
+                  "GIPP - Geophysical Instrument Pool Potsdam ",
+                  "GFZ Data Services",
+                  "FID GEO"
+                ]
+              }
+            ],
+            "id_url": "https://www.re3data.org/repository/r3d100012335"
+          },
+          {
+            "name": "ICOS Carbon Portal",
+            "url": "https://www.icos-cp.eu/",
+            "id": "re3data:r3d100012203",
+            "records": 952,
+            "records_how": "declared",
+            "records_from": "B2FIND",
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "repositoryID of the records, homepage of its data provider",
+                "records": 952,
+                "records_how": "declared",
+                "providers": [
+                  "ICOS"
+                ]
+              }
+            ],
+            "id_url": "https://www.re3data.org/repository/r3d100012203"
+          },
+          {
+            "name": "ILC-CNR for CLARIN-IT repository",
+            "url": "",
+            "id": "re3data:r3d100012262",
+            "records": 951,
+            "records_how": "declared",
+            "records_from": "B2FIND",
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "repositoryID of the records",
+                "records": 951,
+                "records_how": "declared",
+                "providers": [
+                  "CLARIN"
+                ]
+              }
+            ],
+            "id_url": "https://www.re3data.org/repository/r3d100012262"
+          },
+          {
+            "name": "Språkbanken Text",
+            "url": "",
+            "id": "re3data:r3d100011013",
+            "records": 909,
+            "records_how": "declared",
+            "records_from": "B2FIND",
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "repositoryID of the records",
+                "records": 909,
+                "records_how": "declared",
+                "providers": [
+                  "CLARIN"
+                ]
+              }
+            ],
+            "id_url": "https://www.re3data.org/repository/r3d100011013"
+          },
+          {
+            "name": "EnviDat",
+            "url": "https://www.envidat.ch",
+            "id": "re3data:r3d100012587",
+            "records": 885,
+            "records_how": "declared",
+            "records_from": "B2FIND",
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "repositoryID of the records, homepage of its data provider",
+                "records": 885,
+                "records_how": "declared",
+                "providers": [
+                  "EnviDat"
+                ]
+              }
+            ],
+            "id_url": "https://www.re3data.org/repository/r3d100012587"
+          },
+          {
+            "name": "TU Wien Research Data",
+            "url": "https://researchdata.tuwien.ac.at/",
+            "id": "re3data:r3d100013557",
+            "records": 854,
+            "records_how": "declared",
+            "records_from": "B2FIND",
+            "found_by": [
+              {
+                "catalogue": "B2FIND",
+                "node_name": "EUDAT",
+                "source": "repositoryID of the records, homepage of its data provider",
+                "records": 854,
+                "records_how": "declared",
+                "providers": [
+                  "TU Wien"
+                ]
+              }
+            ],
+            "id_url": "https://www.re3data.org/repository/r3d100013557"
           }
         ]
       },
@@ -10799,7 +11031,7 @@
             "name": "CERN Open Data Portal",
             "url": "https://opendata.cern/",
             "id": "re3data:r3d100011381",
-            "records": 74647,
+            "records": 74648,
             "records_how": "reported",
             "records_from": "CERN Open Data Portal",
             "found_by": [
@@ -10807,7 +11039,7 @@
                 "catalogue": "CERN Open Data Portal",
                 "node_name": "CERN",
                 "source": "the catalogue itself",
-                "records": 74647,
+                "records": 74648,
                 "records_how": "reported",
                 "providers": []
               }
@@ -10828,7 +11060,7 @@
             "name": "Zenodo",
             "url": "https://zenodo.org/",
             "id": "re3data:r3d100010468",
-            "records": 9430294,
+            "records": 9445158,
             "records_how": "reported",
             "records_from": "EOSC Node | EU DTO Zenodo Community",
             "found_by": [
@@ -10836,7 +11068,7 @@
                 "catalogue": "EOSC Node | EU DTO Zenodo Community",
                 "node_name": "EOSC DTO (D4Science)",
                 "source": "the catalogue itself",
-                "records": 9430294,
+                "records": 9445158,
                 "records_how": "reported",
                 "providers": []
               }
@@ -10915,7 +11147,7 @@
             "name": "RODARE",
             "url": "https://rodare.hzdr.de/",
             "id": "re3data:r3d100012757",
-            "records": 1620,
+            "records": 1621,
             "records_how": "reported",
             "records_from": "RODARE (Rossendorf Data Repository)",
             "found_by": [
@@ -10923,7 +11155,7 @@
                 "catalogue": "RODARE (Rossendorf Data Repository)",
                 "node_name": "PaNOSC",
                 "source": "the catalogue itself",
-                "records": 1620,
+                "records": 1621,
                 "records_how": "reported",
                 "providers": []
               }
@@ -10936,15 +11168,15 @@
     "total": {
       "nodes": 10,
       "catalogues": 11,
-      "listed": 47,
-      "count": 45,
-      "identified": 35,
+      "listed": 53,
+      "count": 51,
+      "identified": 41,
       "repositories": [
         {
           "name": "Zenodo",
           "url": "https://zenodo.org/",
           "id": "re3data:r3d100010468",
-          "records": 9430294,
+          "records": 9445158,
           "records_how": "reported",
           "records_from": "EOSC Node | EU DTO Zenodo Community",
           "found_by": [
@@ -10952,7 +11184,7 @@
               "catalogue": "EOSC Node | EU DTO Zenodo Community",
               "node_name": "EOSC DTO (D4Science)",
               "source": "the catalogue itself",
-              "records": 9430294,
+              "records": 9445158,
               "records_how": "reported",
               "providers": []
             },
@@ -11072,7 +11304,7 @@
           "name": "CERN Open Data Portal",
           "url": "https://opendata.cern/",
           "id": "re3data:r3d100011381",
-          "records": 74647,
+          "records": 74648,
           "records_how": "reported",
           "records_from": "CERN Open Data Portal",
           "found_by": [
@@ -11080,7 +11312,7 @@
               "catalogue": "CERN Open Data Portal",
               "node_name": "CERN",
               "source": "the catalogue itself",
-              "records": 74647,
+              "records": 74648,
               "records_how": "reported",
               "providers": []
             }
@@ -11088,8 +11320,8 @@
           "id_url": "https://www.re3data.org/repository/r3d100011381"
         },
         {
-          "name": "DA|RA",
-          "url": "https://www.da-ra.de/search",
+          "name": "fairsharing:10.25504/FAIRsharing.58wjha",
+          "url": "",
           "id": "fairsharing:10.25504/FAIRsharing.58wjha",
           "records": 41729,
           "records_how": "declared",
@@ -11098,12 +11330,10 @@
             {
               "catalogue": "B2FIND",
               "node_name": "EUDAT",
-              "source": "repositoryID of the records, homepage of its data provider",
+              "source": "repositoryID of the records",
               "records": 41729,
               "records_how": "declared",
-              "providers": [
-                "da|ra"
-              ]
+              "providers": []
             }
           ],
           "id_url": "https://doi.org/10.25504/FAIRsharing.58wjha"
@@ -11534,7 +11764,7 @@
           "name": "RODARE",
           "url": "https://rodare.hzdr.de/",
           "id": "re3data:r3d100012757",
-          "records": 1620,
+          "records": 1621,
           "records_how": "reported",
           "records_from": "RODARE (Rossendorf Data Repository)",
           "found_by": [
@@ -11542,7 +11772,7 @@
               "catalogue": "RODARE (Rossendorf Data Repository)",
               "node_name": "PaNOSC",
               "source": "the catalogue itself",
-              "records": 1620,
+              "records": 1621,
               "records_how": "reported",
               "providers": []
             },
@@ -11602,8 +11832,8 @@
           "id_url": "https://www.re3data.org/repository/r3d100012611"
         },
         {
-          "name": "re3data:r3d100013090",
-          "url": "",
+          "name": "UCL",
+          "url": "https://www.ucl.ac.uk/",
           "id": "re3data:r3d100013090",
           "records": 1479,
           "records_how": "declared",
@@ -11612,10 +11842,12 @@
             {
               "catalogue": "B2FIND",
               "node_name": "EUDAT",
-              "source": "repositoryID of the records",
+              "source": "repositoryID of the records, homepage of its data provider",
               "records": 1479,
               "records_how": "declared",
-              "providers": []
+              "providers": [
+                "UCL"
+              ]
             }
           ],
           "id_url": "https://www.re3data.org/repository/r3d100013090"
@@ -11726,6 +11958,31 @@
           "id_url": "https://www.re3data.org/repository/r3d100011922"
         },
         {
+          "name": "GFZ Data Services",
+          "url": "",
+          "id": "re3data:r3d100012335",
+          "records": 1190,
+          "records_how": "declared",
+          "records_from": "B2FIND",
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "repositoryID of the records",
+              "records": 1190,
+              "records_how": "declared",
+              "providers": [
+                "TERENO",
+                "PIK - Potsdam Institute for Climate Impact Research",
+                "GIPP - Geophysical Instrument Pool Potsdam ",
+                "GFZ Data Services",
+                "FID GEO"
+              ]
+            }
+          ],
+          "id_url": "https://www.re3data.org/repository/r3d100012335"
+        },
+        {
           "name": "LINDAT/CLARIAH-CZ digital library at the Institute of Formal and Applied Linguistics (ÚFAL)",
           "url": "https://lindat.mff.cuni.cz/",
           "id": null,
@@ -11743,6 +12000,111 @@
             }
           ],
           "id_url": ""
+        },
+        {
+          "name": "ICOS Carbon Portal",
+          "url": "https://www.icos-cp.eu/",
+          "id": "re3data:r3d100012203",
+          "records": 952,
+          "records_how": "declared",
+          "records_from": "B2FIND",
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "repositoryID of the records, homepage of its data provider",
+              "records": 952,
+              "records_how": "declared",
+              "providers": [
+                "ICOS"
+              ]
+            }
+          ],
+          "id_url": "https://www.re3data.org/repository/r3d100012203"
+        },
+        {
+          "name": "ILC-CNR for CLARIN-IT repository",
+          "url": "",
+          "id": "re3data:r3d100012262",
+          "records": 951,
+          "records_how": "declared",
+          "records_from": "B2FIND",
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "repositoryID of the records",
+              "records": 951,
+              "records_how": "declared",
+              "providers": [
+                "CLARIN"
+              ]
+            }
+          ],
+          "id_url": "https://www.re3data.org/repository/r3d100012262"
+        },
+        {
+          "name": "Språkbanken Text",
+          "url": "",
+          "id": "re3data:r3d100011013",
+          "records": 909,
+          "records_how": "declared",
+          "records_from": "B2FIND",
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "repositoryID of the records",
+              "records": 909,
+              "records_how": "declared",
+              "providers": [
+                "CLARIN"
+              ]
+            }
+          ],
+          "id_url": "https://www.re3data.org/repository/r3d100011013"
+        },
+        {
+          "name": "EnviDat",
+          "url": "https://www.envidat.ch",
+          "id": "re3data:r3d100012587",
+          "records": 885,
+          "records_how": "declared",
+          "records_from": "B2FIND",
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "repositoryID of the records, homepage of its data provider",
+              "records": 885,
+              "records_how": "declared",
+              "providers": [
+                "EnviDat"
+              ]
+            }
+          ],
+          "id_url": "https://www.re3data.org/repository/r3d100012587"
+        },
+        {
+          "name": "TU Wien Research Data",
+          "url": "https://researchdata.tuwien.ac.at/",
+          "id": "re3data:r3d100013557",
+          "records": 854,
+          "records_how": "declared",
+          "records_from": "B2FIND",
+          "found_by": [
+            {
+              "catalogue": "B2FIND",
+              "node_name": "EUDAT",
+              "source": "repositoryID of the records, homepage of its data provider",
+              "records": 854,
+              "records_how": "declared",
+              "providers": [
+                "TU Wien"
+              ]
+            }
+          ],
+          "id_url": "https://www.re3data.org/repository/r3d100013557"
         },
         {
           "name": "MTEP",
@@ -11879,8 +12241,8 @@
         }
       ],
       "notes": [
-        "B2FIND: Stopped after 32 of 67 identifiers; the list is partial.",
-        "B2FIND: 454,790 of 1,477,977 records (31%) name no repository identifier; their hosting repositories are not counted."
+        "B2FIND: Stopped after 38 of 67 identifiers; the list is partial.",
+        "B2FIND: 449,049 of 1,477,977 records (30%) name no repository identifier; their hosting repositories are not counted."
       ],
       "complete": false
     }
