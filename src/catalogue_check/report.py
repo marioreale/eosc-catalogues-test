@@ -5,7 +5,9 @@ Two kinds of result, kept apart:
 - configuration checks: what the test suite asserts about catalogues.yaml,
   evaluated entry by entry (no network);
 - an availability probe: one HTTP request per endpoint (GET /services for a
-  Service Catalogue, ?verb=Identify for an OAI-PMH base URL). An answer shows
+  Service Catalogue, ?verb=Identify for an OAI-PMH base URL), made once more
+  after RETRY_DELAY seconds when the first one times out, cannot connect or
+  gets an HTTP 5xx answer (the first attempt is kept under first_attempt). An answer shows
   that the endpoint is up and speaks the expected format, nothing about
   compliance or record quality;
 - a service inventory, for Service Catalogues whose probe answered: every
@@ -64,6 +66,7 @@ NODE_NAMES = {
 
 OAI_NS = "{http://www.openarchives.org/OAI/2.0/}"
 TIMEOUT = 20.0
+RETRY_DELAY = 30.0  # seconds before probing again an endpoint that did not answer
 
 
 def config_checks(c: Catalogue) -> list[dict]:
@@ -328,6 +331,25 @@ def probe(c: Catalogue, client: httpx.Client) -> dict:
             "observations": notes}
 
 
+def transient(p: dict) -> bool:
+    """A probe result that a second attempt may change: no answer, no
+    connection, or a server-side error (HTTP 5xx)."""
+    return p["outcome"] in ("timeout", "error") or (p.get("http_status") or 0) >= 500
+
+
+def probe_with_retry(c: Catalogue, client: httpx.Client, delay: float | None = None) -> dict:
+    """probe(), and once more after ``delay`` seconds if the first result is
+    transient. The second result is reported, with the first under first_attempt."""
+    first = probe(c, client)
+    if not transient(first):
+        return first
+    time.sleep(RETRY_DELAY if delay is None else delay)
+    second = probe(c, client)
+    keep = ("outcome", "summary", "http_status", "seconds")
+    second["first_attempt"] = {k: first.get(k) for k in keep}
+    return second
+
+
 def build(catalogues: list[Catalogue], do_probe: bool, tests: dict | None,
           helpdesks: dict[str, dict] | None = None) -> dict:
     rows = []
@@ -336,7 +358,7 @@ def build(catalogues: list[Catalogue], do_probe: bool, tests: dict | None,
                                    "Accept": "application/json, text/xml, */*"})
     with client:
         for c in catalogues:
-            p = probe(c, client) if do_probe else None
+            p = probe_with_retry(c, client) if do_probe else None
             inv = (inventory(c, client)
                    if p and p["outcome"] == "pass" and c.protocol == "een-services-api" else None)
             repos = (repositories(c, p.get("facts") or {}, client)
@@ -413,7 +435,9 @@ def _probe_cell(p: dict | None) -> str:
     else:
         verdict = "Down"
     status = f"HTTP {p['http_status']} · " if p.get("http_status") else ""
-    return f"{verdict} ({status}{p['seconds']} s)"
+    first = p.get("first_attempt")
+    again = f"; 2nd attempt, the 1st: {first['summary']}" if first else ""
+    return f"{verdict} ({status}{p['seconds']} s{again})"
 
 
 def _services_cell(inv: dict | None) -> str:

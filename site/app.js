@@ -38,6 +38,10 @@
     return { cls: 'v-fail', text: 'Down' };
   }
 
+  // A probe made twice (the first attempt did not answer, or got HTTP 5xx).
+  const again = (p) => (p.first_attempt
+    ? ` <span class="t">· 2nd attempt, the 1st: ${esc(p.first_attempt.summary)}</span>` : '');
+
   function card(row) {
     const v = verdict(row);
     const p = row.probe;
@@ -49,7 +53,7 @@
     if (p) {
       const facts = Object.entries(p.facts || {}).filter(([k]) => k !== 'baseURL')
         .map(([k, val]) => `<span class="fact">${esc(k)} <b>${esc(val)}</b></span>`).join('');
-      probe = `<div><span class="probe-line">${esc(p.summary)}</span> <span class="t">· ${p.http_status ? 'HTTP ' + p.http_status + ' · ' : ''}${p.seconds}s</span>
+      probe = `<div><span class="probe-line">${esc(p.summary)}</span> <span class="t">· ${p.http_status ? 'HTTP ' + p.http_status + ' · ' : ''}${p.seconds}s</span>${again(p)}
         ${facts ? `<div class="facts">${facts}</div>` : ''}</div>`;
     }
 
@@ -511,12 +515,12 @@
       const list = [...probed].sort((a, b) => order(a) - order(b));
       return {
         title: `${up}/${probed.length} endpoints answered the probe`,
-        sub: 'One request per endpoint in this run. Endpoints that did not answer are listed first.',
+        sub: 'One request per endpoint in this run, once more after 30 s if the first did not answer or got HTTP 5xx. Endpoints that did not answer are listed first.',
         body: `<table class="kd-table"><thead><tr><th>#</th><th>Endpoint queried</th><th>Node</th><th>Probe</th></tr></thead><tbody>${
           list.map((r, i) => {
             const p = r.probe;
             const v = verdict(r);
-            return `<tr><td class="kd-i">${i + 1}</td><td>${typeTag(r)} <b>${esc(r.name)}</b><div class="kd-url">${plain(p.url)}</div></td><td>${esc(r.node_name)}</td><td><span class="verdict ${v.cls}">${esc(v.text)}</span><div class="kd-sub">${esc(p.summary)}${p.http_status ? ' · HTTP ' + p.http_status : ''} · ${p.seconds}s</div></td></tr>`;
+            return `<tr><td class="kd-i">${i + 1}</td><td>${typeTag(r)} <b>${esc(r.name)}</b><div class="kd-url">${plain(p.url)}</div></td><td>${esc(r.node_name)}</td><td><span class="verdict ${v.cls}">${esc(v.text)}</span><div class="kd-sub">${esc(p.summary)}${p.http_status ? ' · HTTP ' + p.http_status : ''} · ${p.seconds}s${again(p)}</div></td></tr>`;
           }).join('')
         }</tbody></table>`,
       };

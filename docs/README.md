@@ -27,7 +27,7 @@ Three layers act on it:
 |---|---|---|---|
 | Validation | `src/catalogue_check/config.py` | no | Rejects a malformed file before anything else runs. |
 | Test suite | `tests/` (pytest) | no | 43 tests: the committed file, the validation rules, the service inventory, the data providers and the hosting repositories. |
-| Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded. |
+| Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded; made once more after 30 s if it timed out, could not connect or got HTTP 5xx. |
 | Service inventory | `src/catalogue_check/report.py` | yes | Every service of each Service Catalogue that answered, read page by page. |
 
 The probe and the test results are written to `site/results.json`. They can

@@ -118,7 +118,7 @@
         </div>
         <div class="scope-item">
           <span class="tag tag-probe">Availability probe</span>
-          <p>One request per endpoint during the run: <code>GET</code> the services endpoint (must answer 200 with JSON) or <code>?verb=Identify</code> on the OAI-PMH base URL (must answer 200 with an Identify response).</p>
+          <p>One request per endpoint during the run: <code>GET</code> the services endpoint (must answer 200 with JSON) or <code>?verb=Identify</code> on the OAI-PMH base URL (must answer 200 with an Identify response). An endpoint that times out, cannot be reached or answers HTTP 5xx is probed once more 30 s later, and the second answer is reported.</p>
         </div>
         <div class="scope-item">
           <span class="tag tag-svc">Services</span>
