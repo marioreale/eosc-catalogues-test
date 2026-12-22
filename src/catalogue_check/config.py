@@ -107,6 +107,12 @@ def load(path: Path) -> list[Catalogue]:
                 raise ConfigError(f"{where}: repositories id must be a registry identifier "
                                   "(re3data:r3d..., fairsharing:..., opendoar:... or an https "
                                   "URL) of a self catalogue")
+            part = repos.get("set")
+            if part is not None and (method != "self" or not isinstance(part, dict) or not all(
+                    part.get(k) for k in ("id", "name", "url")) or not str(part["url"]).startswith(
+                    "https://")):
+                raise ConfigError(f"{where}: repositories set must give the id, name and https "
+                                  "url of one OAI-PMH set of a self catalogue")
             if repos.get("label") and not str(repos["label"]).startswith("{"):
                 raise ConfigError(f"{where}: repositories label must be {{namespace}}local")
         out.append(

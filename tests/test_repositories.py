@@ -109,6 +109,24 @@ def test_without_a_reported_total_the_identifiers_are_counted_in_another_format(
     assert calls[2]["metadataPrefix"] == "oai_openaire" and r["notes"] == []
 
 
+def test_only_the_set_of_the_node_is_counted_in_a_shared_repository():
+    part = {"id": "user-x", "name": "X community", "url": "https://agg.example/communities/x"}
+    c = _rp({"method": "self", "id": "re3data:r3d1", "set": part})
+    client, calls = _lister([["", ""], [""]], size=3, formats=("oai_openaire",))
+    r = repositories(c, {"repositoryName": "Agg"}, client)
+    (x,), (h,) = r["repositories"], r["hosting"]["repositories"]
+    assert (x["name"], x["url"], x["records"]) == (part["name"], part["url"], 3)
+    assert (h["name"], h["url"], h["id"], h["records"]) == (
+        "Agg", "https://agg.example/", "re3data:r3d1", 3)
+    assert [q.get("set") for q in calls] == ["user-x", None, "user-x"]  # also in the other format
+
+    def empty(request):
+        return httpx.Response(200, text='<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">'
+                                        '<error code="noRecordsMatch"/></OAI-PMH>')
+    r = repositories(c, {}, httpx.Client(transport=httpx.MockTransport(empty)))
+    assert r["repositories"][0]["records"] is None and "set user-x" in r["notes"][0]
+
+
 def test_provenance_groups_records_by_their_innermost_origin():
     a, b = "https://a.example/oai", "https://b.example/api"
     pages = [[_record(1, [OAI_ENDPOINT, a]), _record(2, [a]), _record(3, [])],
@@ -268,6 +286,7 @@ def test_a_self_catalogue_is_its_own_hosting_repository_with_its_identifier():
     ("{method: provenance, prefix: dcat, urls: {A: http://a.example/}}", "https URLs"),
     ("{method: self, id: r3d100012757}", "a registry identifier"),
     ("{method: provenance, prefix: dcat, id: re3data:r3d1}", "of a self catalogue"),
+    ("{method: self, set: {id: user-x, name: X}}", "one OAI-PMH set"),
 ])
 def test_bad_repositories_settings_are_rejected(tmp_path, repos, message):
     f = tmp_path / "c.yaml"

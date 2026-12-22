@@ -1,5 +1,5 @@
 {
-  "source": "docs/README.md, section \"The 49 tests\"",
+  "source": "docs/README.md, section \"The 51 tests\"",
   "note": "Tests 8 to 11 are cases of one parametrized test; each writes a small invalid file to a temporary directory and expects a ConfigError with the given message. Tests 34 to 39 are cases of another parametrized test, on the repositories field.",
   "tests": {
     "test_the_first_catalogues_are_configured": {
@@ -162,7 +162,7 @@
       "n": 27,
       "file": "test_repositories.py",
       "asserts": "A catalogue that is one repository is asked ListIdentifiers with oai_dc; the completeListSize of its first resumptionToken is its number of records, marked reported, in 1 request.",
-      "why": "CERN Open Data, the two IRIS catalogues, RODARE, Zenodo, MOST Wiedzy and ROHub report their total."
+      "why": "CERN Open Data, the two IRIS catalogues, RODARE, Zenodo (one community), MOST Wiedzy and ROHub report their total."
     },
     "test_without_a_reported_total_the_identifiers_are_counted_in_another_format": {
       "n": 28,
@@ -240,7 +240,7 @@
       "n": 40,
       "file": "test_repositories.py",
       "asserts": "Data providers found by several catalogues are merged on their homepage (scheme, www. and trailing slash aside), with the largest record count kept, not their sum, and the catalogue that gave it, and each catalogue kept; the totals count contributing nodes, catalogues, data providers found and unique data providers; a catalogue without data providers is left out.",
-      "why": "The table \"Research products: unique data providers\" never counts Zenodo twice (EOSC DTO, and the harvest of the Czech directory)."
+      "why": "The table \"Research products: unique data providers\" never counts a data provider twice, such as RODARE (PaNOSC and B2FIND)."
     },
     "test_the_hosting_summary_merges_by_registry_identifier_or_homepage": {
       "n": 41,
@@ -295,6 +295,18 @@
       "file": "test_repositories.py",
       "asserts": "The names read from an aggregator are written to the file and read back unchanged, with the time of the run in Rome time; without the file, no name is known.",
       "why": "The file is written by catalogue-check hosting and read by every run."
+    },
+    "test_only_the_set_of_the_node_is_counted_in_a_shared_repository": {
+      "n": 50,
+      "file": "test_repositories.py",
+      "asserts": "When a self catalogue has a set, only that OAI-PMH set is asked for and counted, in every metadata format tried; the data provider has the set's name and homepage, while the hosting repository stays the whole repository; a set without records gives a note, not a count of 0.",
+      "why": "The European DTO Node's records are one community of Zenodo; counting all of Zenodo gave the Node about 9.5 million records that are not its own."
+    },
+    "test_bad_repositories_settings_are_rejected[one OAI-PMH set]": {
+      "n": 51,
+      "file": "test_repositories.py",
+      "asserts": "A repositories set without its id, name and https URL is rejected.",
+      "why": "A set without a name or homepage would be shown as the whole repository."
     }
   }
 }

@@ -32,7 +32,10 @@
 #             data providers. Optional id, for method self: the registry
 #             identifier of the repository (re3data:r3d..., fairsharing:...,
 #             opendoar:... or an https URL), so that it is matched with the
-#             same hosting repository named by another catalogue. See
+#             same hosting repository named by another catalogue. Optional
+#             set (id, name, url), for method self: the one OAI-PMH set of
+#             the endpoint that holds the node's records; only it is counted,
+#             and it is the data provider. See
 #             docs/README.md, "Repositories".
 #
 # Source: production_env_node_services.xlsx (shared in October 2026, a
@@ -285,10 +288,18 @@ catalogues:
     protocol: oai-pmh
     endpoint: https://zenodo.org/oai2d
     source: production
-    repositories: {method: self, id: "re3data:r3d100010468"}
+    repositories:
+      method: self
+      id: "re3data:r3d100010468"
+      set:
+        id: user-bluecloud
+        name: EOSC Node European Digital Twin Ocean (Zenodo community)
+        url: https://zenodo.org/communities/bluecloud
     note: >-
-      This is all of Zenodo; the node's records are one community, so a harvest
-      needs that community's OAI set, still to be identified.
+      The endpoint is all of Zenodo; the node's records are one community,
+      "EOSC Node European Digital Twin Ocean" (formerly Blue-Cloud), identified
+      by its title on Zenodo on 22 December 2026. Only its OAI set,
+      user-bluecloud, is counted; a harvest needs that set too.
 
   - id: eosc-cz-nmd-oai
     node: eosc-cz

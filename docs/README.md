@@ -8,7 +8,7 @@ runs it and what each test asserts.
 - [The three layers of checks](#the-three-layers-of-checks)
 - [Workflows](#workflows)
 - [Repositories](#5-repositories)
-- [The 49 tests](#the-49-tests)
+- [The 51 tests](#the-51-tests)
 - [What the results page shows](#what-the-results-page-shows)
 - [What is not tested](#what-is-not-tested)
 - [Running it locally](#running-it-locally)
@@ -26,7 +26,7 @@ Three layers act on it:
 | Layer | Where | Network | What it does |
 |---|---|---|---|
 | Validation | `src/catalogue_check/config.py` | no | Rejects a malformed file before anything else runs. |
-| Test suite | `tests/` (pytest) | no | 49 tests: the committed file, the validation rules, the service inventory, the data providers and the hosting repositories. |
+| Test suite | `tests/` (pytest) | no | 51 tests: the committed file, the validation rules, the service inventory, the data providers and the hosting repositories. |
 | Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded; made once more after 30 s if it timed out, could not connect or got HTTP 5xx. |
 | Service inventory | `src/catalogue_check/report.py` | yes | Every service of each Service Catalogue that answered, read page by page. |
 
@@ -112,7 +112,7 @@ flowchart TD
 
 ### 2. Test suite
 
-pytest runs 49 tests in six files; they are described [below](#the-49-tests).
+pytest runs 51 tests in six files; they are described [below](#the-51-tests).
 None of them uses the network.
 
 - `tests/test_config.py` checks the committed `catalogues.yaml` and proves that
@@ -305,6 +305,16 @@ How the records of a `self` catalogue are counted:
    about 10–25 s for its first page), or at an HTTP, XML or OAI-PMH error,
    with a note; the records are then not counted (`–`).
 
+When the node's records are only one OAI-PMH set of a larger repository, the
+optional `set` (`id`, `name`, `url`) restricts the count to it: every request
+carries `set=<id>`, and the data provider has the name and homepage of the set.
+The hosting repository is still the whole repository, with the records of the
+set. A set that answers `noRecordsMatch` is not counted, with a note. One
+catalogue uses it, the European DTO's, whose records are the Zenodo community
+[EOSC Node European Digital Twin Ocean](https://zenodo.org/communities/bluecloud)
+(`user-bluecloud`, 353 records on 22 December 2026, every version counted).
+Until that day all of Zenodo was counted, about 9.5 million records.
+
 **Method `provenance`** (`prefix`, optional `label` and `urls`). Every record is
 read and assigned to exactly one source; the number of repositories is the
 number of distinct sources.
@@ -369,8 +379,9 @@ Why these settings:
 - Data Terra's provenance alone gives only two origins and puts NFDI4Earth
   and the Service Database together with the node's own records; the
   `earthdata:source` label of its `dcat` records names all four sources.
-- Zenodo is one repository: the endpoint is all of Zenodo (the node's
-  community set is not known) and its records carry no provenance.
+- Zenodo (EOSC DTO): the endpoint is all of Zenodo, whose records carry no
+  provenance; since 22 December 2026 only the node's community is counted,
+  with `set: user-bluecloud`.
 - B2FIND's 102 OAI-PMH sets were not used: six are umbrella sets, and
   reading a page of each set is heavy (1.6–2.5 MB and about 10 s per set).
   The organization list gives the same providers in 5 requests.
@@ -381,7 +392,7 @@ published results give the counts of each run):
 
 | Catalogue | Records | How |
 |---|---|---|
-| Zenodo (EOSC DTO) | 9,371,765 | reported; all of Zenodo, not only the node's community |
+| Zenodo (EOSC DTO) | 9,371,765 | reported; all of Zenodo. Since 22 December 2026 only the node's community is counted (353) |
 | CNR IRIS | 463,006 | reported (`oai_openaire`) |
 | IRIS AperTO (Università di Torino) | 291,474 | reported (`oai_openaire`) |
 | CERN Open Data Portal | 74,646 | reported |
@@ -405,9 +416,10 @@ catalogues, so that a data provider found by two catalogues is counted once.
   how and with its own record count, and keeps the **largest** record count
   of them (`records_from` names the catalogue that gave it). The counts are not
   added up: catalogues that find the same repository see the same records,
-  and adding would count them twice. Zenodo keeps the 9,371,765 records Zenodo
-  reports, not the 10 the Czech directory harvests; RODARE keeps the 1,611 it
-  reports, not the 1,523 B2FIND holds.
+  and adding would count them twice. RODARE keeps the 1,611 records it
+  reports, not the 1,523 B2FIND holds. The European DTO's Zenodo community and
+  the Zenodo records the Czech directory harvests have different homepages, so
+  they are two data providers.
 - **Unique data providers** of a node: the merged list of its catalogues.
   **All nodes**: the merged list of every catalogue. **Contributing nodes**:
   the nodes with at least one catalogue whose repositories were listed in this
@@ -579,7 +591,7 @@ sequenceDiagram
     end
 ```
 
-## The 49 tests
+## The 51 tests
 
 ### `tests/test_config.py`: the committed file and the validation rules
 
@@ -649,7 +661,7 @@ used.
 | 37 | `test_bad_repositories_settings_are_rejected[…https URLs]` | A `urls` entry that is not an `https://` URL is rejected. | Homepages set by hand are HTTPS too. |
 | 38 | `test_bad_repositories_settings_are_rejected[…a registry identifier]` | A repositories `id` that is not a registry identifier (`re3data:r3d...`, `fairsharing:...`, `opendoar:...` or an https URL) is rejected. | Hosting repositories are matched by identifier; a bare r3d number would never match. |
 | 39 | `test_bad_repositories_settings_are_rejected[…of a self catalogue]` | A repositories `id` on a catalogue whose method is not `self` is rejected. | An aggregator holds many repositories; their identifiers come from its records. |
-| 40 | `test_the_summary_counts_unique_repositories_and_contributing_nodes` | Data providers found by several catalogues are merged on their homepage (scheme, `www.` and trailing slash aside), with the largest record count kept, not their sum, and the catalogue that gave it, and each catalogue kept; the totals count contributing nodes, catalogues, data providers found and unique data providers; a catalogue without repositories is left out. | The table "Research products: unique data providers" never counts Zenodo twice (EOSC DTO, and the harvest of the Czech directory). |
+| 40 | `test_the_summary_counts_unique_repositories_and_contributing_nodes` | Data providers found by several catalogues are merged on their homepage (scheme, `www.` and trailing slash aside), with the largest record count kept, not their sum, and the catalogue that gave it, and each catalogue kept; the totals count contributing nodes, catalogues, data providers found and unique data providers; a catalogue without repositories is left out. | The table "Research products: unique data providers" never counts a data provider twice, such as RODARE (PaNOSC and B2FIND). |
 | 41 | `test_the_hosting_summary_merges_by_registry_identifier_or_homepage` | Hosting repositories are merged across catalogues when they share a registry identifier (case aside) or a homepage, one shared key being enough; the largest record count is kept and every catalogue that found them is listed; the totals count nodes, catalogues, repositories found, unique ones and those with an identifier. | Zenodo is named by EOSC DTO, by the Czech directory and possibly by B2FIND under different homepages or identifiers; it is one hosting repository. |
 | 42 | `test_rome_time_uses_cet_in_winter_and_cest_in_summer` | A UTC timestamp is shown in Rome time: 17 December 2026, 17:27 CET for 16:27 UTC, 20 October 2026, 22:13 CEST for 20:13 UTC; summer time starts and ends at 01:00 UTC on the last Sunday of March and of October. | Every date and time on the results page and in the reports is shown in Rome time, while results.json keeps UTC. |
 | 43 | `test_rome_date_moves_past_midnight_and_keeps_bad_values` | The Rome date of 22:53 UTC on 7 October 2026 is 8 October; a value that is not a timestamp is shown unchanged, an empty one as nothing. | A run late in the evening (UTC) belongs to the next day in Rome; a malformed timestamp must not stop a report. |
@@ -659,6 +671,8 @@ used.
 | 47 | `test_the_markdown_cell_names_the_first_attempt` | The Markdown results say that the answer came on the 2nd attempt and what the first one gave. | A reader sees that the endpoint was slow. |
 | 48 | `test_known_hosting_names_are_not_asked_again_and_slow_lookups_lose_no_repository` | A hosting repository whose name is in `hosting-repositories.yaml` is not looked up again; with no time left for lookups, every repository is still counted with its records, shown by its identifier, and the note on records without an identifier counts only those. | B2FIND can be slow: the count must not depend on its speed. |
 | 49 | `test_the_hosting_names_file_is_written_and_read_back` | The names read from an aggregator are written to the file and read back unchanged, with the time of the run in Rome time; without the file, no name is known. | The file is written by `catalogue-check hosting` and read by every run. |
+| 50 | `test_only_the_set_of_the_node_is_counted_in_a_shared_repository` | When a self catalogue has a set, only that OAI-PMH set is asked for and counted, in every metadata format tried; the data provider has the set's name and homepage, while the hosting repository stays the whole repository; a set without records gives a note, not a count of 0. | The European DTO Node's records are one community of Zenodo; counting all of Zenodo gave the Node about 9.5 million records that are not its own. |
+| 51 | `test_bad_repositories_settings_are_rejected[…one OAI-PMH set]` | A repositories set without its id, name and https URL is rejected. | A set without a name or homepage would be shown as the whole repository. |
 
 On the [results page](https://marioreale.github.io/eosc-catalogues-test/),
 selecting a test in the Test suite list opens these descriptions. They are kept
@@ -764,7 +778,7 @@ format at the time of the run.
 ```sh
 uv sync --locked
 uv run ruff check src tests
-uv run pytest -q                                   # the 49 tests, offline
+uv run pytest -q                                   # the 51 tests, offline
 uv run catalogue-check catalogues                  # list and validate catalogues.yaml
 uv run catalogue-check report --no-probe           # results.json without network
 uv run pytest -q --junitxml=junit.xml

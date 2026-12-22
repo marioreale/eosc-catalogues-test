@@ -148,6 +148,11 @@
     provenance: 'grouped by the records\' OAI-PMH provenance',
     'ckan-organizations': 'the aggregator\'s data providers (CKAN organizations)',
   };
+  // A self catalogue counted on one OAI-PMH set only (a Zenodo community) says which.
+  const repoMethod = (r) => {
+    const from = (r.method === 'self' && r.repositories?.[0]?.source) || '';
+    return from.startsWith('OAI-PMH set') ? `only the ${from}` : REPO_METHOD[r.method] || r.method;
+  };
   // Where the number of records of a repository comes from.
   const RECORDS_HOW = {
     reported: 'reported by the catalogue',
@@ -167,7 +172,7 @@
     return `<div class="svc-sum">
         <span class="probe-line"><b class="svc-n">${r.count}</b> ${what}${partial}</span>
         ${r.count ? `<button type="button" class="svc-open repo-open" data-repo="${esc(row.id)}" aria-haspopup="dialog" title="List the data providers of this catalogue">List all ›</button>` : ''}
-        <div class="t">${esc(REPO_METHOD[r.method] || r.method)} · ${read}${r.notes.length ? ` · ${plural(r.notes.length, 'note')}` : ''}</div>
+        <div class="t">${esc(repoMethod(r))} · ${read}${r.notes.length ? ` · ${plural(r.notes.length, 'note')}` : ''}</div>
       </div>`;
   }
 
@@ -234,7 +239,7 @@
   }
   function openRepos(row, opener) {
     const r = row.repositories;
-    let meta = `How found: ${REPO_METHOD[r.method] || r.method}. `;
+    let meta = `How found: ${repoMethod(r)}. `;
     if (r.method === 'self') meta += `Named by the catalogue's Identify answer (repositoryName). Records: the total its ListIdentifiers answer reports (completeListSize), else the identifiers listed page by page, deleted ones left out; ${plural(r.requests, 'request')} (${r.seconds}s).`;
     else meta += `${r.records_read != null ? `${r.records_read.toLocaleString('en')} records read` : ''}${r.records_declared != null ? ` of ${r.records_declared.toLocaleString('en')} declared` : ''} in ${plural(r.requests, 'request')} (${r.seconds}s)${r.complete ? '' : ', partial'}. Sorted by number of records.`;
     fillRepoDialog({

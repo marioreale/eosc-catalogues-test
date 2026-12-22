@@ -11,6 +11,11 @@ found is set per catalogue in catalogues.yaml (`repositories.method`):
   resumptionToken when the catalogue reports it ("reported"), else the
   headers of every page, deleted ones left out ("counted"), within
   MAX_COUNT_PAGES pages and MAX_COUNT_SECONDS seconds.
+  Optional `set`: {id, name, url}, when the node's records are one OAI-PMH set
+  of a larger repository (a Zenodo community). Only that set is counted, and the
+  data provider has its name and homepage; the hosting repository is still the
+  whole repository. A set without records is reported in a note, not counted
+  as 0.
 - provenance: the records name their source in the standard OAI-PMH
   provenance container (<about><provenance><originDescription><baseURL>).
   Every record is read with ListRecords and the given metadataPrefix; each
@@ -100,6 +105,7 @@ def site_of(url: str) -> str:
 
 
 def _self(c: Catalogue, facts: dict) -> dict:
+    """The repository behind a catalogue: all of it, whatever set is counted."""
     return {
         "name": facts.get("repositoryName") or c.name,
         "url": c.website or site_of(c.display_endpoint or c.endpoint),
@@ -114,7 +120,9 @@ def _count(c: Catalogue, client: httpx.Client) -> tuple[int | None, str | None, 
     """(records, how, requests, notes) of a self catalogue, from ListIdentifiers."""
     started = time.monotonic()
     prefix = (c.repositories or {}).get("prefix") or "oai_dc"
-    params: dict = {"verb": "ListIdentifiers", "metadataPrefix": prefix}
+    oai_set = ((c.repositories or {}).get("set") or {}).get("id")
+    only = {"set": oai_set} if oai_set else {}
+    params: dict = {"verb": "ListIdentifiers", "metadataPrefix": prefix, **only}
     requests = counted = 0
     retried = False
     while True:
@@ -131,6 +139,9 @@ def _count(c: Catalogue, client: httpx.Client) -> tuple[int | None, str | None, 
         err = root.find(f"{OAI}error")
         if err is not None:
             code = err.get("code", "")
+            if code == "noRecordsMatch" and oai_set:
+                return None, None, requests, [f"Records not counted: the OAI-PMH set {oai_set} "
+                                              "has no records or does not exist."]
             if code == "noRecordsMatch":
                 return counted, "counted", requests, []
             if not retried and "resumptionToken" not in params:
@@ -139,7 +150,7 @@ def _count(c: Catalogue, client: httpx.Client) -> tuple[int | None, str | None, 
                 requests += 1
                 if other:
                     prefix = other
-                    params = {"verb": "ListIdentifiers", "metadataPrefix": prefix}
+                    params = {"verb": "ListIdentifiers", "metadataPrefix": prefix, **only}
                     continue
             return None, None, requests, [f"Records not counted: ListIdentifiers answered "
                                           f"OAI-PMH error {code}."]
@@ -439,4 +450,9 @@ def repositories(c: Catalogue, facts: dict, client: httpx.Client,
     r = _result("self", [repo], records_read=None, requests=requests,
                 seconds=round(time.monotonic() - started, 1), notes=notes)
     r["hosting"] = _same_hosting("self", r, (c.repositories or {}).get("id"))
+    if part := (c.repositories or {}).get("set"):
+        # The records are one set of the repository: the data provider is the
+        # set, the hosting repository stays the whole repository.
+        r["repositories"] = [{**repo, "name": part["name"], "url": part["url"],
+                              "source": f"OAI-PMH set {part['id']} of the catalogue"}]
     return r

@@ -67,7 +67,7 @@ LINDAT/CLARIAH-CZ and Zenodo), from a source label of their records (Data
 Terra: 4, MTEP, NFDI4Earth, HAL and the Data Terra Service Database), or from
 their list of data providers (B2FIND: 95). A table at the end of the section,
 **Research products: unique data providers**, gives the total of unique data
-providers (one found by two catalogues, such as Zenodo, is counted once) and of
+providers (one found by two catalogues, such as RODARE, is counted once) and of
 contributing nodes, with a pop-up per node. In the run of 15 December 2026 the
 13 Research Product Catalogues had **110 unique data providers** from **10
 contributing nodes** (112 found; Zenodo and RODARE are each found by two
@@ -86,6 +86,12 @@ registry identifier; B2FIND has 67 of them for its 95 data providers. 444,955
 of B2FIND's 1,477,977 records (30%) name no identifier, so their repositories
 are not counted. See
 [Repositories](docs/README.md#5-repositories), which explains how both are found and counted.
+
+Since 22 December 2026 the European DTO Node counts only its own Zenodo
+community, [EOSC Node European Digital Twin Ocean](https://zenodo.org/communities/bluecloud)
+(353 records that day), and no longer all of Zenodo (about 9.5 million). That
+community is now a data provider of its own, separate from the Zenodo records
+the Czech directory harvests; Zenodo stays one hosting repository.
 
 > **Note: how data providers are counted.** A data provider is a distinct
 > data source behind a Research Product Catalogue. A catalogue that serves only its
@@ -136,7 +142,7 @@ endpoints (Finland's `metax.fairdata.fi`, Poland's `odis.ecudo.pl`).
 | CERN | | CERN Open Data (`opendata.cern/oai2d`) |
 | Czechia | | National Metadata Directory (shown as `nma.du.cesnet.cz/oai2d`, queried at `test1.nma.du.cesnet.cz/oai2d`) |
 | Data Terra | `services.earth-data.eu/services` | `resources.earth-data.eu/oai` |
-| DTO | `gcat.d4science.org/.../EOSC-Node-DTO/services` | Zenodo community (`zenodo.org/oai2d`, set to be identified) |
+| DTO | `gcat.d4science.org/.../EOSC-Node-DTO/services` | Zenodo community EOSC Node European Digital Twin Ocean (`zenodo.org/oai2d`, set `user-bluecloud`) |
 | EGI | `egi-eosc-catalogue.dyn.cloud.e-infra.cz/services` | |
 | EUDAT | `portal.eudat.eu/api/services` | B2FIND (`b2find.eudat.eu/oai`) |
 | Finland | `data.eosc.fi/v1/services` | |
