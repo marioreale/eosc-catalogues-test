@@ -1,0 +1,298 @@
+# The hosting repositories of the aggregators, by repository identifier.
+#
+# Written by `catalogue-check hosting`; do not edit by hand. Read from the
+# aggregator on 22 December 2026, 10:47 CET: the name its records give the repository
+# (repositoryName; null when they give none) and the data providers that hold it
+# (CKAN organizations).
+#
+# Only names are kept here. The list of identifiers and the numbers of records
+# are read from the aggregator in every run; an identifier that is not in this
+# file is looked up during the run.
+
+run: '2026-12-22T09:47:38Z'
+catalogues:
+  eudat-b2find-oai:
+    re3data:r3d100010134:
+      name: PANGAEA
+      organizations:
+      - pangaea
+    re3data:r3d100014005:
+      name: 'DANS: Data Station Archaeology'
+      organizations:
+      - ds_archaeology
+    re3data:r3d100011365:
+      name: TextGrid
+      organizations:
+      - textgrid
+    fairsharing:10.25504/FAIRsharing.58wjha:
+      name: DA|RA
+      organizations:
+      - dara
+    re3data:r3d100010202:
+      name: CESSDA
+      organizations:
+      - cessda
+    re3data:r3d100014195:
+      name: DANS Data Station Social Sciences and Humanities
+      organizations:
+      - ds_ssh
+    re3data:r3d100011394:
+      name: B2SHARE
+      organizations:
+      - lter
+      - life-respira
+      - ingrid
+      - eudat
+      - actachimicaslovenica
+    re3data:r3d100014115:
+      name: ISIS DataGateway
+      organizations:
+      - isis
+    re3data:r3d100011201:
+      name: DataverseNL
+      organizations:
+      - dataversenl
+    re3data:r3d100012330:
+      name: RADAR
+      organizations:
+      - radar
+    https://ror.org/02550n020:
+      name: European Synchrotron Radiation Facility
+      organizations:
+      - esrf
+    re3data:r3d100013053:
+      name: ZFDM repository
+      organizations:
+      - uhh
+    re3data:r3d100011345:
+      name: DARIAH-DE
+      organizations:
+      - dariah-de
+    re3data:r3d100013559:
+      name: CORA. Repositori de Dades de Recerca
+      organizations:
+      - cora
+    re3data:r3d100012673:
+      name: Data INRAE
+      organizations:
+      - inrae
+    https://ror.org/01xtjs520:
+      name: Institut Laue-Langevin
+      organizations:
+      - ill
+    re3data:r3d100013171:
+      name: DaRUS
+      organizations:
+      - darus
+    re3data:r3d100013962:
+      name: Sextant
+      organizations:
+      - sextant
+    re3data:r3d100010299:
+      name: World Data Center for Climate
+      organizations:
+      - wdcc
+    re3data:r3d100012538:
+      name: DataverseNO
+      organizations:
+      - dataverseno
+    re3data:r3d100011387:
+      name: EDMOND
+      organizations:
+      - edmond
+    re3data:r3d100014304:
+      name: DANS Data Station Life Sciences
+      organizations:
+      - ds_lifesciences
+    re3data:r3d100011867:
+      name: SEANOE
+      organizations:
+      - seanoe
+    re3data:r3d100013084:
+      name: SURF Data Repository
+      organizations:
+      - sdr
+    re3data:r3d100012611:
+      name: Materials Cloud
+      organizations:
+      - materialscloud
+    re3data:r3d100012757:
+      name: RODARE
+      organizations:
+      - rodare
+    re3data:r3d100013090:
+      name: UCL
+      organizations:
+      - ucl
+    re3data:r3d100010386:
+      name: LINDAT/CLARIAH-CZ repository
+      organizations:
+      - clarin
+    re3data:r3d100011108:
+      name: heiDATA
+      organizations:
+      - heidata
+    re3data:r3d100012910:
+      name: DEIMS
+      organizations:
+      - deims
+    re3data:r3d100013029:
+      name: TUdatalib
+      organizations:
+      - tudatalib
+    re3data:r3d100011922:
+      name: CLARIN.SI repository
+      organizations:
+      - clarin
+    re3data:r3d100012335:
+      name: GFZ Data Services
+      organizations:
+      - tereno
+      - pik
+      - gipp
+      - gfzdataservices
+      - fidgeo
+    re3data:r3d100012203:
+      name: ICOS Carbon Portal
+      organizations:
+      - icos
+    re3data:r3d100012262:
+      name: ILC-CNR for CLARIN-IT repository
+      organizations:
+      - clarin
+    re3data:r3d100011013:
+      name: Språkbanken Text
+      organizations:
+      - clarin
+    re3data:r3d100012587:
+      name: EnviDat
+      organizations:
+      - envidat
+    re3data:r3d100013557:
+      name: TU Wien Research Data
+      organizations:
+      - tuw
+    re3data:r3d100011802:
+      name: CLARIN-PL
+      organizations:
+      - clarin
+    re3data:r3d100012333:
+      name: DataDOI
+      organizations:
+      - datadoi
+    re3data:r3d100013118:
+      name: B2SHARE Server Forschungszentrum Jülich
+      organizations:
+      - toar
+      - lter
+      - helmholtz
+      - eurocordex
+      - eudat
+    re3data:r3d100013931:
+      name: Recherche Data Gouv France
+      organizations:
+      - unistra
+      - ulille
+      - inria
+      - univgustaveeiffel
+      - drga
+    re3data:r3d100010659:
+      name: Scientific Drilling Database
+      organizations:
+      - sddb
+    re3data:r3d100011678:
+      name: NIRD
+      organizations:
+      - nird
+    re3data:r3d100013582:
+      name: FMI - The Finnish Meteorological Institute
+      organizations:
+      - fmi
+    re3data:r3d100012394:
+      name: ISTA Research Explorer
+      organizations:
+      - ist
+    re3data:r3d100013504:
+      name: PSI - Paul Scherrer Institute
+      organizations:
+      - psi
+    opendoar:3680:
+      name: Helmholtz-Zentrum Berlin für Materialien und Energie
+      organizations:
+      - hzb
+    re3data:r3d100011326:
+      name: GEOFON Seismic Networks
+      organizations:
+      - geofon
+    re3data:r3d100012447:
+      name: MIDAS - National Open Access Research Data Archive
+      organizations:
+      - midas
+    re3data:r3d100013494:
+      name: DATICE
+      organizations:
+      - datice
+    re3data:r3d100011289:
+      name: ISG
+      organizations:
+      - isg
+    re3data:r3d100013111:
+      name: CRC 1211 Database
+      organizations:
+      - crc1211db
+    re3data:r3d100012020:
+      name: CLARINO Bergen Center repository
+      organizations:
+      - clarin
+    re3data:r3d100012254:
+      name: CLARIN-LT
+      organizations:
+      - clarin
+    re3data:r3d100011941:
+      name: Center of Estonian Language Resources
+      organizations:
+      - clarin
+    re3data:r3d100011116:
+      name: ICGEM
+      organizations:
+      - icgem
+    re3data:r3d100010387:
+      name: CLARIN-DK-UCPH Repository
+      organizations:
+      - clarin
+    re3data:r3d100012860:
+      name: Eurac Research CLARIN Centre
+      organizations:
+      - clarin
+    re3data:r3d100010664:
+      name: WSM - World Stress Map
+      organizations:
+      - wsm
+    re3data:r3d100013688:
+      name: DOREL - Université de Lorraine institutional data repository
+      organizations:
+      - ul
+    re3data:r3d100014142:
+      name: FID move
+      organizations:
+      - fidmove
+    re3data:r3d100010300:
+      name: IGETS - International Geodynamics and Earth Tide Service
+      organizations:
+      - igets
+    re3data:r3d100011070:
+      name: INTERMAGNET
+      organizations:
+      - intermagnet
+    re3data:r3d100013179:
+      name: CERIC
+      organizations:
+      - ceric
+    re3data:r3d100010384:
+      name: UdS Fedora Commons Repository
+      organizations:
+      - clarin
+    re3data:r3d100013046:
+      name: PORTULAN CLARIN repository
+      organizations:
+      - clarin

@@ -351,7 +351,8 @@ def probe_with_retry(c: Catalogue, client: httpx.Client, delay: float | None = N
 
 
 def build(catalogues: list[Catalogue], do_probe: bool, tests: dict | None,
-          helpdesks: dict[str, dict] | None = None) -> dict:
+          helpdesks: dict[str, dict] | None = None,
+          hosting: dict[str, dict[str, dict]] | None = None) -> dict:
     rows = []
     client = httpx.Client(timeout=TIMEOUT, follow_redirects=True,
                           headers={"User-Agent": f"eosc-catalogues-test/{__version__}",
@@ -361,7 +362,7 @@ def build(catalogues: list[Catalogue], do_probe: bool, tests: dict | None,
             p = probe_with_retry(c, client) if do_probe else None
             inv = (inventory(c, client)
                    if p and p["outcome"] == "pass" and c.protocol == "een-services-api" else None)
-            repos = (repositories(c, p.get("facts") or {}, client)
+            repos = (repositories(c, p.get("facts") or {}, client, (hosting or {}).get(c.id))
                      if p and p["outcome"] == "pass" and c.protocol == "oai-pmh" else None)
             rows.append({
                 **asdict(c),

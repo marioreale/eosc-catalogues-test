@@ -220,7 +220,9 @@ With `--no-probe`, only the configuration checks are written and no catalogue
 is contacted. A full run takes a few minutes. Its other options are `--file`
 (the configuration, default `catalogues.yaml`), `--out` (default
 `site/results.json`), `--junit` (pytest results to include), `--markdown` (the
-results also as Markdown) and `--helpdesks` (default `node-helpdesks.yaml`).
+results also as Markdown), `--helpdesks` (default `node-helpdesks.yaml`) and
+`--hosting` (default `hosting-repositories.yaml`, the names of B2FIND's hosting
+repositories, refreshed with `uv run catalogue-check hosting`).
 
 Step by step, including adding a catalogue and re-running the suite online:
 [docs/deployment-guide.md](docs/deployment-guide.md).

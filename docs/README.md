@@ -8,7 +8,7 @@ runs it and what each test asserts.
 - [The three layers of checks](#the-three-layers-of-checks)
 - [Workflows](#workflows)
 - [Repositories](#5-repositories)
-- [The 43 tests](#the-43-tests)
+- [The 49 tests](#the-49-tests)
 - [What the results page shows](#what-the-results-page-shows)
 - [What is not tested](#what-is-not-tested)
 - [Running it locally](#running-it-locally)
@@ -26,7 +26,7 @@ Three layers act on it:
 | Layer | Where | Network | What it does |
 |---|---|---|---|
 | Validation | `src/catalogue_check/config.py` | no | Rejects a malformed file before anything else runs. |
-| Test suite | `tests/` (pytest) | no | 43 tests: the committed file, the validation rules, the service inventory, the data providers and the hosting repositories. |
+| Test suite | `tests/` (pytest) | no | 49 tests: the committed file, the validation rules, the service inventory, the data providers and the hosting repositories. |
 | Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded; made once more after 30 s if it timed out, could not connect or got HTTP 5xx. |
 | Service inventory | `src/catalogue_check/report.py` | yes | Every service of each Service Catalogue that answered, read page by page. |
 
@@ -112,7 +112,7 @@ flowchart TD
 
 ### 2. Test suite
 
-pytest runs 43 tests in five files; they are described [below](#the-43-tests).
+pytest runs 49 tests in six files; they are described [below](#the-49-tests).
 None of them uses the network.
 
 - `tests/test_config.py` checks the committed `catalogues.yaml` and proves that
@@ -430,12 +430,20 @@ repositories that hold the records, named by a registry identifier.
   identifier of the repository that holds them, mostly from re3data, also
   FAIRsharing, OpenDOAR or a ROR URL. One CKAN `package_search` request with
   `rows=0` and `facet.field=["repositoryID"]`, `facet.limit=-1` gives every
-  identifier with its number of records; then one request per identifier
-  (`fq=repositoryID:"<id>"`, at most 200 identifiers or 120 s) gives its
-  `repositoryName` and the organizations (data providers) that hold it. Each
+  identifier with its number of records, so all of them are always counted.
+  The `repositoryName` of each and the organizations (data providers) that
+  hold it are kept in `hosting-repositories.yaml`; an identifier not in that
+  file is looked up during the run, with one request each
+  (`fq=repositoryID:"<id>"`) for at most 120 s. If B2FIND does not give the
+  name in that time, the repository is still counted, shown by its identifier,
+  and a note says how many. Each
   identifier is **one hosting repository**; its homepage is the one of its
   data provider only when that provider holds this identifier alone. Records
   without `repositoryID` are not counted, and a note says how many.
+  Refresh the names now and then, or when a note reports repositories shown by
+  their identifier, with `uv run catalogue-check hosting` (one request per
+  identifier, several minutes when B2FIND is slow), then commit
+  `hosting-repositories.yaml`.
 - **A catalogue that holds its own records** (`self`): it is its own hosting
   repository. Its registry identifier is set in `catalogues.yaml` with
   `repositories: {method: self, id: re3data:r3d...}`, so that it is matched
@@ -571,7 +579,7 @@ sequenceDiagram
     end
 ```
 
-## The 43 tests
+## The 49 tests
 
 ### `tests/test_config.py`: the committed file and the validation rules
 
@@ -645,6 +653,12 @@ used.
 | 41 | `test_the_hosting_summary_merges_by_registry_identifier_or_homepage` | Hosting repositories are merged across catalogues when they share a registry identifier (case aside) or a homepage, one shared key being enough; the largest record count is kept and every catalogue that found them is listed; the totals count nodes, catalogues, repositories found, unique ones and those with an identifier. | Zenodo is named by EOSC DTO, by the Czech directory and possibly by B2FIND under different homepages or identifiers; it is one hosting repository. |
 | 42 | `test_rome_time_uses_cet_in_winter_and_cest_in_summer` | A UTC timestamp is shown in Rome time: 17 December 2026, 17:27 CET for 16:27 UTC, 20 October 2026, 22:13 CEST for 20:13 UTC; summer time starts and ends at 01:00 UTC on the last Sunday of March and of October. | Every date and time on the results page and in the reports is shown in Rome time, while results.json keeps UTC. |
 | 43 | `test_rome_date_moves_past_midnight_and_keeps_bad_values` | The Rome date of 22:53 UTC on 7 October 2026 is 8 October; a value that is not a timestamp is shown unchanged, an empty one as nothing. | A run late in the evening (UTC) belongs to the next day in Rome; a malformed timestamp must not stop a report. |
+| 44 | `test_a_timeout_is_probed_again_and_the_second_answer_counts` | A first probe that times out is made once more; the second answer is the result, and the first is kept with it. | One slow answer is not an outage. |
+| 45 | `test_an_http_5xx_is_probed_again` | A server-side error (HTTP 503) is probed again; when the second attempt fails too, the result is a failure, with the first attempt kept. | Server errors are often short. |
+| 46 | `test_an_answer_is_not_probed_again` | An HTTP 200 or 404 answer is not probed a second time. | An answer that a second attempt would not change adds no request. |
+| 47 | `test_the_markdown_cell_names_the_first_attempt` | The Markdown results say that the answer came on the 2nd attempt and what the first one gave. | A reader sees that the endpoint was slow. |
+| 48 | `test_known_hosting_names_are_not_asked_again_and_slow_lookups_lose_no_repository` | A hosting repository whose name is in `hosting-repositories.yaml` is not looked up again; with no time left for lookups, every repository is still counted with its records, shown by its identifier, and the note on records without an identifier counts only those. | B2FIND can be slow: the count must not depend on its speed. |
+| 49 | `test_the_hosting_names_file_is_written_and_read_back` | The names read from an aggregator are written to the file and read back unchanged, with the time of the run in Rome time; without the file, no name is known. | The file is written by `catalogue-check hosting` and read by every run. |
 
 On the [results page](https://marioreale.github.io/eosc-catalogues-test/),
 selecting a test in the Test suite list opens these descriptions. They are kept
@@ -750,7 +764,7 @@ format at the time of the run.
 ```sh
 uv sync --locked
 uv run ruff check src tests
-uv run pytest -q                                   # the 43 tests, offline
+uv run pytest -q                                   # the 49 tests, offline
 uv run catalogue-check catalogues                  # list and validate catalogues.yaml
 uv run catalogue-check report --no-probe           # results.json without network
 uv run pytest -q --junitxml=junit.xml
@@ -759,6 +773,7 @@ python3 -m http.server -d site 8000                # then open http://localhost:
 uv run catalogue-check report --junit junit.xml --out site/results.json --markdown results/README.md
 uv run catalogue-check bundle                      # results/index.html, one self-contained file
 uv run catalogue-check helpdesks                   # refresh node-helpdesks.yaml from eosc-basic-compliance
+uv run catalogue-check hosting                     # refresh hosting-repositories.yaml from B2FIND
 ```
 
 Adding a Service or Research Product Catalogue, a new node, re-running the

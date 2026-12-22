@@ -203,6 +203,56 @@ def test_hosting_repositories_are_the_repository_ids_of_the_aggregator_records()
                           "hosting repositories are not counted."]
 
 
+def test_known_hosting_names_are_not_asked_again_and_slow_lookups_lose_no_repository(monkeypatch):
+    orgs = [{"name": "p1", "title": "Provider 1", "package_count": 10, "description": ""}]
+    asked = []
+    search = {"": (20, {"repositoryID": [("re3data:r3d1", 7), ("re3data:r3d2", 2),
+                                         ("re3data:r3d3", 1)]}),
+              'repositoryID:"re3data:r3d2"': (2, {"organization": [("p1", 2)],
+                                                  "repositoryName": [("Archive Two", 2)]})}
+    known = {"re3data:r3d1": {"name": "Repo One", "organizations": ["p1"]},
+             "re3data:gone": {"name": "No longer declared", "organizations": []}}
+    c = _rp({"method": "ckan-organizations",
+             "api": "https://agg.example/api/3/action/organization_list"})
+
+    def run():
+        client = _ckan_client(orgs, search)
+        client.event_hooks["request"].append(lambda q: asked.append(q.url.params.get("fq")))
+        return repositories(c, {}, client, known)["hosting"]
+
+    h = run()
+    assert 'repositoryID:"re3data:r3d1"' not in asked and h["requests"] == 3
+    assert [x["name"] for x in h["repositories"]] == ["Repo One", "Archive Two", "re3data:r3d3"]
+
+    # No time left for lookups: all three still counted, with all their records.
+    monkeypatch.setattr("catalogue_check.repositories.MAX_HOSTING_SECONDS", -1)
+    h = run()
+    assert (h["count"], h["complete"], h["records_with_id"], h["requests"]) == (3, True, 10, 1)
+    assert [x["name"] for x in h["repositories"]] == ["Repo One", "re3data:r3d2", "re3data:r3d3"]
+    assert h["notes"] == [
+        "2 of 3 repositories shown by their identifier only: the aggregator did not give "
+        "their name in time.",
+        "10 of 20 records (50%) name no repository identifier; their hosting repositories "
+        "are not counted."]
+
+
+def test_the_hosting_names_file_is_written_and_read_back(tmp_path):
+    from catalogue_check import hosting
+
+    search = {"": (3, {"repositoryID": [("re3data:r3d1", 3)]}),
+              'repositoryID:"re3data:r3d1"': (3, {"organization": [("p1", 3)],
+                                                  "repositoryName": [("Repo Oné", 3)]})}
+    c = _rp({"method": "ckan-organizations",
+             "api": "https://agg.example/api/3/action/organization_list"})
+    names = hosting.fetch([c, _rp()], _ckan_client([], search))
+    assert names == {"agg-oai": {"re3data:r3d1": {"name": "Repo Oné", "organizations": ["p1"]}}}
+    path = tmp_path / "hosting.yaml"
+    assert hosting.load(path) == {}
+    path.write_text(hosting.dump(names, "2026-12-22T10:00:00Z"), encoding="utf-8")
+    assert "22 December 2026, 11:00 CET" in path.read_text(encoding="utf-8")
+    assert hosting.load(path) == names
+
+
 def test_a_self_catalogue_is_its_own_hosting_repository_with_its_identifier():
     r = repositories(_rp({"method": "self", "id": "re3data:r3d100012757"},
                          website="https://agg.example/"), {"repositoryName": "Agg"}, None)

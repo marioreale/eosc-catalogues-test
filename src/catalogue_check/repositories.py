@@ -41,8 +41,11 @@ as far as the catalogue declares them:
 
 - ckan-organizations: the repositoryID of the records (a re3data, FAIRsharing,
   OpenDOAR or ROR identifier), counted with one facet query; each identifier is
-  one hosting repository, named by the repositoryName of its records. Records
-  without a repositoryID are left out, and the coverage says how many.
+  one hosting repository, named by the repositoryName of its records. The names
+  come from hosting-repositories.yaml (see hosting.py); only identifiers not in
+  it are looked up, one request each, within MAX_HOSTING_SECONDS. An identifier
+  whose name was not obtained is still counted, and shown by its identifier.
+  Records without a repositoryID are left out, and the coverage says how many.
 - self: the catalogue itself, with the registry identifier set in
   catalogues.yaml (`repositories.id`), if any.
 - provenance: the same list as the data providers; the records name no other.
@@ -72,8 +75,7 @@ MAX_COUNT_PAGES = 100    # ListIdentifiers pages read at most to count records (
 MAX_COUNT_SECONDS = 90   # time budget of that count
 COUNT_TIMEOUT = 60.0     # per request: Zenodo takes ~25 s for its first page
 LINK = re.compile(r"\]\((https?://[^\s)\"]+)")
-MAX_HOSTING_IDS = 200    # repository identifiers looked up at most (ckan-organizations)
-MAX_HOSTING_SECONDS = 120
+MAX_HOSTING_SECONDS = 120  # time budget to look up the names of new repository identifiers
 
 
 def id_url(rid: str | None) -> str:
@@ -271,7 +273,7 @@ def _provenance(c: Catalogue, facts: dict, client: httpx.Client) -> dict:
                    seconds=round(time.monotonic() - started, 1), notes=notes)
 
 
-def _ckan(c: Catalogue, client: httpx.Client) -> dict:
+def _ckan(c: Catalogue, client: httpx.Client, names: dict[str, dict]) -> dict:
     started = time.monotonic()
     api = c.repositories["api"]
     site = site_of(api)
@@ -314,50 +316,72 @@ def _ckan(c: Catalogue, client: httpx.Client) -> dict:
         m = LINK.search(o.get("description") or "")
         providers[o.get("name")] = (o.get("title") or o.get("name") or "",
                                     m.group(1) if m else "")
-    result["hosting"] = _ckan_hosting(api, providers, client)
+    result["hosting"] = _ckan_hosting(api, providers, client, names)
     return result
 
 
 def _facets(client: httpx.Client, url: str, params: dict) -> tuple[int, dict[str, list]]:
     r = client.get(url, params={"rows": 0, **params})
+    r.raise_for_status()
     res = r.json().get("result") or {}
     facets = {k: [(i.get("name"), i.get("count") or 0) for i in (v.get("items") or [])]
               for k, v in (res.get("search_facets") or {}).items()}
     return int(res.get("count") or 0), facets
 
 
-def _ckan_hosting(api: str, providers: dict[str, tuple[str, str]], client: httpx.Client) -> dict:
+def search_url(api: str) -> str:
+    """The package_search address next to a CKAN organization_list address."""
+    return api.rsplit("/", 1)[0] + "/package_search"
+
+
+def hosting_ids(client: httpx.Client, search: str) -> tuple[int, list[tuple[int, str]]]:
+    """The records of a CKAN aggregator, and each repositoryID they declare with
+    its number of records, the largest first. One request."""
+    total, f = _facets(client, search, {"facet.field": '["repositoryID"]', "facet.limit": -1})
+    return total, sorted(((n, rid) for rid, n in f.get("repositoryID", []) if rid and n),
+                         key=lambda t: (-t[0], t[1]))
+
+
+def hosting_details(client: httpx.Client, search: str, rid: str) -> dict | None:
+    """The name of a repositoryID and the organizations that hold it, or None
+    when the aggregator did not answer. One request."""
+    try:
+        _, g = _facets(client, search, {"fq": f'repositoryID:"{rid}"', "facet.limit": 5,
+                                        "facet.field": '["organization","repositoryName"]'})
+    except (httpx.HTTPError, ValueError):
+        return None
+    names = [x for x, _ in g.get("repositoryName", []) if x]
+    return {"name": names[0] if names else None,
+            "organizations": [o for o, _ in g.get("organization", []) if o]}
+
+
+def _ckan_hosting(api: str, providers: dict[str, tuple[str, str]], client: httpx.Client,
+                  names: dict[str, dict]) -> dict:
     """Hosting repositories of a CKAN aggregator, from the repositoryID of its records."""
     started = time.monotonic()
-    search = api.rsplit("/", 1)[0] + "/package_search"
+    search = search_url(api)
     notes: list[str] = []
     try:
-        total, f = _facets(client, search, {"facet.field": '["repositoryID"]', "facet.limit": -1})
+        total, ids = hosting_ids(client, search)
     except (httpx.HTTPError, ValueError) as exc:
         return {**_result("repository-id", [], complete=False, requests=1,
                           notes=[f"Repository identifiers not read ({type(exc).__name__})."]),
                 "records_with_id": None, "records_total": None}
     requests = 1
-    ids = sorted(((n, rid) for rid, n in f.get("repositoryID", []) if rid and n),
-                 key=lambda t: (-t[0], t[1]))
     found: list[dict] = []
-    complete = True
+    unnamed = 0
     for n, rid in ids:
-        if len(found) >= MAX_HOSTING_IDS or time.monotonic() - started > MAX_HOSTING_SECONDS:
-            complete = False
-            notes.append(f"Stopped after {len(found)} of {len(ids)} identifiers; the list is "
-                         "partial.")
-            break
-        orgs, names = [], []
-        try:
-            _, g = _facets(client, search, {"fq": f'repositoryID:"{rid}"', "facet.limit": 5,
-                                            "facet.field": '["organization","repositoryName"]'})
-            orgs = [o for o, _ in g.get("organization", []) if o]
-            names = [x for x, _ in g.get("repositoryName", []) if x]
-        except (httpx.HTTPError, ValueError):
-            pass
-        requests += 1
-        found.append({"id": rid, "records": n, "orgs": orgs, "name": names[0] if names else None})
+        details = names.get(rid)
+        if details is None and time.monotonic() - started <= MAX_HOSTING_SECONDS:
+            details = hosting_details(client, search, rid)
+            requests += 1
+        unnamed += details is None
+        details = details or {}
+        found.append({"id": rid, "records": n, "orgs": details.get("organizations") or [],
+                      "name": details.get("name")})
+    if unnamed:
+        notes.append(f"{unnamed} of {len(ids)} repositories shown by their identifier only: the "
+                     "aggregator did not give their name in time.")
     ids_of: dict[str, set[str]] = {}
     for x in found:
         for o in x["orgs"]:
@@ -379,7 +403,7 @@ def _ckan_hosting(api: str, providers: dict[str, tuple[str, str]], client: httpx
         share = 100 * (total - with_id) / total
         notes.append(f"{total - with_id:,} of {total:,} records ({share:.0f}%) name no "
                      "repository identifier; their hosting repositories are not counted.")
-    return {**_result("repository-id", repos, complete=complete, records_read=with_id,
+    return {**_result("repository-id", repos, records_read=with_id,
                       records_declared=total, requests=requests,
                       seconds=round(time.monotonic() - started, 1), notes=notes),
             "records_with_id": with_id, "records_total": total}
@@ -396,14 +420,16 @@ def _same_hosting(method: str, result: dict, rid: str | None) -> dict:
             "records_with_id": with_id, "records_total": None}
 
 
-def repositories(c: Catalogue, facts: dict, client: httpx.Client) -> dict:
+def repositories(c: Catalogue, facts: dict, client: httpx.Client,
+                 names: dict[str, dict] | None = None) -> dict:
+    """`names`: the known hosting repositories of this catalogue (hosting.py)."""
     method = (c.repositories or {}).get("method", "self")
     if method == "provenance":
         r = _provenance(c, facts, client)
         r["hosting"] = _same_hosting("provenance", r, None)
         return r
     if method == "ckan-organizations":
-        return _ckan(c, client)
+        return _ckan(c, client, names or {})
     started = time.monotonic()
     repo = _self(c, facts)
     if client is not None:

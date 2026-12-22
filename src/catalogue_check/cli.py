@@ -59,6 +59,8 @@ def report(
     md: Path | None = typer.Option(None, "--markdown", help="Also write the results as Markdown."),
     helpdesks: Path = typer.Option(Path("node-helpdesks.yaml"), "--helpdesks",
                                    help="Node helpdesks from the node landing pages."),
+    hosting: Path = typer.Option(Path("hosting-repositories.yaml"), "--hosting",
+                                 help="Known names of the aggregators' hosting repositories."),
 ) -> None:
     """Check, probe and inventory every catalogue, and write the results as JSON.
 
@@ -83,8 +85,9 @@ def report(
         raise typer.Exit(2) from exc
     tests = rep.junit_summary(junit) if junit and junit.exists() else None
     from catalogue_check import helpdesks as hd
+    from catalogue_check import hosting as hr
 
-    data = rep.build(entries, probe, tests, hd.load(helpdesks))
+    data = rep.build(entries, probe, tests, hd.load(helpdesks), hr.load(hosting))
     rep.write(data, out)
     if md:
         md.parent.mkdir(parents=True, exist_ok=True)
@@ -109,6 +112,29 @@ def helpdesks_cmd(
     out.write_text(hd.dump(entries, source, str(data.get("generated_at", ""))), encoding="utf-8")
     found = sum(bool(e["url"]) for e in entries)
     typer.echo(f"Wrote {out}: {found} of {len(entries)} node(s) with a helpdesk route.")
+
+
+@app.command(name="hosting")
+def hosting_cmd(
+    file: Path = typer.Option(DEFAULT_CATALOGUES, "--file", help="Catalogue configuration."),
+    out: Path = typer.Option(Path("hosting-repositories.yaml"), "--out", help="Where to write."),
+) -> None:
+    """Refresh the names of the aggregators' hosting repositories.
+
+    One request per repository identifier: several minutes when B2FIND is slow.
+    """
+    from datetime import UTC, datetime
+
+    import httpx
+
+    from catalogue_check import hosting as hr
+
+    headers = {"User-Agent": f"eosc-catalogues-test/{__version__}"}
+    with httpx.Client(timeout=60, follow_redirects=True, headers=headers) as client:
+        names = hr.fetch(load(file), client, typer.echo)
+    run = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out.write_text(hr.dump(names, run), encoding="utf-8")
+    typer.echo(f"Wrote {out}: {sum(map(len, names.values()))} hosting repositories.")
 
 
 @app.command()

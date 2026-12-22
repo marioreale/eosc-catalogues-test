@@ -1,5 +1,5 @@
 {
-  "source": "docs/README.md, section \"The 43 tests\"",
+  "source": "docs/README.md, section \"The 49 tests\"",
   "note": "Tests 8 to 11 are cases of one parametrized test; each writes a small invalid file to a temporary directory and expects a ConfigError with the given message. Tests 34 to 39 are cases of another parametrized test, on the repositories field.",
   "tests": {
     "test_the_first_catalogues_are_configured": {
@@ -259,6 +259,42 @@
       "file": "test_rome.py",
       "asserts": "The Rome date of 22:53 UTC on 7 October 2026 is 8 October; a value that is not a timestamp is shown unchanged, and an empty one as nothing.",
       "why": "A run late in the evening (UTC) belongs to the next day in Rome; a malformed timestamp must not stop a report."
+    },
+    "test_a_timeout_is_probed_again_and_the_second_answer_counts": {
+      "n": 44,
+      "file": "test_retry.py",
+      "asserts": "A first probe that times out is made once more; the second answer is the result, and the first is kept with it.",
+      "why": "One slow answer is not an outage."
+    },
+    "test_an_http_5xx_is_probed_again": {
+      "n": 45,
+      "file": "test_retry.py",
+      "asserts": "A server-side error (HTTP 503) is probed again; when the second attempt fails too, the result is a failure, with the first attempt kept.",
+      "why": "Server errors are often short."
+    },
+    "test_an_answer_is_not_probed_again": {
+      "n": 46,
+      "file": "test_retry.py",
+      "asserts": "An HTTP 200 or 404 answer is not probed a second time.",
+      "why": "An answer that a second attempt would not change adds no request."
+    },
+    "test_the_markdown_cell_names_the_first_attempt": {
+      "n": 47,
+      "file": "test_retry.py",
+      "asserts": "The Markdown results say that the answer came on the 2nd attempt and what the first one gave.",
+      "why": "A reader sees that the endpoint was slow."
+    },
+    "test_known_hosting_names_are_not_asked_again_and_slow_lookups_lose_no_repository": {
+      "n": 48,
+      "file": "test_repositories.py",
+      "asserts": "A hosting repository whose name is in hosting-repositories.yaml is not looked up again; with no time left for lookups, every repository is still counted with its records, shown by its identifier, and the note on records without an identifier counts only those.",
+      "why": "B2FIND can be slow: the count must not depend on its speed."
+    },
+    "test_the_hosting_names_file_is_written_and_read_back": {
+      "n": 49,
+      "file": "test_repositories.py",
+      "asserts": "The names read from an aggregator are written to the file and read back unchanged, with the time of the run in Rome time; without the file, no name is known.",
+      "why": "The file is written by catalogue-check hosting and read by every run."
     }
   }
 }
