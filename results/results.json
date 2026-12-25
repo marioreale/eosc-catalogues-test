@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T07:08:56Z",
+  "generated": "2026-12-25T07:51:42Z",
   "version": "0.1.0",
   "tests": {
     "total": 51,
@@ -264,8 +264,8 @@
       }
     ]
   },
-  "commit": "02f808ab3b6e3f0d00aa57395d54774425ebb8ea",
-  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/51532611389",
+  "commit": "cdc7fac092acec6bbea8c65ff46e0fd012ab389f",
+  "run_url": "https://github.com/marioreale/eosc-catalogues-test/actions/runs/51750370527",
   "catalogues": [
     {
       "id": "bbmri-eric-services",
@@ -316,7 +316,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/services",
         "http_status": 200,
-        "seconds": 0.61,
+        "seconds": 0.93,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -486,7 +486,7 @@
       "probe": {
         "url": "https://data.eosc.fi/v1/services",
         "http_status": 200,
-        "seconds": 0.91,
+        "seconds": 1.16,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -712,7 +712,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services",
         "http_status": 200,
-        "seconds": 1.74,
+        "seconds": 1.51,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -727,7 +727,7 @@
         "listed": 34,
         "complete": true,
         "requests": 2,
-        "seconds": 1.1,
+        "seconds": 1.07,
         "notes": [
           "The server ignored the from parameter; the listing relied on quantity"
         ],
@@ -1380,7 +1380,7 @@
       "probe": {
         "url": "https://sc.eosc.sk/api/v1/services",
         "http_status": 200,
-        "seconds": 0.46,
+        "seconds": 0.44,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1516,7 +1516,7 @@
       "probe": {
         "url": "https://services.earth-data.eu/services",
         "http_status": 200,
-        "seconds": 0.58,
+        "seconds": 0.48,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1531,7 +1531,7 @@
         "listed": 21,
         "complete": true,
         "requests": 2,
-        "seconds": 0.2,
+        "seconds": 0.21,
         "notes": [],
         "services": [
           {
@@ -1898,7 +1898,7 @@
       "probe": {
         "url": "https://portal.eudat.eu/api/services",
         "http_status": 200,
-        "seconds": 0.52,
+        "seconds": 0.37,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -1913,7 +1913,7 @@
         "listed": 7,
         "complete": true,
         "requests": 1,
-        "seconds": 0.1,
+        "seconds": 0.09,
         "notes": [],
         "services": [
           {
@@ -2101,7 +2101,7 @@
       "probe": {
         "url": "https://geant-node-catalogue.geant.org/services",
         "http_status": 200,
-        "seconds": 0.47,
+        "seconds": 0.42,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2249,7 +2249,7 @@
       "probe": {
         "url": "https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services",
         "http_status": 200,
-        "seconds": 1.02,
+        "seconds": 1.16,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2264,7 +2264,7 @@
         "listed": 16,
         "complete": true,
         "requests": 1,
-        "seconds": 0.1,
+        "seconds": 0.11,
         "notes": [],
         "services": [
           {
@@ -2556,7 +2556,7 @@
       "probe": {
         "url": "https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services",
         "http_status": 200,
-        "seconds": 0.39,
+        "seconds": 0.45,
         "content_type": "application/json;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2571,7 +2571,7 @@
         "listed": 6,
         "complete": true,
         "requests": 1,
-        "seconds": 0.38,
+        "seconds": 0.41,
         "notes": [],
         "services": [
           {
@@ -2745,7 +2745,7 @@
       "probe": {
         "url": "https://pan-training.eu/service-catalogue/api/v3/services",
         "http_status": 200,
-        "seconds": 0.38,
+        "seconds": 0.54,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -2760,7 +2760,7 @@
         "listed": 19,
         "complete": true,
         "requests": 2,
-        "seconds": 0.23,
+        "seconds": 0.22,
         "notes": [],
         "services": [
           {
@@ -3170,7 +3170,7 @@
       "probe": {
         "url": "https://eosc.scholarlycommons.eu/api/eosc/v1/services",
         "http_status": 200,
-        "seconds": 0.43,
+        "seconds": 0.61,
         "content_type": "application/json",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -3423,7 +3423,7 @@
       "probe": {
         "url": "https://node.eosc-lifesciences-connect.eu/catalogue/services",
         "http_status": 200,
-        "seconds": 0.64,
+        "seconds": 0.8,
         "content_type": "application/json; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered with JSON",
@@ -3438,7 +3438,7 @@
         "listed": 1,
         "complete": true,
         "requests": 1,
-        "seconds": 0.13,
+        "seconds": 0.14,
         "notes": [],
         "services": [
           {
@@ -3568,7 +3568,7 @@
       "probe": {
         "url": "https://eosc-catalogue.bbmri-eric.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.72,
+        "seconds": 0.43,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3621,7 +3621,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 1,
-        "seconds": 2.1,
+        "seconds": 2.0,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -3642,7 +3642,7 @@
           "records_read": null,
           "records_declared": null,
           "requests": 1,
-          "seconds": 2.1,
+          "seconds": 2.0,
           "notes": [],
           "records_with_id": 74648,
           "records_total": null
@@ -3690,7 +3690,7 @@
       "probe": {
         "url": "https://opendata.cern/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.81,
+        "seconds": 0.8,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -3726,7 +3726,50 @@
       "display_endpoint": "",
       "note": "Did not answer Identify within 20 s on 23 October 2026, nor in some later runs.",
       "listed": {},
-      "repositories": null,
+      "repositories": {
+        "method": "self",
+        "count": 1,
+        "repositories": [
+          {
+            "name": "IRIS - CNR - prod",
+            "url": "https://iris.cnr.it/",
+            "base_url": "https://iris.cnr.it/oai/openaire4",
+            "records": 463122,
+            "records_how": "reported",
+            "source": "the catalogue itself"
+          }
+        ],
+        "complete": true,
+        "records_read": null,
+        "records_declared": null,
+        "requests": 3,
+        "seconds": 0.4,
+        "notes": [],
+        "hosting": {
+          "method": "self",
+          "count": 1,
+          "repositories": [
+            {
+              "name": "IRIS - CNR - prod",
+              "url": "https://iris.cnr.it/",
+              "base_url": "https://iris.cnr.it/oai/openaire4",
+              "records": 463122,
+              "records_how": "reported",
+              "source": "the catalogue itself",
+              "id": null,
+              "id_url": ""
+            }
+          ],
+          "complete": true,
+          "records_read": null,
+          "records_declared": null,
+          "requests": 3,
+          "seconds": 0.4,
+          "notes": [],
+          "records_with_id": null,
+          "records_total": null
+        }
+      },
       "node_name": "EOSC Node Italy",
       "checks": [
         {
@@ -3768,18 +3811,18 @@
       ],
       "probe": {
         "url": "https://iris.cnr.it/oai/openaire4?verb=Identify",
-        "outcome": "timeout",
-        "summary": "No answer within 20 s",
-        "http_status": null,
-        "seconds": 20.21,
-        "facts": {},
-        "observations": [],
-        "first_attempt": {
-          "outcome": "timeout",
-          "summary": "No answer within 20 s",
-          "http_status": null,
-          "seconds": 20.63
-        }
+        "http_status": 200,
+        "seconds": 0.53,
+        "content_type": "text/xml;charset=UTF-8",
+        "outcome": "pass",
+        "summary": "Answered Identify",
+        "facts": {
+          "repositoryName": "IRIS - CNR - prod",
+          "protocolVersion": "2.0",
+          "baseURL": "https://iris.cnr.it/oai/openaire4",
+          "earliestDatestamp": "2024-02-12T15:23:29Z"
+        },
+        "observations": []
       },
       "inventory": null,
       "node_helpdesk": {
@@ -3813,7 +3856,7 @@
             "name": "IRIS - UNITO - prod",
             "url": "https://iris.unito.it/",
             "base_url": "https://iris.unito.it/oai/openaire4",
-            "records": 292604,
+            "records": 292608,
             "records_how": "reported",
             "source": "the catalogue itself"
           }
@@ -3832,7 +3875,7 @@
               "name": "IRIS - UNITO - prod",
               "url": "https://iris.unito.it/",
               "base_url": "https://iris.unito.it/oai/openaire4",
-              "records": 292604,
+              "records": 292608,
               "records_how": "reported",
               "source": "the catalogue itself",
               "id": null,
@@ -3891,7 +3934,7 @@
       "probe": {
         "url": "https://iris.unito.it/oai/openaire4?verb=Identify",
         "http_status": 200,
-        "seconds": 0.75,
+        "seconds": 0.6,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4069,7 +4112,7 @@
       "probe": {
         "url": "https://resources.earth-data.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.58,
+        "seconds": 0.57,
         "content_type": "text/xml; charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4122,7 +4165,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 1,
-        "seconds": 0.1,
+        "seconds": 0.2,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -4143,7 +4186,7 @@
           "records_read": null,
           "records_declared": null,
           "requests": 1,
-          "seconds": 0.1,
+          "seconds": 0.2,
           "notes": [],
           "records_with_id": 1626,
           "records_total": null
@@ -4191,7 +4234,7 @@
       "probe": {
         "url": "https://rodare.hzdr.de/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.65,
+        "seconds": 0.72,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -4998,7 +5041,7 @@
         "records_read": 1477977,
         "records_declared": null,
         "requests": 5,
-        "seconds": 12.2,
+        "seconds": 1.9,
         "notes": [
           "1 data provider(s) without records left out."
         ],
@@ -5898,7 +5941,7 @@
           "records_read": 1033022,
           "records_declared": 1477977,
           "requests": 1,
-          "seconds": 2.3,
+          "seconds": 0.3,
           "notes": [
             "444,955 of 1,477,977 records (30%) name no repository identifier; their hosting repositories are not counted."
           ],
@@ -5948,7 +5991,7 @@
       "probe": {
         "url": "https://b2find.eudat.eu/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 4.02,
+        "seconds": 1.8,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -6003,7 +6046,7 @@
         "records_read": null,
         "records_declared": null,
         "requests": 1,
-        "seconds": 0.4,
+        "seconds": 0.7,
         "notes": [],
         "hosting": {
           "method": "self",
@@ -6024,7 +6067,7 @@
           "records_read": null,
           "records_declared": null,
           "requests": 1,
-          "seconds": 0.4,
+          "seconds": 0.7,
           "notes": [],
           "records_with_id": 354,
           "records_total": null
@@ -6072,7 +6115,7 @@
       "probe": {
         "url": "https://zenodo.org/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.41,
+        "seconds": 0.39,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -6143,7 +6186,7 @@
         "records_read": 1205,
         "records_declared": 1205,
         "requests": 123,
-        "seconds": 38.4,
+        "seconds": 37.6,
         "notes": [],
         "hosting": {
           "method": "provenance",
@@ -6184,7 +6227,7 @@
           "records_read": 1205,
           "records_declared": 1205,
           "requests": 123,
-          "seconds": 38.4,
+          "seconds": 37.6,
           "notes": [],
           "records_with_id": null,
           "records_total": null
@@ -6232,7 +6275,7 @@
       "probe": {
         "url": "https://test1.nma.du.cesnet.cz/oai2d?verb=Identify",
         "http_status": 200,
-        "seconds": 0.91,
+        "seconds": 1.0,
         "content_type": "text/xml; charset=utf-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -6311,7 +6354,7 @@
       "probe": {
         "url": "https://repod.icm.edu.pl/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 9.05,
+        "seconds": 1.02,
         "content_type": "text/html; charset=utf-8",
         "outcome": "fail",
         "summary": "Answered, but not with XML",
@@ -6428,7 +6471,7 @@
       "probe": {
         "url": "https://dv.dataverse.lv/oai?verb=Identify",
         "http_status": 200,
-        "seconds": 0.28,
+        "seconds": 0.61,
         "content_type": "text/xml;charset=UTF-8",
         "outcome": "pass",
         "summary": "Answered Identify",
@@ -8220,6 +8263,51 @@
         ]
       },
       {
+        "node": "eosc-it",
+        "node_name": "EOSC Node Italy",
+        "catalogues": [
+          "CNR IRIS",
+          "IRIS AperTO (Università di Torino)"
+        ],
+        "count": 2,
+        "repositories": [
+          {
+            "name": "IRIS - CNR - prod",
+            "url": "https://iris.cnr.it/",
+            "base_url": "https://iris.cnr.it/oai/openaire4",
+            "records": 463122,
+            "records_how": "reported",
+            "records_from": "CNR IRIS",
+            "found_by": [
+              {
+                "catalogue": "CNR IRIS",
+                "node_name": "EOSC Node Italy",
+                "source": "the catalogue itself",
+                "records": 463122,
+                "records_how": "reported"
+              }
+            ]
+          },
+          {
+            "name": "IRIS - UNITO - prod",
+            "url": "https://iris.unito.it/",
+            "base_url": "https://iris.unito.it/oai/openaire4",
+            "records": 292608,
+            "records_how": "reported",
+            "records_from": "IRIS AperTO (Università di Torino)",
+            "found_by": [
+              {
+                "catalogue": "IRIS AperTO (Università di Torino)",
+                "node_name": "EOSC Node Italy",
+                "source": "the catalogue itself",
+                "records": 292608,
+                "records_how": "reported"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "node": "bbmri-eric",
         "node_name": "BBMRI-ERIC",
         "catalogues": [
@@ -8301,33 +8389,6 @@
         ]
       },
       {
-        "node": "eosc-it",
-        "node_name": "EOSC Node Italy",
-        "catalogues": [
-          "IRIS AperTO (Università di Torino)"
-        ],
-        "count": 1,
-        "repositories": [
-          {
-            "name": "IRIS - UNITO - prod",
-            "url": "https://iris.unito.it/",
-            "base_url": "https://iris.unito.it/oai/openaire4",
-            "records": 292604,
-            "records_how": "reported",
-            "records_from": "IRIS AperTO (Università di Torino)",
-            "found_by": [
-              {
-                "catalogue": "IRIS AperTO (Università di Torino)",
-                "node_name": "EOSC Node Italy",
-                "source": "the catalogue itself",
-                "records": 292604,
-                "records_how": "reported"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "node": "eosc-lv",
         "node_name": "EOSC Node Latvia",
         "catalogues": [
@@ -8384,10 +8445,27 @@
     ],
     "total": {
       "nodes": 9,
-      "catalogues": 9,
-      "listed": 108,
-      "count": 107,
+      "catalogues": 10,
+      "listed": 109,
+      "count": 108,
       "repositories": [
+        {
+          "name": "IRIS - CNR - prod",
+          "url": "https://iris.cnr.it/",
+          "base_url": "https://iris.cnr.it/oai/openaire4",
+          "records": 463122,
+          "records_how": "reported",
+          "records_from": "CNR IRIS",
+          "found_by": [
+            {
+              "catalogue": "CNR IRIS",
+              "node_name": "EOSC Node Italy",
+              "source": "the catalogue itself",
+              "records": 463122,
+              "records_how": "reported"
+            }
+          ]
+        },
         {
           "name": "PANGAEA",
           "url": "https://www.pangaea.de/",
@@ -8409,7 +8487,7 @@
           "name": "IRIS - UNITO - prod",
           "url": "https://iris.unito.it/",
           "base_url": "https://iris.unito.it/oai/openaire4",
-          "records": 292604,
+          "records": 292608,
           "records_how": "reported",
           "records_from": "IRIS AperTO (Università di Torino)",
           "found_by": [
@@ -8417,7 +8495,7 @@
               "catalogue": "IRIS AperTO (Università di Torino)",
               "node_name": "EOSC Node Italy",
               "source": "the catalogue itself",
-              "records": 292604,
+              "records": 292608,
               "records_how": "reported"
             }
           ]
@@ -11807,6 +11885,55 @@
         ]
       },
       {
+        "node": "eosc-it",
+        "node_name": "EOSC Node Italy",
+        "catalogues": [
+          "CNR IRIS",
+          "IRIS AperTO (Università di Torino)"
+        ],
+        "count": 2,
+        "repositories": [
+          {
+            "name": "IRIS - CNR - prod",
+            "url": "https://iris.cnr.it/",
+            "id": null,
+            "records": 463122,
+            "records_how": "reported",
+            "records_from": "CNR IRIS",
+            "found_by": [
+              {
+                "catalogue": "CNR IRIS",
+                "node_name": "EOSC Node Italy",
+                "source": "the catalogue itself",
+                "records": 463122,
+                "records_how": "reported",
+                "providers": []
+              }
+            ],
+            "id_url": ""
+          },
+          {
+            "name": "IRIS - UNITO - prod",
+            "url": "https://iris.unito.it/",
+            "id": null,
+            "records": 292608,
+            "records_how": "reported",
+            "records_from": "IRIS AperTO (Università di Torino)",
+            "found_by": [
+              {
+                "catalogue": "IRIS AperTO (Università di Torino)",
+                "node_name": "EOSC Node Italy",
+                "source": "the catalogue itself",
+                "records": 292608,
+                "records_how": "reported",
+                "providers": []
+              }
+            ],
+            "id_url": ""
+          }
+        ]
+      },
+      {
         "node": "bbmri-eric",
         "node_name": "BBMRI-ERIC",
         "catalogues": [
@@ -11894,35 +12021,6 @@
         ]
       },
       {
-        "node": "eosc-it",
-        "node_name": "EOSC Node Italy",
-        "catalogues": [
-          "IRIS AperTO (Università di Torino)"
-        ],
-        "count": 1,
-        "repositories": [
-          {
-            "name": "IRIS - UNITO - prod",
-            "url": "https://iris.unito.it/",
-            "id": null,
-            "records": 292604,
-            "records_how": "reported",
-            "records_from": "IRIS AperTO (Università di Torino)",
-            "found_by": [
-              {
-                "catalogue": "IRIS AperTO (Università di Torino)",
-                "node_name": "EOSC Node Italy",
-                "source": "the catalogue itself",
-                "records": 292604,
-                "records_how": "reported",
-                "providers": []
-              }
-            ],
-            "id_url": ""
-          }
-        ]
-      },
-      {
         "node": "eosc-lv",
         "node_name": "EOSC Node Latvia",
         "catalogues": [
@@ -11983,11 +12081,30 @@
     ],
     "total": {
       "nodes": 9,
-      "catalogues": 9,
-      "listed": 80,
-      "count": 78,
+      "catalogues": 10,
+      "listed": 81,
+      "count": 79,
       "identified": 69,
       "repositories": [
+        {
+          "name": "IRIS - CNR - prod",
+          "url": "https://iris.cnr.it/",
+          "id": null,
+          "records": 463122,
+          "records_how": "reported",
+          "records_from": "CNR IRIS",
+          "found_by": [
+            {
+              "catalogue": "CNR IRIS",
+              "node_name": "EOSC Node Italy",
+              "source": "the catalogue itself",
+              "records": 463122,
+              "records_how": "reported",
+              "providers": []
+            }
+          ],
+          "id_url": ""
+        },
         {
           "name": "PANGAEA",
           "url": "https://www.pangaea.de/",
@@ -12013,7 +12130,7 @@
           "name": "IRIS - UNITO - prod",
           "url": "https://iris.unito.it/",
           "id": null,
-          "records": 292604,
+          "records": 292608,
           "records_how": "reported",
           "records_from": "IRIS AperTO (Università di Torino)",
           "found_by": [
@@ -12021,7 +12138,7 @@
               "catalogue": "IRIS AperTO (Università di Torino)",
               "node_name": "EOSC Node Italy",
               "source": "the catalogue itself",
-              "records": 292604,
+              "records": 292608,
               "records_how": "reported",
               "providers": []
             }
