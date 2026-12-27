@@ -1,0 +1,36 @@
+name: retest failed catalogues
+
+# Tests again the catalogues that failed in a full run ("results page"), 1, 2,
+# 6 and 12 hours after it. (Inside the full run, a failed probe is already made
+# once more after 30 seconds.) Only the failed catalogues are contacted; once
+# none is failing, the later attempts contact nothing.
+#
+# The "results page" workflow starts this one when a catalogue has failed. The
+# daily run of 08:00 (Rome time) does not depend on it and always takes place.
+#
+# The waiting is done by GitHub, not by a runner: each attempt has its own
+# environment (Settings > Environments), whose wait timer is 60, 120, 360 or
+# 720 minutes. A new full run with a failure cancels the attempts still waiting
+# and starts again from its own time.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to commit the new results to results/
+  pages: write
+  id-token: write
+
+concurrency:
+  group: retest
+  cancel-in-progress: true
+
+jobs:
+  after:
+    name: after ${{ matrix.hours }} h
+    strategy:
+      fail-fast: false
+      matrix:
+        hours: [1, 2, 6, 12]
+    uses: ./.github/workflows/retest-once.yml
+    with:
+      hours: ${{ matrix.hours }}

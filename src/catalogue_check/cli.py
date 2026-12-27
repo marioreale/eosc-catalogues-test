@@ -97,6 +97,42 @@ def report(
                + (f", {answered} answered the probe." if probe else "."))
 
 
+@app.command()
+def retest(
+    results: Path = typer.Option(Path("results/results.json"), "--results",
+                                 help="Results of the last run, to update."),
+    file: Path = typer.Option(DEFAULT_CATALOGUES, "--file", help="Catalogue configuration."),
+    out: Path = typer.Option(Path("site/results.json"), "--out", help="Where to write the JSON."),
+    md: Path | None = typer.Option(None, "--markdown", help="Also write the results as Markdown."),
+    hosting: Path = typer.Option(Path("hosting-repositories.yaml"), "--hosting",
+                                 help="Known names of the aggregators' hosting repositories."),
+) -> None:
+    """Test again only the catalogues that failed in the last run.
+
+    Contacts no catalogue when none failed. Writes the results only when an
+    answer has changed. The last line is changed=true or changed=false.
+    """
+    import json
+
+    from catalogue_check import hosting as hr
+    from catalogue_check import report as rep
+
+    data = json.loads(results.read_text(encoding="utf-8"))
+    before = rep.failing(data)
+    changed: list[str] = []
+    if before:
+        with rep.new_client() as client:
+            changed = rep.retest(data, load(file), client, hr.load(hosting))
+    after = rep.failing(data)
+    typer.echo(f"Failing before: {', '.join(before) or 'none'}. "
+               f"Failing now: {', '.join(after) or 'none'}.")
+    if changed:
+        rep.write(data, out)
+        if md:
+            md.write_text(rep.markdown(data), encoding="utf-8")
+    typer.echo(f"changed={'true' if changed else 'false'}")
+
+
 @app.command(name="helpdesks")
 def helpdesks_cmd(
     source: str = typer.Option(None, "--source",

@@ -1,8 +1,10 @@
 name: results page
 
-# Runs the test suite, probes every catalogue endpoint once and publishes the
-# per-catalogue results to GitHub Pages. A copy of the same page, with the
-# results as Markdown, is committed to results/ in the repository.
+# Runs the test suite, probes every catalogue endpoint (once more after 30
+# seconds if it fails) and publishes the per-catalogue results to GitHub Pages.
+# A copy of the same page, with the results as Markdown, is committed to
+# results/ in the repository. If a catalogue has failed, starts "retest failed
+# catalogues" (retest.yml).
 on:
   push:
     branches: [main]
@@ -20,6 +22,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      failing: ${{ steps.failing.outputs.failing }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -30,6 +34,10 @@ jobs:
       - run: >-
           uv run catalogue-check report --junit junit.xml --out site/results.json
           --markdown results/README.md
+      - id: failing
+        run: >-
+          jq -r '"failing=\([.catalogues[] | select(.probe.outcome != "pass")] | length)"'
+          site/results.json | tee -a "$GITHUB_OUTPUT"
       # GitHub Pages lets browsers cache files for 10 minutes. Tagging the script
       # and stylesheet with the commit makes every publication load fresh copies.
       - run: sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" site/index.html
@@ -62,3 +70,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tests the failed catalogues again after 1, 2, 6 and 12 hours (retest.yml).
+  retest:
+    needs: [build, deploy]
+    if: needs.build.outputs.failing != '0'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write   # to start the workflow
+    steps:
+      - run: gh workflow run retest.yml -R "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,81 @@
+name: retest once
+
+# One attempt of "retest failed catalogues" (retest.yml). The results are
+# committed and published only when an answer has changed; the dashboard, which
+# compares the published results, is then rebuilt, and otherwise is not.
+on:
+  workflow_call:
+    inputs:
+      hours:
+        description: Hours after the full run; the environment retest-<hours>h does the waiting.
+        required: true
+        type: number
+
+jobs:
+  retest:
+    runs-on: ubuntu-latest
+    environment: retest-${{ inputs.hours }}h
+    outputs:
+      changed: ${{ steps.retest.outputs.changed }}
+    steps:
+      # GitHub creates a missing environment by itself, without a wait timer:
+      # stop here rather than test again too early.
+      - name: Check that the wait has taken place
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ inputs.hours }}
+        run: |
+          started=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          waited=$(( ($(date +%s) - $(date -d "$started" +%s)) / 60 ))
+          echo "Waited $waited minutes of $((HOURS * 60))."
+          if [ "$waited" -lt $((HOURS * 60 - 2)) ]; then
+            echo "::error::The environment retest-${HOURS}h has no wait timer of $((HOURS * 60)) minutes."
+            exit 1
+          fi
+      # The newest commit of main, not the one this run started from: an earlier
+      # attempt may have committed new results.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - id: retest
+        run: |
+          uv run catalogue-check retest --results results/results.json \
+            --out site/results.json --markdown results/README.md | tee retest.log
+          tail -n 1 retest.log >> "$GITHUB_OUTPUT"
+          cat retest.log >> "$GITHUB_STEP_SUMMARY"
+          rm retest.log
+      - name: Commit the new results to results/
+        if: steps.retest.outputs.changed == 'true'
+        run: |
+          sed -i "s/?v=dev/?v=$(git rev-parse --short=7 HEAD)/g" site/index.html
+          uv run catalogue-check bundle --site site --out results/index.html
+          cp site/results.json results/results.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git commit -m "results: failed catalogues tested again after ${{ inputs.hours }} h"
+          # Refused when a full run has published newer results meanwhile: those stay.
+          git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.retest.outputs.changed == 'true'
+        with:
+          name: github-pages-${{ inputs.hours }}h
+          path: site
+
+  deploy:
+    needs: retest
+    if: needs.retest.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ inputs.hours }}h

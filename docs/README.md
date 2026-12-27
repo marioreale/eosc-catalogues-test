@@ -8,7 +8,7 @@ runs it and what each test asserts.
 - [The three layers of checks](#the-three-layers-of-checks)
 - [Workflows](#workflows)
 - [Repositories](#5-repositories)
-- [The 51 tests](#the-51-tests)
+- [The 54 tests](#the-54-tests)
 - [What the results page shows](#what-the-results-page-shows)
 - [What is not tested](#what-is-not-tested)
 - [Running it locally](#running-it-locally)
@@ -26,8 +26,8 @@ Three layers act on it:
 | Layer | Where | Network | What it does |
 |---|---|---|---|
 | Validation | `src/catalogue_check/config.py` | no | Rejects a malformed file before anything else runs. |
-| Test suite | `tests/` (pytest) | no | 51 tests: the committed file, the validation rules, the service inventory, the data providers and the hosting repositories. |
-| Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded; made once more after 30 s if it timed out, could not connect or got HTTP 5xx. |
+| Test suite | `tests/` (pytest) | no | 54 tests: the committed file, the validation rules, the service inventory, the data providers and the hosting repositories. |
+| Availability probe | `src/catalogue_check/report.py` | yes | One request per endpoint, with the answer recorded; made once more after 30 s if it failed. |
 | Service inventory | `src/catalogue_check/report.py` | yes | Every service of each Service Catalogue that answered, read page by page. |
 
 The probe and the test results are written to `site/results.json`. They can
@@ -112,7 +112,7 @@ flowchart TD
 
 ### 2. Test suite
 
-pytest runs 51 tests in six files; they are described [below](#the-51-tests).
+pytest runs 54 tests in six files; they are described [below](#the-54-tests).
 None of them uses the network.
 
 - `tests/test_config.py` checks the committed `catalogues.yaml` and proves that
@@ -530,7 +530,8 @@ reads one page only; the tool counts the innermost level over all pages.
 
 ## Workflows
 
-Two GitHub Actions workflows run independently:
+Two GitHub Actions workflows run independently; a third,
+["retest failed catalogues"](#failed-catalogues-are-tested-again), follows the second:
 
 ```mermaid
 flowchart LR
@@ -569,6 +570,25 @@ The copy in `results/` is committed by the workflow itself, as
 workflow token start no further workflow run, so the copy does not trigger a
 new publication. A run whose results are unchanged commits nothing.
 
+### Failed catalogues are tested again
+
+A probe that fails is made once more after 30 seconds, within the same run. If
+a catalogue still fails, "results page" starts
+`.github/workflows/retest.yml`, which tests it again 1, 2, 6 and 12 hours after
+the full run (`catalogue-check retest`, one request per attempt):
+
+- only the catalogues still failing are contacted, so the attempts stop as soon
+  as one succeeds;
+- results are committed and published only when an answer has changed; the
+  dashboard is then rebuilt too, and otherwise is not;
+- after 12 hours the catalogue waits for the next full run. A new full run with
+  a failure cancels the attempts still waiting and starts again from its time.
+
+The waiting is done by the wait timers of the environments `retest-1h`,
+`retest-2h`, `retest-6h` and `retest-12h` (60, 120, 360 and 720 minutes, under
+Settings > Environments), so no runner is kept busy. An attempt whose
+environment has no timer stops with an error.
+
 ```mermaid
 sequenceDiagram
     participant Dev as Commit on main
@@ -591,7 +611,7 @@ sequenceDiagram
     end
 ```
 
-## The 51 tests
+## The 54 tests
 
 ### `tests/test_config.py`: the committed file and the validation rules
 
@@ -667,12 +687,15 @@ used.
 | 43 | `test_rome_date_moves_past_midnight_and_keeps_bad_values` | The Rome date of 22:53 UTC on 7 October 2026 is 8 October; a value that is not a timestamp is shown unchanged, an empty one as nothing. | A run late in the evening (UTC) belongs to the next day in Rome; a malformed timestamp must not stop a report. |
 | 44 | `test_a_timeout_is_probed_again_and_the_second_answer_counts` | A first probe that times out is made once more; the second answer is the result, and the first is kept with it. | One slow answer is not an outage. |
 | 45 | `test_an_http_5xx_is_probed_again` | A server-side error (HTTP 503) is probed again; when the second attempt fails too, the result is a failure, with the first attempt kept. | Server errors are often short. |
-| 46 | `test_an_answer_is_not_probed_again` | An HTTP 200 or 404 answer is not probed a second time. | An answer that a second attempt would not change adds no request. |
+| 46 | `test_a_good_answer_is_not_probed_again` | A probe that passed is not made a second time; an HTTP 404 is. | Only failures add a request. |
 | 47 | `test_the_markdown_cell_names_the_first_attempt` | The Markdown results say that the answer came on the 2nd attempt and what the first one gave. | A reader sees that the endpoint was slow. |
 | 48 | `test_known_hosting_names_are_not_asked_again_and_slow_lookups_lose_no_repository` | A hosting repository whose name is in `hosting-repositories.yaml` is not looked up again; with no time left for lookups, every repository is still counted with its records, shown by its identifier, and the note on records without an identifier counts only those. | B2FIND can be slow: the count must not depend on its speed. |
 | 49 | `test_the_hosting_names_file_is_written_and_read_back` | The names read from an aggregator are written to the file and read back unchanged, with the time of the run in Rome time; without the file, no name is known. | The file is written by `catalogue-check hosting` and read by every run. |
 | 50 | `test_only_the_set_of_the_node_is_counted_in_a_shared_repository` | When a self catalogue has a set, only that OAI-PMH set is asked for and counted, in every metadata format tried; the data provider has the set's name and homepage, while the hosting repository stays the whole repository; a set without records gives a note, not a count of 0. | The European DTO Node's records are one community of Zenodo; counting all of Zenodo gave the Node about 9.5 million records that are not its own. |
 | 51 | `test_bad_repositories_settings_are_rejected[…one OAI-PMH set]` | A repositories set without its id, name and https URL is rejected. | A set without a name or homepage would be shown as the whole repository. |
+| 52 | `test_a_retest_probes_only_the_failed_catalogue_and_keeps_the_first_failure` | A retest contacts only the catalogues that failed; when one answers, its result becomes the new answer, the failure of the full run is kept with it, and the time of the full run does not change. | A retest corrects one result; it is not a new full run. |
+| 53 | `test_a_retest_with_the_same_failure_changes_nothing` | A catalogue that fails in the same way leaves the results exactly as they were. | Unchanged results are not published again, and the dashboard is not rebuilt. |
+| 54 | `test_the_retest_command_contacts_nothing_when_no_catalogue_failed` | `catalogue-check retest` on results without failures ends with `changed=false` and writes nothing. | Once every catalogue answers, the later attempts do nothing. |
 
 On the [results page](https://marioreale.github.io/eosc-catalogues-test/),
 selecting a test in the Test suite list opens these descriptions. They are kept
@@ -778,7 +801,7 @@ format at the time of the run.
 ```sh
 uv sync --locked
 uv run ruff check src tests
-uv run pytest -q                                   # the 51 tests, offline
+uv run pytest -q                                   # the 54 tests, offline
 uv run catalogue-check catalogues                  # list and validate catalogues.yaml
 uv run catalogue-check report --no-probe           # results.json without network
 uv run pytest -q --junitxml=junit.xml

@@ -6,8 +6,8 @@ Two kinds of result, kept apart:
   evaluated entry by entry (no network);
 - an availability probe: one HTTP request per endpoint (GET /services for a
   Service Catalogue, ?verb=Identify for an OAI-PMH base URL), made once more
-  after RETRY_DELAY seconds when the first one times out, cannot connect or
-  gets an HTTP 5xx answer (the first attempt is kept under first_attempt). An answer shows
+  after RETRY_DELAY seconds when the first one fails, for whatever reason
+  (the first attempt is kept under first_attempt). An answer shows
   that the endpoint is up and speaks the expected format, nothing about
   compliance or record quality;
 - a service inventory, for Service Catalogues whose probe answered: every
@@ -331,17 +331,11 @@ def probe(c: Catalogue, client: httpx.Client) -> dict:
             "observations": notes}
 
 
-def transient(p: dict) -> bool:
-    """A probe result that a second attempt may change: no answer, no
-    connection, or a server-side error (HTTP 5xx)."""
-    return p["outcome"] in ("timeout", "error") or (p.get("http_status") or 0) >= 500
-
-
 def probe_with_retry(c: Catalogue, client: httpx.Client, delay: float | None = None) -> dict:
-    """probe(), and once more after ``delay`` seconds if the first result is
-    transient. The second result is reported, with the first under first_attempt."""
+    """probe(), and once more after ``delay`` seconds if the first one
+    failed. The second result is reported, with the first under first_attempt."""
     first = probe(c, client)
-    if not transient(first):
+    if first["outcome"] == "pass":
         return first
     time.sleep(RETRY_DELAY if delay is None else delay)
     second = probe(c, client)
@@ -350,20 +344,78 @@ def probe_with_retry(c: Catalogue, client: httpx.Client, delay: float | None = N
     return second
 
 
+def run_url() -> str:
+    """The page of this GitHub Actions run; empty when run elsewhere."""
+    if not os.environ.get("GITHUB_RUN_ID"):
+        return ""
+    return (f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}"
+            f"/actions/runs/{os.environ['GITHUB_RUN_ID']}")
+
+
+def new_client() -> httpx.Client:
+    return httpx.Client(timeout=TIMEOUT, follow_redirects=True,
+                        headers={"User-Agent": f"eosc-catalogues-test/{__version__}",
+                                 "Accept": "application/json, text/xml, */*"})
+
+
+def contents(c: Catalogue, p: dict | None, client: httpx.Client,
+             hosting: dict[str, dict[str, dict]] | None) -> tuple[dict | None, dict | None]:
+    """(services, repositories) of a catalogue that answered its probe."""
+    if not p or p["outcome"] != "pass":
+        return None, None
+    if c.protocol == "een-services-api":
+        return inventory(c, client), None
+    return None, repositories(c, p.get("facts") or {}, client, (hosting or {}).get(c.id))
+
+
+def failing(data: dict) -> list[str]:
+    """The ids of the catalogues that failed their last probe."""
+    return [r["id"] for r in data["catalogues"]
+            if r.get("probe") and r["probe"]["outcome"] != "pass"]
+
+
+def retest(data: dict, catalogues: list[Catalogue], client: httpx.Client,
+           hosting: dict[str, dict[str, dict]] | None = None) -> list[str]:
+    """Probe again, once, the catalogues of ``data`` that failed, and update
+    ``data`` with the answers that differ. Returns the ids that changed.
+
+    A catalogue that answers again also gets its services or repositories, and
+    the summaries are made again. The results stay those of the full run
+    (``generated``); a changed catalogue says when it was tested again, and how
+    it had failed in the full run, under ``retest``. The same failure as before
+    changes nothing.
+    """
+    config = {c.id: c for c in catalogues}
+    keep = ("outcome", "summary", "http_status", "seconds")
+    ids = set(failing(data))
+    changed = []
+    for row in data["catalogues"]:
+        c = config.get(row["id"])
+        if row["id"] not in ids or c is None:
+            continue
+        old, new = row["probe"], probe(c, client)
+        if all(old.get(k) == new.get(k) for k in keep[:3]):
+            continue
+        first = (row.get("retest") or {}).get("full_run") or {k: old.get(k) for k in keep}
+        inv, repos = contents(c, new, client, hosting)
+        row.update(probe=new, inventory=inv, repositories=repos, retest={
+            "at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "run_url": run_url(), "full_run": first})
+        changed.append(row["id"])
+    if changed:
+        data["repository_summary"] = repository_summary(data["catalogues"])
+        data["hosting_summary"] = hosting_summary(data["catalogues"])
+    return changed
+
+
 def build(catalogues: list[Catalogue], do_probe: bool, tests: dict | None,
           helpdesks: dict[str, dict] | None = None,
           hosting: dict[str, dict[str, dict]] | None = None) -> dict:
     rows = []
-    client = httpx.Client(timeout=TIMEOUT, follow_redirects=True,
-                          headers={"User-Agent": f"eosc-catalogues-test/{__version__}",
-                                   "Accept": "application/json, text/xml, */*"})
-    with client:
+    with new_client() as client:
         for c in catalogues:
             p = probe_with_retry(c, client) if do_probe else None
-            inv = (inventory(c, client)
-                   if p and p["outcome"] == "pass" and c.protocol == "een-services-api" else None)
-            repos = (repositories(c, p.get("facts") or {}, client, (hosting or {}).get(c.id))
-                     if p and p["outcome"] == "pass" and c.protocol == "oai-pmh" else None)
+            inv, repos = contents(c, p, client, hosting)
             rows.append({
                 **asdict(c),
                 "node_name": NODE_NAMES.get(c.node, c.node),
@@ -378,11 +430,7 @@ def build(catalogues: list[Catalogue], do_probe: bool, tests: dict | None,
         "version": __version__,
         "tests": tests,
         "commit": os.environ.get("GITHUB_SHA", ""),
-        "run_url": (
-            f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}"
-            f"/actions/runs/{os.environ['GITHUB_RUN_ID']}"
-            if os.environ.get("GITHUB_RUN_ID") else ""
-        ),
+        "run_url": run_url(),
         "catalogues": rows,
         "repository_summary": repository_summary(rows),
         "hosting_summary": hosting_summary(rows),
@@ -426,7 +474,7 @@ def _cell(text: str) -> str:
     return text.replace("|", "\\|").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def _probe_cell(p: dict | None) -> str:
+def _probe_cell(p: dict | None, retest: dict | None = None) -> str:
     if not p:
         return "not probed"
     if p["outcome"] == "pass":
@@ -438,7 +486,9 @@ def _probe_cell(p: dict | None) -> str:
     status = f"HTTP {p['http_status']} · " if p.get("http_status") else ""
     first = p.get("first_attempt")
     again = f"; 2nd attempt, the 1st: {first['summary']}" if first else ""
-    return f"{verdict} ({status}{p['seconds']} s{again})"
+    tested_again = (f"; tested again {rome_time(retest['at'])}, in the full run: "
+                    f"{retest['full_run']['summary']}" if retest else "")
+    return f"{verdict} ({status}{p['seconds']} s{again}{tested_again})"
 
 
 def _services_cell(inv: dict | None) -> str:
@@ -784,7 +834,7 @@ def markdown(data: dict) -> str:
         kind = TYPE_LABELS.get(r["type"], r["type"])
         lines.append(
             f"| {_cell(r['node_name'])} | [{_cell(r['name'])}]({endpoint}) | {kind}"
-            f" | {ok}/{len(r['checks'])} | {_probe_cell(r['probe'])}"
+            f" | {ok}/{len(r['checks'])} | {_probe_cell(r['probe'], r.get('retest'))}"
             f" | {_services_cell(r.get('inventory')) or _repos_cell(r.get('repositories'))}"
             f" | {notes} |")
     if inventories:
