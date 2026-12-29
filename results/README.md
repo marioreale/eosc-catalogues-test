@@ -13,7 +13,7 @@ The same results as the [results page](https://marioreale.github.io/eosc-catalog
 - `results.json`: the data of the run.
 - `README.md`: this summary.
 
-Generated 28 December 2026, 08:11 CET from commit `327909b` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/52245174468)).
+Generated 29 December 2026, 08:11 CET from commit `e9019d7` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/52470114207)).
 
 - Catalogues: 23 from 16 nodes
 - Configuration checks passed: 126 of 126
@@ -24,29 +24,29 @@ Generated 28 December 2026, 08:11 CET from commit `327909b` ([CI run](https://gi
 
 | Node | Catalogue | Type | Checks | Probe | Services or data providers | Notes |
 |---|---|---|---|---|---|---|
-| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Service Catalogue](https://eosc-catalogue.bbmri-eric.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.44 s) | 6 listed |  |
-| EOSC Finland | [EOSC-FI Service Catalogue](https://data.eosc.fi/v1/services) | Service | 5/5 | Up (HTTP 200 · 1.07 s) | 8 listed |  |
-| EOSC DTO (D4Science) | [European DTO Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services) | Service | 5/5 | Up (HTTP 200 · 1.78 s) | 34 listed |  |
-| EOSC Node Slovakia | [EOSC Slovakia - Service Catalogue](https://sc.eosc.sk/api/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.46 s) | 3 listed |  |
-| Data Terra | [Data Terra EOSC Node Service Catalogue](https://services.earth-data.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.39 s) | 21 listed |  |
-| EUDAT | [EUDAT Node Service Catalogue](https://portal.eudat.eu/api/services) | Service | 5/5 | Up (HTTP 200 · 0.43 s) | 7 listed |  |
+| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Service Catalogue](https://eosc-catalogue.bbmri-eric.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.93 s) | 6 listed |  |
+| EOSC Finland | [EOSC-FI Service Catalogue](https://data.eosc.fi/v1/services) | Service | 5/5 | Up (HTTP 200 · 1.15 s) | 8 listed |  |
+| EOSC DTO (D4Science) | [European DTO Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services) | Service | 5/5 | Up (HTTP 200 · 1.83 s) | 34 listed |  |
+| EOSC Node Slovakia | [EOSC Slovakia - Service Catalogue](https://sc.eosc.sk/api/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.85 s) | 3 listed |  |
+| Data Terra | [Data Terra EOSC Node Service Catalogue](https://services.earth-data.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.61 s) | 21 listed |  |
+| EUDAT | [EUDAT Node Service Catalogue](https://portal.eudat.eu/api/services) | Service | 5/5 | Up (HTTP 200 · 0.57 s) | 7 listed |  |
 | GÉANT | [GEANT Service Catalogue](https://geant-node-catalogue.geant.org/services) | Service | 5/5 | Down (20.01 s; 2nd attempt, the 1st: ConnectError) |  |  |
-| EGI | [EGI Service Catalogue](https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services) | Service | 5/5 | Up (HTTP 200 · 1.22 s) | 16 listed |  |
-| EOSC Node Italy | [EOSC Node \| Italy Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services) | Service | 5/5 | Up (HTTP 200 · 1.15 s) | 6 listed |  |
-| PaNOSC | [PaNOSC Service Catalogue](https://pan-training.eu/service-catalogue/api/v3/services) | Service | 5/5 | Up (HTTP 200 · 0.39 s) | 14 listed |  |
+| EGI | [EGI Service Catalogue](https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services) | Service | 5/5 | Up (HTTP 200 · 1.8 s) | 16 listed |  |
+| EOSC Node Italy | [EOSC Node \| Italy Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services) | Service | 5/5 | Up (HTTP 200 · 1.27 s) | 6 listed |  |
+| PaNOSC | [PaNOSC Service Catalogue](https://pan-training.eu/service-catalogue/api/v3/services) | Service | 5/5 | Up (HTTP 200 · 0.53 s) | 14 listed |  |
 | EOSC Node Scholarly Commons | [EOSC Node \| Scholarly Commons Service Catalogue](https://eosc.scholarlycommons.eu/api/eosc/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.63 s) | 10 listed |  |
-| Life Sciences Connect | [EOSC Node \| Life Sciences Connect Service Catalogue](https://node.eosc-lifesciences-connect.eu/catalogue/services) | Service | 5/5 | Up (HTTP 200 · 0.59 s) | 1 listed |  |
-| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Data Set Catalogue](https://eosc-catalogue.bbmri-eric.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.68 s) | 1 data provider, 1 hosting repository |  |
-| CERN | [CERN Open Data Portal](https://opendata.cern/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.79 s) | 1 data provider, 1 hosting repository |  |
-| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.56 s) | 1 data provider, 1 hosting repository |  |
-| EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.59 s) | 1 data provider, 1 hosting repository |  |
-| Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.4 s) | 4 data providers, 4 hosting repositories |  |
-| PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.64 s) | 1 data provider, 1 hosting repository |  |
-| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Up · note (HTTP 200 · 1.5 s) | 95 data providers, 67 hosting repositories | Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried |
-| EOSC DTO (D4Science) | [EOSC Node \| EU DTO Zenodo Community](https://zenodo.org/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.19 s) | 1 data provider, 1 hosting repository |  |
-| EOSC Node Czechia | [National Metadata Directory](https://nma.du.cesnet.cz/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.4 s) | 3 data providers, 3 hosting repositories |  |
-| EOSC Node Poland | [RepOD Repository for Open Data](https://repod.icm.edu.pl/oai) | Research product | 6/6 | Down (HTTP 200 · 16.56 s; 2nd attempt, the 1st: Answered, but not with XML) |  |  |
-| EOSC Node Latvia | [DataverseLV Dataverse OAI Archive](https://dv.dataverse.lv/oai) | Research product | 6/6 | Up (HTTP 200 · 0.83 s) | 1 data provider, 1 hosting repository |  |
+| Life Sciences Connect | [EOSC Node \| Life Sciences Connect Service Catalogue](https://node.eosc-lifesciences-connect.eu/catalogue/services) | Service | 5/5 | Up (HTTP 200 · 0.98 s) | 1 listed |  |
+| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Data Set Catalogue](https://eosc-catalogue.bbmri-eric.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.58 s) | 1 data provider, 1 hosting repository |  |
+| CERN | [CERN Open Data Portal](https://opendata.cern/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.1 s) | 1 data provider, 1 hosting repository |  |
+| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.91 s) | 1 data provider, 1 hosting repository |  |
+| EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.87 s) | 1 data provider, 1 hosting repository |  |
+| Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.58 s) | 4 data providers, 4 hosting repositories |  |
+| PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.93 s) | 1 data provider, 1 hosting repository |  |
+| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Up · note (HTTP 200 · 2.76 s) | 95 data providers, 67 hosting repositories | Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried |
+| EOSC DTO (D4Science) | [EOSC Node \| EU DTO Zenodo Community](https://zenodo.org/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.85 s) | 1 data provider, 1 hosting repository |  |
+| EOSC Node Czechia | [National Metadata Directory](https://nma.du.cesnet.cz/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.58 s) | 3 data providers, 3 hosting repositories |  |
+| EOSC Node Poland | [RepOD Repository for Open Data](https://repod.icm.edu.pl/oai) | Research product | 6/6 | Down (HTTP 200 · 0.81 s; 2nd attempt, the 1st: Answered, but not with XML) |  |  |
+| EOSC Node Latvia | [DataverseLV Dataverse OAI Archive](https://dv.dataverse.lv/oai) | Research product | 6/6 | Up (HTTP 200 · 0.47 s) | 1 data provider, 1 hosting repository |  |
 
 ## Services by scientific domain
 
@@ -561,9 +561,11 @@ ListIdentifiers answer reports (reported) or the identifiers listed (counted).
 <details>
 <summary>EOSC Node Italy · IRIS AperTO (Università di Torino): 1 data provider, 1 hosting repository (self)</summary>
 
+- Records not counted: ListIdentifiers failed (ParseError).
+
 | # | Data provider | Homepage URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
-| 1 | IRIS - UNITO - prod | <https://iris.unito.it/> | `https://iris.unito.it/oai/openaire4` | 292,899 (reported) | the catalogue itself |
+| 1 | IRIS - UNITO - prod | <https://iris.unito.it/> | `https://iris.unito.it/oai/openaire4` |  | the catalogue itself |
 
 </details>
 
