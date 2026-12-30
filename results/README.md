@@ -17,10 +17,10 @@ Generated 30 December 2026, 08:13 CET from commit `282ab30` ([CI run](https://gi
 
 - Catalogues: 23 from 16 nodes
 - Configuration checks passed: 126 of 126
-- Endpoints that answered the probe: 20 of 23
+- Endpoints that answered the probe: 21 of 23
 - Tests: 54 passed, 0 failed, 0 skipped, of 54
 - Services listed: 126 from 11 Service Catalogues
-- Data providers: 14 from 9 Research Product Catalogues
+- Data providers: 109 from 10 Research Product Catalogues
 
 | Node | Catalogue | Type | Checks | Probe | Services or data providers | Notes |
 |---|---|---|---|---|---|---|
@@ -42,7 +42,7 @@ Generated 30 December 2026, 08:13 CET from commit `282ab30` ([CI run](https://gi
 | EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 1.11 s) | 1 data provider, 1 hosting repository |  |
 | Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.8 s) | 4 data providers, 4 hosting repositories |  |
 | PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.93 s) | 1 data provider, 1 hosting repository |  |
-| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Down (HTTP 502 · 0.68 s; 2nd attempt, the 1st: No answer within 20 s) |  |  |
+| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Up · note (HTTP 200 · 4.82 s; tested again 30 December 2026, 09:14 CET, in the full run: HTTP 502) | 95 data providers, 67 hosting repositories | Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried |
 | EOSC DTO (D4Science) | [EOSC Node \| EU DTO Zenodo Community](https://zenodo.org/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.59 s) | 1 data provider, 1 hosting repository |  |
 | EOSC Node Czechia | [National Metadata Directory](https://nma.du.cesnet.cz/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.11 s) | 3 data providers, 3 hosting repositories |  |
 | EOSC Node Poland | [RepOD Repository for Open Data](https://repod.icm.edu.pl/oai) | Research product | 6/6 | Down (HTTP 200 · 0.65 s; 2nd attempt, the 1st: Answered, but not with XML) |  |  |
@@ -499,16 +499,19 @@ Read from each catalogue's services API in this run, sorted by name.
 
 ## Research products: unique data providers
 
-**14 unique data providers** from **8 contributing nodes** (9 Research Product Catalogues): the sources the
+**108 unique data providers** from **9 contributing nodes** (10 Research Product Catalogues): the sources the
 catalogues get their records from, a repository or, for an aggregator, a
 harvesting source that may gather several repositories. A data provider
-found by more than one catalogue is counted once (14 found in all).
-They hold their records in **13 hosting repositories**, named by
+found by more than one catalogue is counted once (109 found in all).
+They hold their records in **79 hosting repositories**, named by
 the records' repository identifier and merged by identifier or homepage
-across catalogues (3 with a registry identifier).
+across catalogues (69 with a registry identifier).
+
+- B2FIND: 444,955 of 1,477,977 records (30%) name no repository identifier; their hosting repositories are not counted.
 
 | Node | Research Product Catalogues | Unique data providers | Hosting repositories |
 |---|---|---|---|
+| EUDAT | B2FIND | 95 | 67 |
 | Data Terra | Data Terra research products | 4 | 4 |
 | EOSC Node Czechia | National Metadata Directory | 3 | 3 |
 | EOSC Node Italy | CNR IRIS, IRIS AperTO (Università di Torino) | 2 | 2 |
@@ -517,7 +520,7 @@ across catalogues (3 with a registry identifier).
 | EOSC DTO (D4Science) | EOSC Node \| EU DTO Zenodo Community | 1 | 1 |
 | EOSC Node Latvia | DataverseLV Dataverse OAI Archive | 1 | 1 |
 | PaNOSC | RODARE (Rossendorf Data Repository) | 1 | 1 |
-| **All 8 nodes** | 9 | **14** | **13** |
+| **All 9 nodes** | 10 | **108** | **79** |
 
 ## Data providers of each Research Product Catalogue
 
@@ -591,6 +594,185 @@ Hosting repositories: 4, by the repository identifier of the records.
 | # | Data provider | Homepage URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
 | 1 | RODARE | <https://rodare.hzdr.de/> | `https://rodare.hzdr.de/oai2d` | 1,626 (reported) | the catalogue itself |
+
+</details>
+
+<details>
+<summary>EUDAT · B2FIND: 95 data providers, 67 hosting repositories (ckan-organizations)</summary>
+
+- 1 data provider(s) without records left out.
+
+| # | Data provider | Homepage URL | OAI-PMH or source URL | Records | How found |
+|---|---|---|---|---|---|
+| 1 | PANGAEA | <https://www.pangaea.de/> |  | 448,166 | data provider |
+| 2 | DANS Data Station Archaeology | <https://dans.knaw.nl/en/archaeology/> |  | 267,138 | data provider |
+| 3 | Askeladden | <https://www.kulturminnesok.no/> |  | 234,955 | data provider |
+| 4 | SLKS | <https://slks.dk/> |  | 127,409 | data provider |
+| 5 | TextGrid | <https://textgrid.de/en/> |  | 110,481 | data provider |
+| 6 | Blue-Cloud | <https://blue-cloud.org/data-infrastructures> |  | 47,536 | data provider |
+| 7 | da\|ra | <https://www.da-ra.de/search> |  | 41,729 | data provider |
+| 8 | CESSDA | <https://www.cessda.eu/> |  | 36,815 | data provider |
+| 9 | IVOA | <https://ivoa.net/> |  | 32,040 | data provider |
+| 10 | DANS Data Station Social Sciences and Humanities | <https://dans.knaw.nl/en/social-sciences-and-humanities/> |  | 15,494 | data provider |
+| 11 | ISIS Neutron and Muon Source | <https://www.isis.stfc.ac.uk/Pages/home.aspx> |  | 11,416 | data provider |
+| 12 | DataverseNL | <https://dataverse.nl/> |  | 10,109 | data provider |
+| 13 | LIFE+Respira | <https://www.liferespira.eu/> |  | 9,130 | data provider |
+| 14 | RADAR | <https://www.radar-service.eu/radar/de/home> |  | 8,342 | data provider |
+| 15 | ESRF | <https://www.esrf.fr> |  | 7,755 | data provider |
+| 16 | UHH-RDR | <https://b2find.eudat.eu/organization/uhh> |  | 5,705 | data provider (no link given; its page on the aggregator) |
+| 17 | CLARIN | <https://www.clarin.eu/> |  | 5,332 | data provider |
+| 18 | DARIAH-DE | <https://repository.de.dariah.eu/search/?lang=en> |  | 4,531 | data provider |
+| 19 | CORA.RDR | <https://dataverse.csuc.cat/> |  | 4,330 | data provider |
+| 20 | INRAE | <https://www.inrae.fr/en> |  | 4,221 | data provider |
+| 21 | ILL | <https://www.ill.eu/> |  | 4,123 | data provider |
+| 22 | DaRUS | <https://b2find.eudat.eu/organization/darus> |  | 4,028 | data provider (no link given; its page on the aggregator) |
+| 23 | Sextant | <https://sextant.ifremer.fr/> |  | 3,488 | data provider |
+| 24 | WDCC | <https://www.wdc-climate.de/ui/> |  | 2,222 | data provider |
+| 25 | DataverseNO | <https://dataverse.no/> |  | 2,125 | data provider |
+| 26 | EDMOND | <https://edmond.mpg.de/> |  | 2,110 | data provider |
+| 27 | DANS Data Station Life Sciences | <https://dans.knaw.nl/en/life-sciences/> |  | 2,006 | data provider |
+| 28 | SEANOE | <https://www.seanoe.org/> |  | 1,720 | data provider |
+| 29 | DANS Data Station Physical and Technical Sciences | <https://dans.knaw.nl/en/physical-and-technical-sciences/> |  | 1,695 | data provider |
+| 30 | SURF Data Repository | <https://repository.surfsara.nl/> |  | 1,544 | data provider |
+| 31 | LTER | <https://b2find.eudat.eu/organization/lter> |  | 1,543 | data provider (no link given; its page on the aggregator) |
+| 32 | Materials Cloud | <https://www.materialscloud.org/home> |  | 1,536 | data provider |
+| 33 | RODARE | <https://rodare.hzdr.de/> |  | 1,523 | data provider |
+| 34 | UCL | <https://www.ucl.ac.uk/> |  | 1,479 | data provider |
+| 35 | heiDATA | <https://heidata.uni-heidelberg.de/> |  | 1,409 | data provider |
+| 36 | DEIMS | <https://deims.org/> |  | 1,378 | data provider |
+| 37 | EUDAT | <https://www.eudat.eu/eudat-cdi> |  | 1,363 | data provider |
+| 38 | TUdatalib | <https://tudatalib.ulb.tu-darmstadt.de/> |  | 1,332 | data provider |
+| 39 | ICOS | <https://www.icos-cp.eu/> |  | 952 | data provider |
+| 40 | EnviDat | <https://www.envidat.ch> |  | 885 | data provider |
+| 41 | TU Wien | <https://researchdata.tuwien.ac.at/> |  | 854 | data provider |
+| 42 | GFZ Data Services | <https://bib.telegrafenberg.de/dataservices> |  | 744 | data provider |
+| 43 | NIRD | <https://archive.norstore.no/> |  | 677 | data provider |
+| 44 | ESS | <https://europeanspallationsource.se/about/> |  | 457 | data provider |
+| 45 | DataDOI | <https://datadoi.ee/> |  | 440 | data provider |
+| 46 | LAGO | <http://lagoproject.net/> |  | 428 | data provider |
+| 47 | SDDB - Scientific Drilling Database | <http://www.scientificdrilling.org> |  | 356 | data provider |
+| 48 | FMI | <https://en.ilmatieteenlaitos.fi/> |  | 208 | data provider |
+| 49 | IST | <https://ist.ac.at/home> |  | 205 | data provider |
+| 50 | PSI | <https://www.psi.ch/en> |  | 200 | data provider |
+| 51 | HZB | <https://www.helmholtz-berlin.de/index_en.html> |  | 181 | data provider |
+| 52 | FID GEO | <https://www.fidgeo.de/en/> |  | 175 | data provider |
+| 53 | GEOFON | <https://geofon.gfz-potsdam.de/> |  | 154 | data provider |
+| 54 | TERENO | <http://teodoor.icg.kfa-juelich.de/> |  | 135 | data provider |
+| 55 | Acta Chimica Slovenica | <https://acta.chem-soc.si/> |  | 132 | data provider |
+| 56 | MIDAS | <https://midas.lt/public-app.html#/midas?lang=en> |  | 127 | data provider |
+| 57 | InGRID | <https://www.ingridportal.eu/en> |  | 126 | data provider |
+| 58 | Université de Lille | <https://b2find.eudat.eu/organization/ulille> |  | 113 | data provider (no link given; its page on the aggregator) |
+| 59 | DATICE | <https://ssri.is/> |  | 90 | data provider |
+| 60 | ISG - International Service for the Geoid | <http://www.isgeoid.polimi.it/> |  | 88 | data provider |
+| 61 | CRC 1211 Database | <https://www.crc1211db.uni-koeln.de/> |  | 84 | data provider |
+| 62 | PIK - Potsdam Institute for Climate Impact Research | <https://www.pik-potsdam.de/en> |  | 71 | data provider |
+| 63 | OpenEBench | <https://openebench.bsc.es> |  | 62 | data provider |
+| 64 | HPC-Europa3 | <http://www.hpc-europa.eu/> |  | 55 | data provider |
+| 65 | Data Repository Grenoble Alpes | <https://entrepot.recherche.data.gouv.fr/dataverse/univ-grenoble-alpes> |  | 54 | data provider |
+| 66 | AquaINFRA | <https://aquainfra.eu/> |  | 51 | data provider |
+| 67 | ICGEM - International Centre for Global Earth Models | <http://icgem.gfz-potsdam.de/home> |  | 47 | data provider |
+| 68 | Data Univ. Gustave Eiffel | <https://entrepot.recherche.data.gouv.fr/dataverse/univ-gustave-eiffel> |  | 44 | data provider |
+| 69 | GIPP - Geophysical Instrument Pool Potsdam  | <https://www.gfz-potsdam.de/en/section/geophysical-imaging/infrastructure/geophysical-instrument-pool-potsdam-gipp> |  | 41 | data provider |
+| 70 | RDA | <https://www.rd-alliance.org/> |  | 39 | data provider |
+| 71 | Université de Strasbourg | <https://b2find.eudat.eu/organization/unistra> |  | 35 | data provider (no link given; its page on the aggregator) |
+| 72 | Inria | <https://entrepot.recherche.data.gouv.fr/dataverse/inria> |  | 33 | data provider |
+| 73 | TOAR | <http://www.igacproject.org/activities/TOAR> |  | 33 | data provider |
+| 74 | WSM - World Stress Map | <http://www.world-stress-map.org/> |  | 30 | data provider |
+| 75 | Université de Lorraine | <https://dorel.univ-lorraine.fr/dataverse/univ-lorraine> |  | 28 | data provider |
+| 76 | FID move | <https://data.fid-move.de/en/> |  | 27 | data provider |
+| 77 | Sorbonne Université | <https://entrepot.recherche.data.gouv.fr/dataverse/sorbonne-univ> |  | 27 | data provider |
+| 78 | IGETS - International Geodynamics and Earth Tide Service | <http://isdc.gfz-potsdam.de/igets-data-base/> |  | 26 | data provider |
+| 79 | KiCoS | <https://b2find.eudat.eu/organization/kicos> |  | 25 | data provider (no link given; its page on the aggregator) |
+| 80 | EnMAP | <http://www.enmap.org/> |  | 24 | data provider |
+| 81 | BBMRI | <https://www.bbmri-eric.eu/> |  | 21 | data provider |
+| 82 | Helmholtz | <https://b2find.eudat.eu/organization/helmholtz> |  | 19 | data provider (no link given; its page on the aggregator) |
+| 83 | École des Ponts ParisTech | <https://b2find.eudat.eu/organization/edpp> |  | 19 | data provider (no link given; its page on the aggregator) |
+| 84 | Data_UMontpellier | <https://entrepot.recherche.data.gouv.fr/dataverse/umontpellier> |  | 14 | data provider |
+| 85 | EUON | <https://eudat.eu/about-euon> |  | 14 | data provider |
+| 86 | Arts et Métiers Institute of Technology | <https://entrepot.recherche.data.gouv.fr/dataverse/artsetmetiers> |  | 13 | data provider |
+| 87 | CompBioMed | <https://www.compbiomed.eu/> |  | 11 | data provider |
+| 88 | INTERMAGNET | <https://intermagnet.github.io/> |  | 9 | data provider |
+| 89 | Institut Pasteur | <https://entrepot.recherche.data.gouv.fr/dataverse/pasteur> |  | 8 | data provider |
+| 90 | CERIC | <https://www.ceric-eric.eu/> |  | 7 | data provider |
+| 91 | EGI DataHub | <https://b2find.eudat.eu/organization/egidatahub> |  | 7 | data provider (no link given; its page on the aggregator) |
+| 92 | DRIHM | <http://www.drihm.eu/> |  | 6 | data provider |
+| 93 | EURO-CORDEX | <https://www.euro-cordex.net/> |  | 4 | data provider |
+| 94 | Naturhistoriska Riksmuseet | <https://herbarium.nrm.se/> |  | 2 | data provider |
+| 95 | STARS4ALL | <https://stars4all.eu/> |  | 2 | data provider |
+
+Hosting repositories: 67, by the repository identifier of the records.
+
+- 444,955 of 1,477,977 records (30%) name no repository identifier; their hosting repositories are not counted.
+
+| # | Hosting repository | Repository URL | Registry identifier | Records | Data provider |
+|---|---|---|---|---|---|
+| 1 | PANGAEA | <https://www.pangaea.de/> | [re3data:r3d100010134](https://www.re3data.org/repository/r3d100010134) | 448,166 | PANGAEA |
+| 2 | DANS: Data Station Archaeology | <https://dans.knaw.nl/en/archaeology/> | [re3data:r3d100014005](https://www.re3data.org/repository/r3d100014005) | 267,138 | DANS Data Station Archaeology |
+| 3 | TextGrid | <https://textgrid.de/en/> | [re3data:r3d100011365](https://www.re3data.org/repository/r3d100011365) | 110,481 | TextGrid |
+| 4 | DA\|RA | <https://www.da-ra.de/search> | [fairsharing:10.25504/FAIRsharing.58wjha](https://doi.org/10.25504/FAIRsharing.58wjha) | 41,729 | da\|ra |
+| 5 | CESSDA | <https://www.cessda.eu/> | [re3data:r3d100010202](https://www.re3data.org/repository/r3d100010202) | 36,815 | CESSDA |
+| 6 | DANS Data Station Social Sciences and Humanities | <https://dans.knaw.nl/en/social-sciences-and-humanities/> | [re3data:r3d100014195](https://www.re3data.org/repository/r3d100014195) | 15,494 | DANS Data Station Social Sciences and Humanities |
+| 7 | B2SHARE |  | [re3data:r3d100011394](https://www.re3data.org/repository/r3d100011394) | 12,300 | LTER, LIFE+Respira, InGRID, EUDAT, Acta Chimica Slovenica |
+| 8 | ISIS DataGateway | <https://www.isis.stfc.ac.uk/Pages/home.aspx> | [re3data:r3d100014115](https://www.re3data.org/repository/r3d100014115) | 11,416 | ISIS Neutron and Muon Source |
+| 9 | DataverseNL | <https://dataverse.nl/> | [re3data:r3d100011201](https://www.re3data.org/repository/r3d100011201) | 10,109 | DataverseNL |
+| 10 | RADAR | <https://www.radar-service.eu/radar/de/home> | [re3data:r3d100012330](https://www.re3data.org/repository/r3d100012330) | 8,342 | RADAR |
+| 11 | European Synchrotron Radiation Facility | <https://www.esrf.fr> | [https://ror.org/02550n020](https://ror.org/02550n020) | 7,755 | ESRF |
+| 12 | ZFDM repository |  | [re3data:r3d100013053](https://www.re3data.org/repository/r3d100013053) | 5,705 | UHH-RDR |
+| 13 | DARIAH-DE | <https://repository.de.dariah.eu/search/?lang=en> | [re3data:r3d100011345](https://www.re3data.org/repository/r3d100011345) | 4,531 | DARIAH-DE |
+| 14 | CORA. Repositori de Dades de Recerca | <https://dataverse.csuc.cat/> | [re3data:r3d100013559](https://www.re3data.org/repository/r3d100013559) | 4,330 | CORA.RDR |
+| 15 | Data INRAE | <https://www.inrae.fr/en> | [re3data:r3d100012673](https://www.re3data.org/repository/r3d100012673) | 4,221 | INRAE |
+| 16 | Institut Laue-Langevin | <https://www.ill.eu/> | [https://ror.org/01xtjs520](https://ror.org/01xtjs520) | 4,123 | ILL |
+| 17 | DaRUS |  | [re3data:r3d100013171](https://www.re3data.org/repository/r3d100013171) | 4,028 | DaRUS |
+| 18 | Sextant | <https://sextant.ifremer.fr/> | [re3data:r3d100013962](https://www.re3data.org/repository/r3d100013962) | 3,488 | Sextant |
+| 19 | World Data Center for Climate | <https://www.wdc-climate.de/ui/> | [re3data:r3d100010299](https://www.re3data.org/repository/r3d100010299) | 2,222 | WDCC |
+| 20 | DataverseNO | <https://dataverse.no/> | [re3data:r3d100012538](https://www.re3data.org/repository/r3d100012538) | 2,125 | DataverseNO |
+| 21 | EDMOND | <https://edmond.mpg.de/> | [re3data:r3d100011387](https://www.re3data.org/repository/r3d100011387) | 2,110 | EDMOND |
+| 22 | DANS Data Station Life Sciences | <https://dans.knaw.nl/en/life-sciences/> | [re3data:r3d100014304](https://www.re3data.org/repository/r3d100014304) | 2,006 | DANS Data Station Life Sciences |
+| 23 | SEANOE | <https://www.seanoe.org/> | [re3data:r3d100011867](https://www.re3data.org/repository/r3d100011867) | 1,720 | SEANOE |
+| 24 | SURF Data Repository | <https://repository.surfsara.nl/> | [re3data:r3d100013084](https://www.re3data.org/repository/r3d100013084) | 1,544 | SURF Data Repository |
+| 25 | Materials Cloud | <https://www.materialscloud.org/home> | [re3data:r3d100012611](https://www.re3data.org/repository/r3d100012611) | 1,536 | Materials Cloud |
+| 26 | RODARE | <https://rodare.hzdr.de/> | [re3data:r3d100012757](https://www.re3data.org/repository/r3d100012757) | 1,523 | RODARE |
+| 27 | UCL | <https://www.ucl.ac.uk/> | [re3data:r3d100013090](https://www.re3data.org/repository/r3d100013090) | 1,479 | UCL |
+| 28 | LINDAT/CLARIAH-CZ repository |  | [re3data:r3d100010386](https://www.re3data.org/repository/r3d100010386) | 1,442 | CLARIN |
+| 29 | heiDATA | <https://heidata.uni-heidelberg.de/> | [re3data:r3d100011108](https://www.re3data.org/repository/r3d100011108) | 1,409 | heiDATA |
+| 30 | DEIMS | <https://deims.org/> | [re3data:r3d100012910](https://www.re3data.org/repository/r3d100012910) | 1,378 | DEIMS |
+| 31 | TUdatalib | <https://tudatalib.ulb.tu-darmstadt.de/> | [re3data:r3d100013029](https://www.re3data.org/repository/r3d100013029) | 1,332 | TUdatalib |
+| 32 | CLARIN.SI repository |  | [re3data:r3d100011922](https://www.re3data.org/repository/r3d100011922) | 1,190 | CLARIN |
+| 33 | GFZ Data Services |  | [re3data:r3d100012335](https://www.re3data.org/repository/r3d100012335) | 1,190 | TERENO, PIK - Potsdam Institute for Climate Impact Research, GIPP - Geophysical Instrument Pool Potsdam , GFZ Data Services, FID GEO |
+| 34 | ICOS Carbon Portal | <https://www.icos-cp.eu/> | [re3data:r3d100012203](https://www.re3data.org/repository/r3d100012203) | 952 | ICOS |
+| 35 | ILC-CNR for CLARIN-IT repository |  | [re3data:r3d100012262](https://www.re3data.org/repository/r3d100012262) | 951 | CLARIN |
+| 36 | Språkbanken Text |  | [re3data:r3d100011013](https://www.re3data.org/repository/r3d100011013) | 909 | CLARIN |
+| 37 | EnviDat | <https://www.envidat.ch> | [re3data:r3d100012587](https://www.re3data.org/repository/r3d100012587) | 885 | EnviDat |
+| 38 | TU Wien Research Data | <https://researchdata.tuwien.ac.at/> | [re3data:r3d100013557](https://www.re3data.org/repository/r3d100013557) | 854 | TU Wien |
+| 39 | CLARIN-PL |  | [re3data:r3d100011802](https://www.re3data.org/repository/r3d100011802) | 515 | CLARIN |
+| 40 | DataDOI | <https://datadoi.ee/> | [re3data:r3d100012333](https://www.re3data.org/repository/r3d100012333) | 440 | DataDOI |
+| 41 | B2SHARE Server Forschungszentrum Jülich |  | [re3data:r3d100013118](https://www.re3data.org/repository/r3d100013118) | 382 | TOAR, LTER, Helmholtz, EURO-CORDEX, EUDAT |
+| 42 | Recherche Data Gouv France |  | [re3data:r3d100013931](https://www.re3data.org/repository/r3d100013931) | 360 | Université de Strasbourg, Université de Lille, Inria, Data Univ. Gustave Eiffel, Data Repository Grenoble Alpes |
+| 43 | Scientific Drilling Database | <http://www.scientificdrilling.org> | [re3data:r3d100010659](https://www.re3data.org/repository/r3d100010659) | 356 | SDDB - Scientific Drilling Database |
+| 44 | NIRD | <https://archive.norstore.no/> | [re3data:r3d100011678](https://www.re3data.org/repository/r3d100011678) | 252 | NIRD |
+| 45 | FMI - The Finnish Meteorological Institute | <https://en.ilmatieteenlaitos.fi/> | [re3data:r3d100013582](https://www.re3data.org/repository/r3d100013582) | 208 | FMI |
+| 46 | ISTA Research Explorer | <https://ist.ac.at/home> | [re3data:r3d100012394](https://www.re3data.org/repository/r3d100012394) | 205 | IST |
+| 47 | PSI - Paul Scherrer Institute | <https://www.psi.ch/en> | [re3data:r3d100013504](https://www.re3data.org/repository/r3d100013504) | 200 | PSI |
+| 48 | Helmholtz-Zentrum Berlin für Materialien und Energie | <https://www.helmholtz-berlin.de/index_en.html> | [opendoar:3680](https://v2.sherpa.ac.uk/id/repository/3680) | 181 | HZB |
+| 49 | GEOFON Seismic Networks | <https://geofon.gfz-potsdam.de/> | [re3data:r3d100011326](https://www.re3data.org/repository/r3d100011326) | 154 | GEOFON |
+| 50 | MIDAS - National Open Access Research Data Archive | <https://midas.lt/public-app.html#/midas?lang=en> | [re3data:r3d100012447](https://www.re3data.org/repository/r3d100012447) | 127 | MIDAS |
+| 51 | DATICE | <https://ssri.is/> | [re3data:r3d100013494](https://www.re3data.org/repository/r3d100013494) | 90 | DATICE |
+| 52 | ISG | <http://www.isgeoid.polimi.it/> | [re3data:r3d100011289](https://www.re3data.org/repository/r3d100011289) | 88 | ISG - International Service for the Geoid |
+| 53 | CRC 1211 Database | <https://www.crc1211db.uni-koeln.de/> | [re3data:r3d100013111](https://www.re3data.org/repository/r3d100013111) | 84 | CRC 1211 Database |
+| 54 | CLARINO Bergen Center repository |  | [re3data:r3d100012020](https://www.re3data.org/repository/r3d100012020) | 68 | CLARIN |
+| 55 | CLARIN-LT |  | [re3data:r3d100012254](https://www.re3data.org/repository/r3d100012254) | 67 | CLARIN |
+| 56 | Center of Estonian Language Resources |  | [re3data:r3d100011941](https://www.re3data.org/repository/r3d100011941) | 51 | CLARIN |
+| 57 | ICGEM | <http://icgem.gfz-potsdam.de/home> | [re3data:r3d100011116](https://www.re3data.org/repository/r3d100011116) | 47 | ICGEM - International Centre for Global Earth Models |
+| 58 | CLARIN-DK-UCPH Repository |  | [re3data:r3d100010387](https://www.re3data.org/repository/r3d100010387) | 43 | CLARIN |
+| 59 | Eurac Research CLARIN Centre |  | [re3data:r3d100012860](https://www.re3data.org/repository/r3d100012860) | 43 | CLARIN |
+| 60 | WSM - World Stress Map | <http://www.world-stress-map.org/> | [re3data:r3d100010664](https://www.re3data.org/repository/r3d100010664) | 30 | WSM - World Stress Map |
+| 61 | DOREL - Université de Lorraine institutional data repository | <https://dorel.univ-lorraine.fr/dataverse/univ-lorraine> | [re3data:r3d100013688](https://www.re3data.org/repository/r3d100013688) | 28 | Université de Lorraine |
+| 62 | FID move | <https://data.fid-move.de/en/> | [re3data:r3d100014142](https://www.re3data.org/repository/r3d100014142) | 27 | FID move |
+| 63 | IGETS - International Geodynamics and Earth Tide Service | <http://isdc.gfz-potsdam.de/igets-data-base/> | [re3data:r3d100010300](https://www.re3data.org/repository/r3d100010300) | 26 | IGETS - International Geodynamics and Earth Tide Service |
+| 64 | INTERMAGNET | <https://intermagnet.github.io/> | [re3data:r3d100011070](https://www.re3data.org/repository/r3d100011070) | 9 | INTERMAGNET |
+| 65 | CERIC | <https://www.ceric-eric.eu/> | [re3data:r3d100013179](https://www.re3data.org/repository/r3d100013179) | 7 | CERIC |
+| 66 | UdS Fedora Commons Repository |  | [re3data:r3d100010384](https://www.re3data.org/repository/r3d100010384) | 4 | CLARIN |
+| 67 | PORTULAN CLARIN repository |  | [re3data:r3d100013046](https://www.re3data.org/repository/r3d100013046) | 2 | CLARIN |
 
 </details>
 
