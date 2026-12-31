@@ -13,40 +13,40 @@ The same results as the [results page](https://marioreale.github.io/eosc-catalog
 - `results.json`: the data of the run.
 - `README.md`: this summary.
 
-Generated 31 December 2026, 08:25 CET from commit `da492c1` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/52922592837)).
+Generated 31 December 2026, 19:29 CET from commit `7869809` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/53016650049)).
 
 - Catalogues: 23 from 16 nodes
 - Configuration checks passed: 126 of 126
-- Endpoints that answered the probe: 21 of 23
+- Endpoints that answered the probe: 20 of 23
 - Tests: 54 passed, 0 failed, 0 skipped, of 54
-- Services listed: 126 from 11 Service Catalogues
+- Services listed: 116 from 10 Service Catalogues
 - Data providers: 109 from 10 Research Product Catalogues
 
 | Node | Catalogue | Type | Checks | Probe | Services or data providers | Notes |
 |---|---|---|---|---|---|---|
-| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Service Catalogue](https://eosc-catalogue.bbmri-eric.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.69 s) | 6 listed |  |
-| EOSC Finland | [EOSC-FI Service Catalogue](https://data.eosc.fi/v1/services) | Service | 5/5 | Up (HTTP 200 · 1.34 s) | 8 listed |  |
-| EOSC DTO (D4Science) | [European DTO Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services) | Service | 5/5 | Up (HTTP 200 · 3.09 s) | 34 listed |  |
-| EOSC Node Slovakia | [EOSC Slovakia - Service Catalogue](https://sc.eosc.sk/api/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.68 s) | 3 listed |  |
-| Data Terra | [Data Terra EOSC Node Service Catalogue](https://services.earth-data.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.68 s) | 21 listed |  |
-| EUDAT | [EUDAT Node Service Catalogue](https://portal.eudat.eu/api/services) | Service | 5/5 | Up (HTTP 200 · 0.66 s) | 7 listed |  |
-| GÉANT | [GEANT Service Catalogue](https://geant-node-catalogue.geant.org/services) | Service | 5/5 | Down (20.02 s; 2nd attempt, the 1st: ConnectError) |  |  |
+| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Service Catalogue](https://eosc-catalogue.bbmri-eric.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.56 s) | 6 listed |  |
+| EOSC Finland | [EOSC-FI Service Catalogue](https://data.eosc.fi/v1/services) | Service | 5/5 | Up (HTTP 200 · 1.08 s) | 8 listed |  |
+| EOSC DTO (D4Science) | [European DTO Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services) | Service | 5/5 | Up (HTTP 200 · 4.92 s) | 34 listed |  |
+| EOSC Node Slovakia | [EOSC Slovakia - Service Catalogue](https://sc.eosc.sk/api/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.57 s) | 3 listed |  |
+| Data Terra | [Data Terra EOSC Node Service Catalogue](https://services.earth-data.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.53 s) | 21 listed |  |
+| EUDAT | [EUDAT Node Service Catalogue](https://portal.eudat.eu/api/services) | Service | 5/5 | Up (HTTP 200 · 0.76 s) | 7 listed |  |
+| GÉANT | [GEANT Service Catalogue](https://geant-node-catalogue.geant.org/services) | Service | 5/5 | Down (20.01 s; 2nd attempt, the 1st: ConnectError) |  |  |
 | EGI | [EGI Service Catalogue](https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services) | Service | 5/5 | Up (HTTP 200 · 1.39 s) | 16 listed |  |
-| EOSC Node Italy | [EOSC Node \| Italy Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services) | Service | 5/5 | Up (HTTP 200 · 1.94 s) | 6 listed |  |
-| PaNOSC | [PaNOSC Service Catalogue](https://pan-training.eu/service-catalogue/api/v3/services) | Service | 5/5 | Up (HTTP 200 · 0.7 s) | 14 listed |  |
-| EOSC Node Scholarly Commons | [EOSC Node \| Scholarly Commons Service Catalogue](https://eosc.scholarlycommons.eu/api/eosc/v1/services) | Service | 5/5 | Up (HTTP 200 · 1.03 s) | 10 listed |  |
-| Life Sciences Connect | [EOSC Node \| Life Sciences Connect Service Catalogue](https://node.eosc-lifesciences-connect.eu/catalogue/services) | Service | 5/5 | Up (HTTP 200 · 1.49 s) | 1 listed |  |
-| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Data Set Catalogue](https://eosc-catalogue.bbmri-eric.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.63 s) | 1 data provider, 1 hosting repository |  |
-| CERN | [CERN Open Data Portal](https://opendata.cern/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.92 s) | 1 data provider, 1 hosting repository |  |
-| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.74 s) | 1 data provider, 1 hosting repository |  |
-| EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.48 s; 2nd attempt, the 1st: No answer within 20 s) | 1 data provider, 1 hosting repository |  |
-| Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.62 s) | 4 data providers, 4 hosting repositories |  |
-| PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.96 s) | 1 data provider, 1 hosting repository |  |
-| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Up · note (HTTP 200 · 6.59 s) | 95 data providers, 67 hosting repositories | Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried |
-| EOSC DTO (D4Science) | [EOSC Node \| EU DTO Zenodo Community](https://zenodo.org/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.53 s) | 1 data provider, 1 hosting repository |  |
-| EOSC Node Czechia | [National Metadata Directory](https://nma.du.cesnet.cz/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.15 s) | 3 data providers, 3 hosting repositories |  |
-| EOSC Node Poland | [RepOD Repository for Open Data](https://repod.icm.edu.pl/oai) | Research product | 6/6 | Down (HTTP 200 · 0.68 s; 2nd attempt, the 1st: Answered, but not with XML) |  |  |
-| EOSC Node Latvia | [DataverseLV Dataverse OAI Archive](https://dv.dataverse.lv/oai) | Research product | 6/6 | Up (HTTP 200 · 0.39 s) | 1 data provider, 1 hosting repository |  |
+| EOSC Node Italy | [EOSC Node \| Italy Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services) | Service | 5/5 | Up (HTTP 200 · 6.25 s) | 6 listed |  |
+| PaNOSC | [PaNOSC Service Catalogue](https://pan-training.eu/service-catalogue/api/v3/services) | Service | 5/5 | Up (HTTP 200 · 0.63 s) | 14 listed |  |
+| EOSC Node Scholarly Commons | [EOSC Node \| Scholarly Commons Service Catalogue](https://eosc.scholarlycommons.eu/api/eosc/v1/services) | Service | 5/5 | Down (HTTP 503 · 0.41 s; 2nd attempt, the 1st: HTTP 503) |  |  |
+| Life Sciences Connect | [EOSC Node \| Life Sciences Connect Service Catalogue](https://node.eosc-lifesciences-connect.eu/catalogue/services) | Service | 5/5 | Up (HTTP 200 · 0.94 s) | 1 listed |  |
+| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Data Set Catalogue](https://eosc-catalogue.bbmri-eric.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.91 s) | 1 data provider, 1 hosting repository |  |
+| CERN | [CERN Open Data Portal](https://opendata.cern/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.96 s) | 1 data provider, 1 hosting repository |  |
+| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.73 s) | 1 data provider, 1 hosting repository |  |
+| EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.75 s) | 1 data provider, 1 hosting repository |  |
+| Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.53 s) | 4 data providers, 4 hosting repositories |  |
+| PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.69 s) | 1 data provider, 1 hosting repository |  |
+| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Up · note (HTTP 200 · 1.66 s) | 95 data providers, 67 hosting repositories | Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried |
+| EOSC DTO (D4Science) | [EOSC Node \| EU DTO Zenodo Community](https://zenodo.org/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.56 s) | 1 data provider, 1 hosting repository |  |
+| EOSC Node Czechia | [National Metadata Directory](https://nma.du.cesnet.cz/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.88 s) | 3 data providers, 3 hosting repositories |  |
+| EOSC Node Poland | [RepOD Repository for Open Data](https://repod.icm.edu.pl/oai) | Research product | 6/6 | Down (HTTP 200 · 0.69 s; 2nd attempt, the 1st: Answered, but not with XML) |  |  |
+| EOSC Node Latvia | [DataverseLV Dataverse OAI Archive](https://dv.dataverse.lv/oai) | Research product | 6/6 | Up (HTTP 200 · 0.88 s) | 1 data provider, 1 hosting repository |  |
 
 ## Services by scientific domain
 
@@ -58,12 +58,10 @@ gives none, the node helpdesk found on the node landing page (NLP).
 | Domain | Services | Providing nodes |
 |---|---|---|
 | Natural sciences | 59 | Data Terra (20), EOSC DTO (D4Science) (18), PaNOSC (14), EOSC Node Italy (3), EOSC Finland (2), EOSC Node Slovakia (2) |
-| Generic | 45 | EGI (16), EOSC Node Scholarly Commons (8), EUDAT (7), EOSC Finland (6), EOSC Node Italy (4), Data Terra (2), EOSC Node Slovakia (1), Life Sciences Connect (1) |
+| Generic | 37 | EGI (16), EUDAT (7), EOSC Finland (6), EOSC Node Italy (4), Data Terra (2), EOSC Node Slovakia (1), Life Sciences Connect (1) |
 | Engineering and technology | 17 | EOSC DTO (D4Science) (14), EOSC Node Italy (3) |
 | Agricultural sciences | 8 | EOSC DTO (D4Science) (4), EOSC Node Italy (3), EOSC Node Slovakia (1) |
 | Medical and health sciences | 7 | BBMRI-ERIC (6), EOSC Node Slovakia (1) |
-| Humanities | 2 | EOSC Node Scholarly Commons (2) |
-| Social sciences | 2 | EOSC Node Scholarly Commons (2) |
 | Other | 6 | EOSC DTO (D4Science) (6) |
 
 <details>
@@ -134,55 +132,47 @@ gives none, the node helpdesk found on the node landing page (NLP).
 </details>
 
 <details>
-<summary>Generic: 45 services</summary>
+<summary>Generic: 37 services</summary>
 
 | # | Service | Node | Service URL | Helpdesk contact |
 |---|---|---|---|---|
 | 1 | AAI & SSO Earth-Data | Data Terra | <https://sso.earth-data.fr> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
-| 2 | Argos | EOSC Node Scholarly Commons | <https://argos.openaire.eu/portal/> | [https://argos.openaire.eu/portal/support.html](https://argos.openaire.eu/portal/support.html) |
-| 3 | B2ACCESS | EUDAT | <https://b2access.eudat.eu/> | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
-| 4 | B2DROP | EUDAT | <https://b2drop.eudat.eu/> | [support@eudat.eu](mailto:support@eudat.eu) |
-| 5 | B2FIND | EUDAT | <https://b2find.eudat.eu/> | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
-| 6 | B2HANDLE | EUDAT | <https://www.eudat.eu/service-catalogue/b2handle> | [support@eudat.eu](mailto:support@eudat.eu) |
-| 7 | B2SAFE | EUDAT | <https://eudat.eu/service-catalogue/b2safe> | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
-| 8 | B2SHARE | EUDAT | <https://b2share.eudat.eu/> | [support@eudat.eu](mailto:support@eudat.eu) |
-| 9 | Check-in | EGI | <https://www.egi.eu/service/check-in/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 10 | Cloud Compute | EGI | <https://www.egi.eu/service/cloud-compute/> | [cloud-compute-support@mailman.egi.eu](mailto:cloud-compute-support@mailman.egi.eu) |
-| 11 | Cloud Container Compute | EGI | <https://www.egi.eu/service/cloud-container-compute/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 12 | D4Science Cloud Computing Platform | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/cloud-computing-platform> | [support@d4science.org](mailto:support@d4science.org) |
-| 13 | D4Science Workspace | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/workspace> | [support@d4science.org](mailto:support@d4science.org) |
-| 14 | Data Transfer | EGI | <https://www.egi.eu/service/data-transfer/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 15 | DataCite | EUDAT | <https://eudat.eu/service-catalogue/datacite> | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
-| 16 | DataHub | EGI | <https://www.egi.eu/service/datahub/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 17 | Fairdata Services | EOSC Finland | <https://www.fairdata.fi> | [servicedesk@csc.fi](mailto:servicedesk@csc.fi) |
-| 18 | File format validation service | EOSC Finland | <https://validation.digitalpreservation.fi/> | [pas-support@csc.fi](mailto:pas-support@csc.fi) |
-| 19 | Finto - Finnish Ontology and Vocabulary Service | EOSC Finland | <https://finto.fi/en> | [finto-posti@helsinki.fi](mailto:finto-posti@helsinki.fi) |
-| 20 | FitSM Training | EGI | <https://www.egi.eu/service/fitsm-training/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 21 | Galaxy Europe | Life Sciences Connect | <https://catalogue.eosc-lifesciences-connect.eu/platform/galaxy-europe> | [https://eosc-lifesciences-connect.eu/contact-information](https://eosc-lifesciences-connect.eu/contact-information) (node helpdesk, NLP) |
-| 22 | GEODES | Data Terra | <https://geodes-portal.cnes.fr> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
-| 23 | High-Throughput Compute | EGI | <https://www.egi.eu/service/high-throughput-compute/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 24 | Infrastructure Manager | EGI | <https://www.egi.eu/service/infrastructure-manager/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 25 | IRIS AperTO | EOSC Node Italy | <https://iris.unito.it/> | [catalogo-ricerca@unito.it](mailto:catalogo-ricerca@unito.it) |
-| 26 | IRIS CNR | EOSC Node Italy | <https://iris.cnr.it/> | [prodotti.ricerca@cnr.it](mailto:prodotti.ricerca@cnr.it) |
-| 27 | ISO 27001 Training | EGI | <https://www.egi.eu/service/iso-27001-training/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 28 | Notebooks | EGI | <https://www.egi.eu/service/notebooks/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 29 | Online Storage | EGI | <https://www.egi.eu/service/online-storage/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 30 | OpenAIRE CONNECT | EOSC Node Scholarly Commons | <https://connect.openaire.eu/> | [https://connect.openaire.eu/support/helpdesk.html](https://connect.openaire.eu/support/helpdesk.html) |
-| 31 | OpenAIRE Graph | EOSC Node Scholarly Commons | <https://graph.openaire.eu> | [https://graph.openaire.eu/helpdesk](https://graph.openaire.eu/helpdesk) |
-| 32 | OpenAIRE MONITOR | EOSC Node Scholarly Commons | <https://monitor.openaire.eu/> | [https://www.openaire.eu/helpdesk](https://www.openaire.eu/helpdesk) |
-| 33 | OpenAIRE PROVIDE | EOSC Node Scholarly Commons | <https://provide.openaire.eu> | [https://www.openaire.eu/helpdesk](https://www.openaire.eu/helpdesk) |
-| 34 | OpenAIRE ScholeXplorer | EOSC Node Scholarly Commons | <https://scholexplorer.openaire.eu> | [https://scholexplorer.openaire.eu/contact-us](https://scholexplorer.openaire.eu/contact-us) |
-| 35 | OpenAIRE UsageCounts | EOSC Node Scholarly Commons | <https://usagecounts.openaire.eu/> | [https://usagecounts.openaire.eu/contact](https://usagecounts.openaire.eu/contact) |
-| 36 | OpenPlato | EOSC Node Scholarly Commons | <https://openplato.eu/> | [helpdesk@openaire.eu](mailto:helpdesk@openaire.eu) |
-| 37 | Paituli | EOSC Finland | <https://paituli.csc.fi> | [servicedesk@csc.fi](mailto:servicedesk@csc.fi) |
-| 38 | Replay | EGI | <https://www.egi.eu/service/replay> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 39 | Research.fi | EOSC Finland | <https://research.fi/en/> | [tiedejatutkimus@csc.fi](mailto:tiedejatutkimus@csc.fi) |
-| 40 | Secret Store | EGI | <https://www.egi.eu/service/secrets-store/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 41 | SK CRIS - Information system for science and research | EOSC Node Slovakia | <https://www.skcris.sk/en> | [skcris.admin@cvtisr.sk](mailto:skcris.admin@cvtisr.sk) |
-| 42 | Software Distribution | EGI | <https://www.egi.eu/service/software-distribution/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 43 | The Language Bank of Finland | EOSC Finland | <https://www.kielipankki.fi/language-bank/> | [kielipankki@csc.fi](mailto:kielipankki@csc.fi) |
-| 44 | Training Infrastructure | EGI | <https://www.egi.eu/service/training-infrastructure/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
-| 45 | Workload Manager | EGI | <https://www.egi.eu/service/workload-manager/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 2 | B2ACCESS | EUDAT | <https://b2access.eudat.eu/> | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
+| 3 | B2DROP | EUDAT | <https://b2drop.eudat.eu/> | [support@eudat.eu](mailto:support@eudat.eu) |
+| 4 | B2FIND | EUDAT | <https://b2find.eudat.eu/> | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
+| 5 | B2HANDLE | EUDAT | <https://www.eudat.eu/service-catalogue/b2handle> | [support@eudat.eu](mailto:support@eudat.eu) |
+| 6 | B2SAFE | EUDAT | <https://eudat.eu/service-catalogue/b2safe> | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
+| 7 | B2SHARE | EUDAT | <https://b2share.eudat.eu/> | [support@eudat.eu](mailto:support@eudat.eu) |
+| 8 | Check-in | EGI | <https://www.egi.eu/service/check-in/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 9 | Cloud Compute | EGI | <https://www.egi.eu/service/cloud-compute/> | [cloud-compute-support@mailman.egi.eu](mailto:cloud-compute-support@mailman.egi.eu) |
+| 10 | Cloud Container Compute | EGI | <https://www.egi.eu/service/cloud-container-compute/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 11 | D4Science Cloud Computing Platform | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/cloud-computing-platform> | [support@d4science.org](mailto:support@d4science.org) |
+| 12 | D4Science Workspace | EOSC Node Italy | <https://eosc.it/web/eosc-it_lab/workspace> | [support@d4science.org](mailto:support@d4science.org) |
+| 13 | Data Transfer | EGI | <https://www.egi.eu/service/data-transfer/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 14 | DataCite | EUDAT | <https://eudat.eu/service-catalogue/datacite> | [helpdesk@eudat.eu](mailto:helpdesk@eudat.eu) |
+| 15 | DataHub | EGI | <https://www.egi.eu/service/datahub/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 16 | Fairdata Services | EOSC Finland | <https://www.fairdata.fi> | [servicedesk@csc.fi](mailto:servicedesk@csc.fi) |
+| 17 | File format validation service | EOSC Finland | <https://validation.digitalpreservation.fi/> | [pas-support@csc.fi](mailto:pas-support@csc.fi) |
+| 18 | Finto - Finnish Ontology and Vocabulary Service | EOSC Finland | <https://finto.fi/en> | [finto-posti@helsinki.fi](mailto:finto-posti@helsinki.fi) |
+| 19 | FitSM Training | EGI | <https://www.egi.eu/service/fitsm-training/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 20 | Galaxy Europe | Life Sciences Connect | <https://catalogue.eosc-lifesciences-connect.eu/platform/galaxy-europe> | [https://eosc-lifesciences-connect.eu/contact-information](https://eosc-lifesciences-connect.eu/contact-information) (node helpdesk, NLP) |
+| 21 | GEODES | Data Terra | <https://geodes-portal.cnes.fr> | [helpdesk@earth-data.eu](mailto:helpdesk@earth-data.eu) (node helpdesk, NLP) |
+| 22 | High-Throughput Compute | EGI | <https://www.egi.eu/service/high-throughput-compute/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 23 | Infrastructure Manager | EGI | <https://www.egi.eu/service/infrastructure-manager/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 24 | IRIS AperTO | EOSC Node Italy | <https://iris.unito.it/> | [catalogo-ricerca@unito.it](mailto:catalogo-ricerca@unito.it) |
+| 25 | IRIS CNR | EOSC Node Italy | <https://iris.cnr.it/> | [prodotti.ricerca@cnr.it](mailto:prodotti.ricerca@cnr.it) |
+| 26 | ISO 27001 Training | EGI | <https://www.egi.eu/service/iso-27001-training/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 27 | Notebooks | EGI | <https://www.egi.eu/service/notebooks/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 28 | Online Storage | EGI | <https://www.egi.eu/service/online-storage/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 29 | Paituli | EOSC Finland | <https://paituli.csc.fi> | [servicedesk@csc.fi](mailto:servicedesk@csc.fi) |
+| 30 | Replay | EGI | <https://www.egi.eu/service/replay> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 31 | Research.fi | EOSC Finland | <https://research.fi/en/> | [tiedejatutkimus@csc.fi](mailto:tiedejatutkimus@csc.fi) |
+| 32 | Secret Store | EGI | <https://www.egi.eu/service/secrets-store/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 33 | SK CRIS - Information system for science and research | EOSC Node Slovakia | <https://www.skcris.sk/en> | [skcris.admin@cvtisr.sk](mailto:skcris.admin@cvtisr.sk) |
+| 34 | Software Distribution | EGI | <https://www.egi.eu/service/software-distribution/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 35 | The Language Bank of Finland | EOSC Finland | <https://www.kielipankki.fi/language-bank/> | [kielipankki@csc.fi](mailto:kielipankki@csc.fi) |
+| 36 | Training Infrastructure | EGI | <https://www.egi.eu/service/training-infrastructure/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
+| 37 | Workload Manager | EGI | <https://www.egi.eu/service/workload-manager/> | [helpdesk@ggus.org](mailto:helpdesk@ggus.org) (node helpdesk, NLP) |
 
 </details>
 
@@ -239,26 +229,6 @@ gives none, the node helpdesk found on the node landing page (NLP).
 | 5 | BBMRI-ERIC Monitoring | BBMRI-ERIC | <https://status.bbmri-eric.eu/> | [https://dev3.bbmri-eric.eu/bbmri-helpdesk/](https://dev3.bbmri-eric.eu/bbmri-helpdesk/) (node helpdesk, NLP) |
 | 6 | BBMRI-ERIC Negotiator | BBMRI-ERIC | <https://negotiator.bbmri-eric.eu/> | [https://dev3.bbmri-eric.eu/bbmri-helpdesk/](https://dev3.bbmri-eric.eu/bbmri-helpdesk/) (node helpdesk, NLP) |
 | 7 | Genome of Slovakia | EOSC Node Slovakia | <https://gos.cusp.uniba.sk/> | [gos@cusp.uniba.sk](mailto:gos@cusp.uniba.sk) |
-
-</details>
-
-<details>
-<summary>Humanities: 2 services</summary>
-
-| # | Service | Node | Service URL | Helpdesk contact |
-|---|---|---|---|---|
-| 1 | GoTriple | EOSC Node Scholarly Commons | <https://www.gotriple.eu/> | [scholarlycommons@openaire.eu](mailto:scholarlycommons@openaire.eu) |
-| 2 | Hypotheses | EOSC Node Scholarly Commons | <https://hypotheses.org/> | [scholarlycommons@openaire.eu](mailto:scholarlycommons@openaire.eu) |
-
-</details>
-
-<details>
-<summary>Social sciences: 2 services</summary>
-
-| # | Service | Node | Service URL | Helpdesk contact |
-|---|---|---|---|---|
-| 1 | GoTriple | EOSC Node Scholarly Commons | <https://www.gotriple.eu/> | [scholarlycommons@openaire.eu](mailto:scholarlycommons@openaire.eu) |
-| 2 | Hypotheses | EOSC Node Scholarly Commons | <https://hypotheses.org/> | [scholarlycommons@openaire.eu](mailto:scholarlycommons@openaire.eu) |
 
 </details>
 
@@ -470,24 +440,6 @@ Read from each catalogue's services API in this run, sorted by name.
 </details>
 
 <details>
-<summary>EOSC Node Scholarly Commons · EOSC Node \| Scholarly Commons Service Catalogue: 10 listed</summary>
-
-| # | Service | Id | Scientific domains |
-|---|---|---|---|
-| 1 | [Argos](https://argos.openaire.eu/portal/) | `openaire.argos` | Generic |
-| 2 | [GoTriple](https://www.gotriple.eu/) | `operas.gotriple` | Social sciences, Humanities |
-| 3 | [Hypotheses](https://hypotheses.org/) | `operas.hypotheses` | Social sciences, Humanities |
-| 4 | [OpenAIRE CONNECT](https://connect.openaire.eu/) | `openaire.connect` | Generic |
-| 5 | [OpenAIRE Graph](https://graph.openaire.eu) | `openaire.graph` | Generic |
-| 6 | [OpenAIRE MONITOR](https://monitor.openaire.eu/) | `openaire.monitor` | Generic |
-| 7 | [OpenAIRE PROVIDE](https://provide.openaire.eu) | `openaire.provide` | Generic |
-| 8 | [OpenAIRE ScholeXplorer](https://scholexplorer.openaire.eu) | `openaire.scholexplorer` | Generic |
-| 9 | [OpenAIRE UsageCounts](https://usagecounts.openaire.eu/) | `openaire.usagecounts` | Generic |
-| 10 | [OpenPlato](https://openplato.eu/) | `openaire.openplato` | Generic |
-
-</details>
-
-<details>
 <summary>Life Sciences Connect · EOSC Node \| Life Sciences Connect Service Catalogue: 1 listed</summary>
 
 | # | Service | Id | Scientific domains |
@@ -554,7 +506,7 @@ ListIdentifiers answer reports (reported) or the identifiers listed (counted).
 
 | # | Data provider | Homepage URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
-| 1 | IRIS - CNR - prod | <https://iris.cnr.it/> | `https://iris.cnr.it/oai/openaire4` | 463,423 (reported) | the catalogue itself |
+| 1 | IRIS - CNR - prod | <https://iris.cnr.it/> | `https://iris.cnr.it/oai/openaire4` | 463,462 (reported) | the catalogue itself |
 
 </details>
 
