@@ -17,10 +17,10 @@ Generated 1 January 2027, 08:25 CET from commit `1f682fd` ([CI run](https://gith
 
 - Catalogues: 23 from 16 nodes
 - Configuration checks passed: 126 of 126
-- Endpoints that answered the probe: 19 of 23
+- Endpoints that answered the probe: 20 of 23
 - Tests: 54 passed, 0 failed, 0 skipped, of 54
 - Services listed: 116 from 10 Service Catalogues
-- Data providers: 108 from 9 Research Product Catalogues
+- Data providers: 109 from 10 Research Product Catalogues
 
 | Node | Catalogue | Type | Checks | Probe | Services or data providers | Notes |
 |---|---|---|---|---|---|---|
@@ -38,7 +38,7 @@ Generated 1 January 2027, 08:25 CET from commit `1f682fd` ([CI run](https://gith
 | Life Sciences Connect | [EOSC Node \| Life Sciences Connect Service Catalogue](https://node.eosc-lifesciences-connect.eu/catalogue/services) | Service | 5/5 | Up (HTTP 200 · 0.82 s) | 1 listed |  |
 | BBMRI-ERIC | [EOSC Node BBMRI-ERIC Data Set Catalogue](https://eosc-catalogue.bbmri-eric.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.55 s) | 1 data provider, 1 hosting repository |  |
 | CERN | [CERN Open Data Portal](https://opendata.cern/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.89 s) | 1 data provider, 1 hosting repository |  |
-| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Timeout (20.28 s; 2nd attempt, the 1st: No answer within 20 s) |  |  |
+| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.83 s; tested again 1 January 2027, 09:26 CET, in the full run: No answer within 20 s) | 1 data provider, 1 hosting repository |  |
 | EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.81 s) | 1 data provider, 1 hosting repository |  |
 | Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.51 s) | 4 data providers, 4 hosting repositories |  |
 | PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.82 s) | 1 data provider, 1 hosting repository |  |
@@ -451,11 +451,11 @@ Read from each catalogue's services API in this run, sorted by name.
 
 ## Research products: unique data providers
 
-**107 unique data providers** from **9 contributing nodes** (9 Research Product Catalogues): the sources the
+**108 unique data providers** from **9 contributing nodes** (10 Research Product Catalogues): the sources the
 catalogues get their records from, a repository or, for an aggregator, a
 harvesting source that may gather several repositories. A data provider
-found by more than one catalogue is counted once (108 found in all).
-They hold their records in **78 hosting repositories**, named by
+found by more than one catalogue is counted once (109 found in all).
+They hold their records in **79 hosting repositories**, named by
 the records' repository identifier and merged by identifier or homepage
 across catalogues (69 with a registry identifier).
 
@@ -466,13 +466,13 @@ across catalogues (69 with a registry identifier).
 | EUDAT | B2FIND | 95 | 67 |
 | Data Terra | Data Terra research products | 4 | 4 |
 | EOSC Node Czechia | National Metadata Directory | 3 | 3 |
+| EOSC Node Italy | CNR IRIS, IRIS AperTO (Università di Torino) | 2 | 2 |
 | BBMRI-ERIC | EOSC Node BBMRI-ERIC Data Set Catalogue | 1 | 1 |
 | CERN | CERN Open Data Portal | 1 | 1 |
 | EOSC DTO (D4Science) | EOSC Node \| EU DTO Zenodo Community | 1 | 1 |
-| EOSC Node Italy | IRIS AperTO (Università di Torino) | 1 | 1 |
 | EOSC Node Latvia | DataverseLV Dataverse OAI Archive | 1 | 1 |
 | PaNOSC | RODARE (Rossendorf Data Repository) | 1 | 1 |
-| **All 9 nodes** | 9 | **107** | **78** |
+| **All 9 nodes** | 10 | **108** | **79** |
 
 ## Data providers of each Research Product Catalogue
 
@@ -498,6 +498,15 @@ ListIdentifiers answer reports (reported) or the identifiers listed (counted).
 | # | Data provider | Homepage URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
 | 1 | CERN Open Data Portal | <https://opendata.cern/> | `https://opendata.cern/oai2d` | 74,648 (reported) | the catalogue itself |
+
+</details>
+
+<details>
+<summary>EOSC Node Italy · CNR IRIS: 1 data provider, 1 hosting repository (self)</summary>
+
+| # | Data provider | Homepage URL | OAI-PMH or source URL | Records | How found |
+|---|---|---|---|---|---|
+| 1 | IRIS - CNR - prod | <https://iris.cnr.it/> | `https://iris.cnr.it/oai/openaire4` | 463,423 (reported) | the catalogue itself |
 
 </details>
 
