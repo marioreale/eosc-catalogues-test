@@ -13,40 +13,40 @@ The same results as the [results page](https://marioreale.github.io/eosc-catalog
 - `results.json`: the data of the run.
 - `README.md`: this summary.
 
-Generated 31 December 2026, 19:29 CET from commit `7869809` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/53016650049)).
+Generated 1 January 2027, 08:25 CET from commit `1f682fd` ([CI run](https://github.com/marioreale/eosc-catalogues-test/actions/runs/53106115084)).
 
 - Catalogues: 23 from 16 nodes
 - Configuration checks passed: 126 of 126
-- Endpoints that answered the probe: 20 of 23
+- Endpoints that answered the probe: 19 of 23
 - Tests: 54 passed, 0 failed, 0 skipped, of 54
 - Services listed: 116 from 10 Service Catalogues
-- Data providers: 109 from 10 Research Product Catalogues
+- Data providers: 108 from 9 Research Product Catalogues
 
 | Node | Catalogue | Type | Checks | Probe | Services or data providers | Notes |
 |---|---|---|---|---|---|---|
-| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Service Catalogue](https://eosc-catalogue.bbmri-eric.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.56 s) | 6 listed |  |
-| EOSC Finland | [EOSC-FI Service Catalogue](https://data.eosc.fi/v1/services) | Service | 5/5 | Up (HTTP 200 · 1.08 s) | 8 listed |  |
-| EOSC DTO (D4Science) | [European DTO Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services) | Service | 5/5 | Up (HTTP 200 · 4.92 s) | 34 listed |  |
-| EOSC Node Slovakia | [EOSC Slovakia - Service Catalogue](https://sc.eosc.sk/api/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.57 s) | 3 listed |  |
-| Data Terra | [Data Terra EOSC Node Service Catalogue](https://services.earth-data.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.53 s) | 21 listed |  |
-| EUDAT | [EUDAT Node Service Catalogue](https://portal.eudat.eu/api/services) | Service | 5/5 | Up (HTTP 200 · 0.76 s) | 7 listed |  |
-| GÉANT | [GEANT Service Catalogue](https://geant-node-catalogue.geant.org/services) | Service | 5/5 | Down (20.01 s; 2nd attempt, the 1st: ConnectError) |  |  |
-| EGI | [EGI Service Catalogue](https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services) | Service | 5/5 | Up (HTTP 200 · 1.39 s) | 16 listed |  |
-| EOSC Node Italy | [EOSC Node \| Italy Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services) | Service | 5/5 | Up (HTTP 200 · 6.25 s) | 6 listed |  |
-| PaNOSC | [PaNOSC Service Catalogue](https://pan-training.eu/service-catalogue/api/v3/services) | Service | 5/5 | Up (HTTP 200 · 0.63 s) | 14 listed |  |
-| EOSC Node Scholarly Commons | [EOSC Node \| Scholarly Commons Service Catalogue](https://eosc.scholarlycommons.eu/api/eosc/v1/services) | Service | 5/5 | Down (HTTP 503 · 0.41 s; 2nd attempt, the 1st: HTTP 503) |  |  |
-| Life Sciences Connect | [EOSC Node \| Life Sciences Connect Service Catalogue](https://node.eosc-lifesciences-connect.eu/catalogue/services) | Service | 5/5 | Up (HTTP 200 · 0.94 s) | 1 listed |  |
-| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Data Set Catalogue](https://eosc-catalogue.bbmri-eric.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.91 s) | 1 data provider, 1 hosting repository |  |
-| CERN | [CERN Open Data Portal](https://opendata.cern/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.96 s) | 1 data provider, 1 hosting repository |  |
-| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.73 s) | 1 data provider, 1 hosting repository |  |
-| EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.75 s) | 1 data provider, 1 hosting repository |  |
-| Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.53 s) | 4 data providers, 4 hosting repositories |  |
-| PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.69 s) | 1 data provider, 1 hosting repository |  |
-| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Up · note (HTTP 200 · 1.66 s) | 95 data providers, 67 hosting repositories | Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried |
-| EOSC DTO (D4Science) | [EOSC Node \| EU DTO Zenodo Community](https://zenodo.org/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.56 s) | 1 data provider, 1 hosting repository |  |
-| EOSC Node Czechia | [National Metadata Directory](https://nma.du.cesnet.cz/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.88 s) | 3 data providers, 3 hosting repositories |  |
-| EOSC Node Poland | [RepOD Repository for Open Data](https://repod.icm.edu.pl/oai) | Research product | 6/6 | Down (HTTP 200 · 0.69 s; 2nd attempt, the 1st: Answered, but not with XML) |  |  |
-| EOSC Node Latvia | [DataverseLV Dataverse OAI Archive](https://dv.dataverse.lv/oai) | Research product | 6/6 | Up (HTTP 200 · 0.88 s) | 1 data provider, 1 hosting repository |  |
+| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Service Catalogue](https://eosc-catalogue.bbmri-eric.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.55 s) | 6 listed |  |
+| EOSC Finland | [EOSC-FI Service Catalogue](https://data.eosc.fi/v1/services) | Service | 5/5 | Up (HTTP 200 · 1.49 s) | 8 listed |  |
+| EOSC DTO (D4Science) | [European DTO Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-Node-DTO/services) | Service | 5/5 | Up (HTTP 200 · 6.34 s) | 34 listed |  |
+| EOSC Node Slovakia | [EOSC Slovakia - Service Catalogue](https://sc.eosc.sk/api/v1/services) | Service | 5/5 | Up (HTTP 200 · 0.61 s) | 3 listed |  |
+| Data Terra | [Data Terra EOSC Node Service Catalogue](https://services.earth-data.eu/services) | Service | 5/5 | Up (HTTP 200 · 0.51 s) | 21 listed |  |
+| EUDAT | [EUDAT Node Service Catalogue](https://portal.eudat.eu/api/services) | Service | 5/5 | Up (HTTP 200 · 0.61 s) | 7 listed |  |
+| GÉANT | [GEANT Service Catalogue](https://geant-node-catalogue.geant.org/services) | Service | 5/5 | Down (20.02 s; 2nd attempt, the 1st: ConnectError) |  |  |
+| EGI | [EGI Service Catalogue](https://egi-eosc-catalogue.dyn.cloud.e-infra.cz/services) | Service | 5/5 | Up (HTTP 200 · 1.59 s) | 16 listed |  |
+| EOSC Node Italy | [EOSC Node \| Italy Service Catalogue](https://gcat.d4science.org/gcat/ext/eosc/EOSC-IT_Node/services) | Service | 5/5 | Up (HTTP 200 · 1.95 s) | 6 listed |  |
+| PaNOSC | [PaNOSC Service Catalogue](https://pan-training.eu/service-catalogue/api/v3/services) | Service | 5/5 | Up (HTTP 200 · 0.84 s) | 14 listed |  |
+| EOSC Node Scholarly Commons | [EOSC Node \| Scholarly Commons Service Catalogue](https://eosc.scholarlycommons.eu/api/eosc/v1/services) | Service | 5/5 | Down (HTTP 503 · 0.46 s; 2nd attempt, the 1st: HTTP 503) |  |  |
+| Life Sciences Connect | [EOSC Node \| Life Sciences Connect Service Catalogue](https://node.eosc-lifesciences-connect.eu/catalogue/services) | Service | 5/5 | Up (HTTP 200 · 0.82 s) | 1 listed |  |
+| BBMRI-ERIC | [EOSC Node BBMRI-ERIC Data Set Catalogue](https://eosc-catalogue.bbmri-eric.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.55 s) | 1 data provider, 1 hosting repository |  |
+| CERN | [CERN Open Data Portal](https://opendata.cern/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.89 s) | 1 data provider, 1 hosting repository |  |
+| EOSC Node Italy | [CNR IRIS](https://iris.cnr.it/oai/openaire4) | Research product | 6/6 | Timeout (20.28 s; 2nd attempt, the 1st: No answer within 20 s) |  |  |
+| EOSC Node Italy | [IRIS AperTO (Università di Torino)](https://iris.unito.it/oai/openaire4) | Research product | 6/6 | Up (HTTP 200 · 0.81 s) | 1 data provider, 1 hosting repository |  |
+| Data Terra | [Data Terra research products](https://resources.earth-data.eu/oai) | Research product | 6/6 | Up (HTTP 200 · 0.51 s) | 4 data providers, 4 hosting repositories |  |
+| PaNOSC | [RODARE (Rossendorf Data Repository)](https://rodare.hzdr.de/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.82 s) | 1 data provider, 1 hosting repository |  |
+| EUDAT | [B2FIND](https://b2find.eudat.eu/oai) | Research product | 6/6 | Up · note (HTTP 200 · 1.62 s) | 95 data providers, 67 hosting repositories | Identify declares baseURL http://131.175.206.246/oai, not the endpoint queried |
+| EOSC DTO (D4Science) | [EOSC Node \| EU DTO Zenodo Community](https://zenodo.org/oai2d) | Research product | 6/6 | Up (HTTP 200 · 0.48 s) | 1 data provider, 1 hosting repository |  |
+| EOSC Node Czechia | [National Metadata Directory](https://nma.du.cesnet.cz/oai2d) | Research product | 6/6 | Up (HTTP 200 · 1.2 s) | 3 data providers, 3 hosting repositories |  |
+| EOSC Node Poland | [RepOD Repository for Open Data](https://repod.icm.edu.pl/oai) | Research product | 6/6 | Down (HTTP 200 · 0.55 s; 2nd attempt, the 1st: Answered, but not with XML) |  |  |
+| EOSC Node Latvia | [DataverseLV Dataverse OAI Archive](https://dv.dataverse.lv/oai) | Research product | 6/6 | Up (HTTP 200 · 0.25 s) | 1 data provider, 1 hosting repository |  |
 
 ## Services by scientific domain
 
@@ -451,28 +451,28 @@ Read from each catalogue's services API in this run, sorted by name.
 
 ## Research products: unique data providers
 
-**108 unique data providers** from **9 contributing nodes** (10 Research Product Catalogues): the sources the
+**107 unique data providers** from **9 contributing nodes** (9 Research Product Catalogues): the sources the
 catalogues get their records from, a repository or, for an aggregator, a
 harvesting source that may gather several repositories. A data provider
-found by more than one catalogue is counted once (109 found in all).
-They hold their records in **79 hosting repositories**, named by
+found by more than one catalogue is counted once (108 found in all).
+They hold their records in **78 hosting repositories**, named by
 the records' repository identifier and merged by identifier or homepage
 across catalogues (69 with a registry identifier).
 
-- B2FIND: 444,955 of 1,477,977 records (30%) name no repository identifier; their hosting repositories are not counted.
+- B2FIND: 444,955 of 1,478,109 records (30%) name no repository identifier; their hosting repositories are not counted.
 
 | Node | Research Product Catalogues | Unique data providers | Hosting repositories |
 |---|---|---|---|
 | EUDAT | B2FIND | 95 | 67 |
 | Data Terra | Data Terra research products | 4 | 4 |
 | EOSC Node Czechia | National Metadata Directory | 3 | 3 |
-| EOSC Node Italy | CNR IRIS, IRIS AperTO (Università di Torino) | 2 | 2 |
 | BBMRI-ERIC | EOSC Node BBMRI-ERIC Data Set Catalogue | 1 | 1 |
 | CERN | CERN Open Data Portal | 1 | 1 |
 | EOSC DTO (D4Science) | EOSC Node \| EU DTO Zenodo Community | 1 | 1 |
+| EOSC Node Italy | IRIS AperTO (Università di Torino) | 1 | 1 |
 | EOSC Node Latvia | DataverseLV Dataverse OAI Archive | 1 | 1 |
 | PaNOSC | RODARE (Rossendorf Data Repository) | 1 | 1 |
-| **All 9 nodes** | 10 | **108** | **79** |
+| **All 9 nodes** | 9 | **107** | **78** |
 
 ## Data providers of each Research Product Catalogue
 
@@ -498,15 +498,6 @@ ListIdentifiers answer reports (reported) or the identifiers listed (counted).
 | # | Data provider | Homepage URL | OAI-PMH or source URL | Records | How found |
 |---|---|---|---|---|---|
 | 1 | CERN Open Data Portal | <https://opendata.cern/> | `https://opendata.cern/oai2d` | 74,648 (reported) | the catalogue itself |
-
-</details>
-
-<details>
-<summary>EOSC Node Italy · CNR IRIS: 1 data provider, 1 hosting repository (self)</summary>
-
-| # | Data provider | Homepage URL | OAI-PMH or source URL | Records | How found |
-|---|---|---|---|---|---|
-| 1 | IRIS - CNR - prod | <https://iris.cnr.it/> | `https://iris.cnr.it/oai/openaire4` | 463,462 (reported) | the catalogue itself |
 
 </details>
 
@@ -572,9 +563,9 @@ Hosting repositories: 4, by the repository identifier of the records.
 | 14 | RADAR | <https://www.radar-service.eu/radar/de/home> |  | 8,342 | data provider |
 | 15 | ESRF | <https://www.esrf.fr> |  | 7,755 | data provider |
 | 16 | UHH-RDR | <https://b2find.eudat.eu/organization/uhh> |  | 5,705 | data provider (no link given; its page on the aggregator) |
-| 17 | CLARIN | <https://www.clarin.eu/> |  | 5,332 | data provider |
+| 17 | CLARIN | <https://www.clarin.eu/> |  | 5,393 | data provider |
 | 18 | DARIAH-DE | <https://repository.de.dariah.eu/search/?lang=en> |  | 4,531 | data provider |
-| 19 | CORA.RDR | <https://dataverse.csuc.cat/> |  | 4,330 | data provider |
+| 19 | CORA.RDR | <https://dataverse.csuc.cat/> |  | 4,385 | data provider |
 | 20 | INRAE | <https://www.inrae.fr/en> |  | 4,221 | data provider |
 | 21 | ILL | <https://www.ill.eu/> |  | 4,123 | data provider |
 | 22 | DaRUS | <https://b2find.eudat.eu/organization/darus> |  | 4,028 | data provider (no link given; its page on the aggregator) |
@@ -603,9 +594,9 @@ Hosting repositories: 4, by the repository identifier of the records.
 | 45 | DataDOI | <https://datadoi.ee/> |  | 440 | data provider |
 | 46 | LAGO | <http://lagoproject.net/> |  | 428 | data provider |
 | 47 | SDDB - Scientific Drilling Database | <http://www.scientificdrilling.org> |  | 356 | data provider |
-| 48 | FMI | <https://en.ilmatieteenlaitos.fi/> |  | 208 | data provider |
-| 49 | IST | <https://ist.ac.at/home> |  | 205 | data provider |
-| 50 | PSI | <https://www.psi.ch/en> |  | 200 | data provider |
+| 48 | PSI | <https://www.psi.ch/en> |  | 216 | data provider |
+| 49 | FMI | <https://en.ilmatieteenlaitos.fi/> |  | 208 | data provider |
+| 50 | IST | <https://ist.ac.at/home> |  | 205 | data provider |
 | 51 | HZB | <https://www.helmholtz-berlin.de/index_en.html> |  | 181 | data provider |
 | 52 | FID GEO | <https://www.fidgeo.de/en/> |  | 175 | data provider |
 | 53 | GEOFON | <https://geofon.gfz-potsdam.de/> |  | 154 | data provider |
@@ -654,7 +645,7 @@ Hosting repositories: 4, by the repository identifier of the records.
 
 Hosting repositories: 67, by the repository identifier of the records.
 
-- 444,955 of 1,477,977 records (30%) name no repository identifier; their hosting repositories are not counted.
+- 444,955 of 1,478,109 records (30%) name no repository identifier; their hosting repositories are not counted.
 
 | # | Hosting repository | Repository URL | Registry identifier | Records | Data provider |
 |---|---|---|---|---|---|
@@ -671,7 +662,7 @@ Hosting repositories: 67, by the repository identifier of the records.
 | 11 | European Synchrotron Radiation Facility | <https://www.esrf.fr> | [https://ror.org/02550n020](https://ror.org/02550n020) | 7,755 | ESRF |
 | 12 | ZFDM repository |  | [re3data:r3d100013053](https://www.re3data.org/repository/r3d100013053) | 5,705 | UHH-RDR |
 | 13 | DARIAH-DE | <https://repository.de.dariah.eu/search/?lang=en> | [re3data:r3d100011345](https://www.re3data.org/repository/r3d100011345) | 4,531 | DARIAH-DE |
-| 14 | CORA. Repositori de Dades de Recerca | <https://dataverse.csuc.cat/> | [re3data:r3d100013559](https://www.re3data.org/repository/r3d100013559) | 4,330 | CORA.RDR |
+| 14 | CORA. Repositori de Dades de Recerca | <https://dataverse.csuc.cat/> | [re3data:r3d100013559](https://www.re3data.org/repository/r3d100013559) | 4,385 | CORA.RDR |
 | 15 | Data INRAE | <https://www.inrae.fr/en> | [re3data:r3d100012673](https://www.re3data.org/repository/r3d100012673) | 4,221 | INRAE |
 | 16 | Institut Laue-Langevin | <https://www.ill.eu/> | [https://ror.org/01xtjs520](https://ror.org/01xtjs520) | 4,123 | ILL |
 | 17 | DaRUS |  | [re3data:r3d100013171](https://www.re3data.org/repository/r3d100013171) | 4,028 | DaRUS |
@@ -689,7 +680,7 @@ Hosting repositories: 67, by the repository identifier of the records.
 | 29 | heiDATA | <https://heidata.uni-heidelberg.de/> | [re3data:r3d100011108](https://www.re3data.org/repository/r3d100011108) | 1,409 | heiDATA |
 | 30 | DEIMS | <https://deims.org/> | [re3data:r3d100012910](https://www.re3data.org/repository/r3d100012910) | 1,378 | DEIMS |
 | 31 | TUdatalib | <https://tudatalib.ulb.tu-darmstadt.de/> | [re3data:r3d100013029](https://www.re3data.org/repository/r3d100013029) | 1,332 | TUdatalib |
-| 32 | CLARIN.SI repository |  | [re3data:r3d100011922](https://www.re3data.org/repository/r3d100011922) | 1,190 | CLARIN |
+| 32 | CLARIN.SI repository |  | [re3data:r3d100011922](https://www.re3data.org/repository/r3d100011922) | 1,251 | CLARIN |
 | 33 | GFZ Data Services |  | [re3data:r3d100012335](https://www.re3data.org/repository/r3d100012335) | 1,190 | TERENO, PIK - Potsdam Institute for Climate Impact Research, GIPP - Geophysical Instrument Pool Potsdam , GFZ Data Services, FID GEO |
 | 34 | ICOS Carbon Portal | <https://www.icos-cp.eu/> | [re3data:r3d100012203](https://www.re3data.org/repository/r3d100012203) | 952 | ICOS |
 | 35 | ILC-CNR for CLARIN-IT repository |  | [re3data:r3d100012262](https://www.re3data.org/repository/r3d100012262) | 951 | CLARIN |
@@ -702,9 +693,9 @@ Hosting repositories: 67, by the repository identifier of the records.
 | 42 | Recherche Data Gouv France |  | [re3data:r3d100013931](https://www.re3data.org/repository/r3d100013931) | 360 | Université de Strasbourg, Université de Lille, Inria, Data Univ. Gustave Eiffel, Data Repository Grenoble Alpes |
 | 43 | Scientific Drilling Database | <http://www.scientificdrilling.org> | [re3data:r3d100010659](https://www.re3data.org/repository/r3d100010659) | 356 | SDDB - Scientific Drilling Database |
 | 44 | NIRD | <https://archive.norstore.no/> | [re3data:r3d100011678](https://www.re3data.org/repository/r3d100011678) | 252 | NIRD |
-| 45 | FMI - The Finnish Meteorological Institute | <https://en.ilmatieteenlaitos.fi/> | [re3data:r3d100013582](https://www.re3data.org/repository/r3d100013582) | 208 | FMI |
-| 46 | ISTA Research Explorer | <https://ist.ac.at/home> | [re3data:r3d100012394](https://www.re3data.org/repository/r3d100012394) | 205 | IST |
-| 47 | PSI - Paul Scherrer Institute | <https://www.psi.ch/en> | [re3data:r3d100013504](https://www.re3data.org/repository/r3d100013504) | 200 | PSI |
+| 45 | PSI - Paul Scherrer Institute | <https://www.psi.ch/en> | [re3data:r3d100013504](https://www.re3data.org/repository/r3d100013504) | 216 | PSI |
+| 46 | FMI - The Finnish Meteorological Institute | <https://en.ilmatieteenlaitos.fi/> | [re3data:r3d100013582](https://www.re3data.org/repository/r3d100013582) | 208 | FMI |
+| 47 | ISTA Research Explorer | <https://ist.ac.at/home> | [re3data:r3d100012394](https://www.re3data.org/repository/r3d100012394) | 205 | IST |
 | 48 | Helmholtz-Zentrum Berlin für Materialien und Energie | <https://www.helmholtz-berlin.de/index_en.html> | [opendoar:3680](https://v2.sherpa.ac.uk/id/repository/3680) | 181 | HZB |
 | 49 | GEOFON Seismic Networks | <https://geofon.gfz-potsdam.de/> | [re3data:r3d100011326](https://www.re3data.org/repository/r3d100011326) | 154 | GEOFON |
 | 50 | MIDAS - National Open Access Research Data Archive | <https://midas.lt/public-app.html#/midas?lang=en> | [re3data:r3d100012447](https://www.re3data.org/repository/r3d100012447) | 127 | MIDAS |
